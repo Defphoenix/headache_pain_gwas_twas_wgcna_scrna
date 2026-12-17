@@ -17,15 +17,13 @@ Public data used in the paper:
 | GSE269117 | PBMC scRNA. Primary contrast MI_VM vs HC. Coexpression is PBMC metacell WGCNA |
 | GSE269114 | Paired PBMC scATAC. Not ingested |
 | PRJEB40032 | Blood bulk RNA-seq and bulk WGCNA |
-| GSE197289 | Human trigeminal ganglion expression. No migraine case labels |
+| GSE197289 | Human and mouse (Naive/Control/PBS/IS/CSD) trigeminal ganglion snRNA-seq; human has no migraine case labels |
 | 10x Mouse Brain Sagittal Posterior | Main Visium section. SpaGCN k=12 |
 | GSE147747 | Spatial backup, same k |
 | GSE201610 | Spatial backup, same k |
 | CMap / LINCS | Fig. 7 connectivity (tau) screen |
 | PDB 4Y5U | STAT6 SH2 structure used for docking and MD |
 | AlphaFold Q96DW6 | SLC25A38 structure used for docking and MD |
-
-Mouse TG counts used for Fig. 6 are the in-house processed IS and CSD experiment. They are not a public GEO series in this table.
 
 Human glioblastoma Visium slices were inspected during exploration and are excluded from Fig. 6 in this repository.
 

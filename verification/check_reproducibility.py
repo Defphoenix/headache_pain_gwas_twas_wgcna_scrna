@@ -87,6 +87,11 @@ def slope(x, y):
     return num / den
 
 
+def file_md5(path: Path) -> str:
+    data = path.read_bytes().replace(b"\r\n", b"\n")
+    return hashlib.md5(data).hexdigest()
+
+
 def close(a, b, tol):
     return abs(float(a) - float(b)) <= tol
 
@@ -475,8 +480,8 @@ def check_pbmc_metacell_wgcna(rep: Report):
         r["key"]: r["value"]
         for r in read_tsv(REPO / "verification/locked_fig5g_reference/pbmc_expected_metrics.tsv")
     }
-    module_md5 = hashlib.md5((out / "gene_module.tsv").read_bytes()).hexdigest()
-    kme_md5 = hashlib.md5((out / "gene_kME.tsv").read_bytes()).hexdigest()
+    module_md5 = file_md5(out / "gene_module.tsv")
+    kme_md5 = file_md5(out / "gene_kME.tsv")
     module_ok = module_md5 == expected["gene_module_md5"]
     kme_ok = kme_md5 == expected["gene_kme_md5"]
     sizes = {
