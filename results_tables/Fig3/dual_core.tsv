@@ -1,0 +1,3 @@
+gene	MIG_PPH4	MIG_status	MO_PPH4	MO_status	MA_PPH4	MA_status	susie_layer	mr_b	mr_p	smr_b	smr_p	smr_topSNP	p_HEIDI
+STAT6	0.448262	soft	0.901832	strict	0.0522775	weak / not supported	pass_suggestive	-0.200394	0.000183973	-0.200157	0.0001854364	rs324013	0.07712669
+SLC25A38	0.857028	strict	0.165189	weak / not supported	0.0798671	weak / not supported	not_tested	-0.130952	0.000308363	-0.130952	0.0003083629	rs3772146	0.7249253

@@ -1,0 +1,90 @@
+# Resolved at runtime. ".." is the analysis project that contains this repository.
+# Do not replace this with a machine path.
+project_root: ".."
+
+# PBMC metacell WGCNA. Sample x cell-type mean, then WGCNA::blockwiseModules.
+pbmc_metacell_seed: 1
+pbmc_metacell_max_cells_per_group: 800
+pbmc_metacell_min_cells: 20
+pbmc_metacell_n_variable_genes: 3000
+pbmc_metacell_network_type: signed
+pbmc_metacell_tom_type: signed
+pbmc_metacell_min_module_size: 20
+pbmc_metacell_merge_cut_height: 0.25
+pbmc_metacell_pam_respects_dendro: false
+# genes11 plus LRP1. LRP1 is force-included in this network and is not part of genes9.
+pbmc_network_force_genes:
+  - PHACTR1
+  - CFDP1
+  - STAT6
+  - SLC25A38
+  - LYVE1
+  - REEP3
+  - ILRUN
+  - POLR3H
+  - SOX7
+  - DTD1
+  - BCAR1
+  - LRP1
+
+gws_p: 5.0e-8
+twas_mig_n_methods_bonf_min: 2
+twas_n_tissues: 13
+twas_methods:
+  - SPrediXcan
+  - FUSION
+  - JTI
+coloc_pp_h4_suggestive: 0.5
+coloc_pp_h4_strict: 0.8
+mr_p: 0.05
+smr_p: 0.05
+heidi_p_pass_gt: 0.05
+mediation_strict_p: 0.05
+mediation_joint_p_low: 0.05
+mediation_joint_p_high: 0.10
+
+pbmc_dataset: GSE269117
+pbmc_primary_contrast: MI_VM_vs_HC
+pbmc_md_role: Meniere_disease_control_only
+pbmc_md_in_primary_inference: false
+
+bulk_wgcna_dataset: PRJEB40032
+visium_main: mouse_10x_sagittal_posterior
+visium_backup:
+  - GSE147747
+  - GSE201610
+visium_k: 12
+exclude_human_gbm: true
+
+rp5_symbol: RP5-1068E13.7
+rp5_imputation: forbidden
+
+md_thermostat_K: 310
+md_solvent: GBSA-OBC2
+stat6_receptor: PDB_4Y5U_SH2
+slc25a38_receptor: AlphaFold_Q96DW6
+mmgbsa_computed: false
+
+genes9:
+  - PHACTR1
+  - CFDP1
+  - STAT6
+  - SLC25A38
+  - REEP3
+  - ILRUN
+  - POLR3H
+  - BCAR1
+  - RP5-1068E13.7
+
+genes11:
+  - PHACTR1
+  - CFDP1
+  - STAT6
+  - SLC25A38
+  - LYVE1
+  - REEP3
+  - ILRUN
+  - POLR3H
+  - SOX7
+  - DTD1
+  - BCAR1

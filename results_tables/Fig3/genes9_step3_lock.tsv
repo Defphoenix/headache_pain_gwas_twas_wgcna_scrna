@@ -1,0 +1,10 @@
+gene	gene_id	inclusion	mr_best_cell	mr_best_p	mr_best_layer	smr_best_cell	smr_best_p	smr_layer	smr_and_heidi	overall_tier	screen_priority	noise_flag
+PHACTR1	ENSG00000112137	Step3 L5 MR p<0.05 in at least one Bryois cell	Inhibitory_neurons	0.0252404	pass_suggestive			not_tested	0	suggestive	positive_control	False
+CFDP1	ENSG00000153774	Step3 L5 MR p<0.05 in at least one Bryois cell	Excitatory_neurons	0.000515774	pass_suggestive	Excitatory_neurons	0.0008493555	pass_suggestive	1	moderate	positive_control	False
+STAT6	ENSG00000166888	Step3 L5 MR p<0.05 in at least one Bryois cell	Excitatory_neurons	0.000183973	pass_suggestive	Excitatory_neurons	0.0001854364	pass_strict	1	suggestive	known_extend	False
+SLC25A38	ENSG00000144659	Step3 L5 MR p<0.05 in at least one Bryois cell	Excitatory_neurons	0.000308363	pass_suggestive	Excitatory_neurons	0.0003083629	pass_strict	1	high_confidence	explore	False
+REEP3	ENSG00000165476	Step3 L5 MR p<0.05 in at least one Bryois cell	Oligodendrocytes	4.7299e-05	pass_strict	Oligodendrocytes	0.009725274	pass_suggestive	1	suggestive	explore	False
+ILRUN	ENSG00000196821	Step3 L5 MR p<0.05 in at least one Bryois cell	Excitatory_neurons	0.00397619	pass_suggestive	Excitatory_neurons	0.01548406	pass_suggestive	1	moderate	caution	False
+POLR3H	ENSG00000100413	Step3 L5 MR p<0.05 in at least one Bryois cell	Excitatory_neurons	6.21395e-05	pass_strict	Excitatory_neurons	0.01330493	pass_suggestive	1	suggestive	caution	False
+BCAR1	ENSG00000050820	Step3 L5 MR p<0.05 in at least one Bryois cell	Inhibitory_neurons	0.0013856	pass_suggestive	OPC	0.00108037	pass_suggestive	1	moderate	priority_module	False
+RP5-1068E13.7	ENSG00000273148	Step3 L5 MR p<0.05 in at least one Bryois cell	Endothelial	0.042907	pass_suggestive			not_tested	0	suggestive|noise_flag	deprioritize	True

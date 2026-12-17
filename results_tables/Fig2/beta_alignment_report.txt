@@ -1,0 +1,31 @@
+Figure 2B beta–beta concordance
+==================================================
+
+## Panel b (FinnGen MIG × Hautakangas)
+input=94 kept=89 (same=56, flip=33) dropped_ambig=5 dropped_mismatch=0 dropped_missing=0
+meta={'panel': 'b', 'x_label': 'Beta (FinnGen MIG)', 'y_label': 'Beta (Hautakangas 2022 MIG)', 'title': 'b', 'n_overlap_table': 94, 'n_after_merge_raw': 94}
+
+## Panel c (FinnGen MIG × Gormley)
+input=95 kept=92 (same=60, flip=32) dropped_ambig=3 dropped_mismatch=0 dropped_missing=0
+meta={'panel': 'c', 'x_label': 'Beta (FinnGen MIG)', 'y_label': 'Beta (Gormley 2016 any migraine)', 'title': 'c', 'n_overlap_table': 95, 'n_after_merge_raw': 95}
+
+## Panel d (FinnGen MIG GWS × FinnGen MA)
+input=294 kept=293 (same=293, flip=0) dropped_ambig=0 dropped_mismatch=1 dropped_missing=0
+meta={'panel': 'd', 'x_label': 'Beta (FinnGen MIG)', 'y_label': 'Beta (FinnGen MA)', 'title': 'd', 'n_mig_gws_rsid': 294, 'n_after_merge_ma': 294}
+
+shared_axis_limit=2.4405
+
+## Correlation definition
+The key rho below is Pearson r returned by scipy.stats.pearsonr inside plot_beta_scatter.
+It is not Spearman. Three-decimal rounding is 0.969 (panel b), 0.957 (panel c), and 0.984 (panel d).
+The slope is a separate OLS fit from scipy.stats.linregress.
+
+## Plot stats
+b: {'n': 89, 'rho': 0.9689475034557151, 'p_rho': 1.4115579121103048e-54, 'slope': 1.0986468494104031, 'intercept': -0.005012396847857288, 'n_nom': 0, 'n_gws': 89, 'limit': 2.4404955}
+c: {'n': 92, 'rho': 0.95728415393586, 'p_rho': 2.773780683568041e-50, 'slope': 0.9979978367224943, 'intercept': -0.006649324201357776, 'n_nom': 4, 'n_gws': 88, 'limit': 2.4404955}
+d: {'n': 293, 'rho': 0.9842888231630482, 'p_rho': 3.359924060007141e-221, 'slope': 1.098014512753199, 'intercept': 0.01577973950108018, 'n_nom': 262, 'n_gws': 17, 'limit': 2.4404955}
+
+Allele rule: FinnGen EA reference; flip other beta if alleles reversed;
+palindromic A/T or C/G flips dropped.
+No kappa displayed (undefined).
+Formal data_panels not overwritten.

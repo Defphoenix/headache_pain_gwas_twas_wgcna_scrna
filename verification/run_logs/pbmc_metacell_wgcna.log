@@ -1,0 +1,12 @@
+2026-12-17 08:57:17 PBMC metacell WGCNA start. Method is WGCNA::blockwiseModules on sample x cell-type means. The hdWGCNA R package is not loaded. 
+2026-12-17 08:57:22 load MTX (genes x cells) and metadata 
+2026-12-17 08:59:03 build metacells: SampleID x celltype_coarse mean log1p 
+2026-12-17 08:59:18 metacell groups passing min cells: 104 
+2026-12-17 08:59:27 forced genes present: PHACTR1,CFDP1,STAT6,SLC25A38,LYVE1,REEP3,ILRUN,POLR3H,SOX7,DTD1,BCAR1,LRP1 
+2026-12-17 08:59:27 metacells 104 genes 3009 
+2026-12-17 08:59:27 Mono_CD14 metacells 4 
+2026-12-17 08:59:27 soft threshold 
+2026-12-17 08:59:33 power 20 
+2026-12-17 08:59:33 blockwiseModules 
+2026-12-17 08:59:47 overlap with official bulk WGCNA tables already stored in this repository 
+2026-12-17 08:59:48 DONE wrote tables under results_tables/Fig5/pbmc_metacell_wgcna 

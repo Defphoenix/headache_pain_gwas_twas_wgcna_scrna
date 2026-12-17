@@ -1,0 +1,7 @@
+celltype_coarse	n_metacells
+B	23
+Mono_CD14	4
+Mono_CD16	8
+NK	23
+T_CD4	23
+T_CD8	23

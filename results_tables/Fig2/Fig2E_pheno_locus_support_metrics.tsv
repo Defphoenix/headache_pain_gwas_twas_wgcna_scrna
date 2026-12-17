@@ -1,0 +1,4 @@
+phenotype	n_finngen_gws_rows	n_finngen_loci	n_snp_rsid_overlap_hautakangas_gws	n_loci_replicated_hautakangas_gws	frac_loci_replicated_hautakangas_gws	n_snp_rsid_overlap_gormley_any_p1e5	n_loci_replicated_gormley_any_p1e5	frac_loci_replicated_gormley_any_p1e5	n_snp_rsid_overlap_gormley_MA_p1e5	n_loci_replicated_gormley_MA_p1e5	frac_loci_replicated_gormley_MA_p1e5	n_snp_rsid_overlap_gormley_MO_p1e5	n_loci_replicated_gormley_MO_p1e5	frac_loci_replicated_gormley_MO_p1e5
+MIGRAINE	302	23	94	5	0.217391304347826	95	7	0.3043478260869565						
+MA	153	11	2	2	0.1818181818181818	2	3	0.2727272727272727	1.0	1.0	0.0909090909090909			
+MO	173	6	115	4	0.6666666666666666	115	4	0.6666666666666666				101.0	3.0	0.5

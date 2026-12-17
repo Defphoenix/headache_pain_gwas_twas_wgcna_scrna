@@ -1,0 +1,257 @@
+gene	cell	method	level	value	layer	n_iv
+PHACTR1	Excitatory_neurons	Coloc	none	0.0300515	fail	
+PHACTR1	Excitatory_neurons	SuSiE	none		fail	
+PHACTR1	Excitatory_neurons	MR	none		not_tested	
+PHACTR1	Excitatory_neurons	SMR+HEIDI	none		fail	
+PHACTR1	Inhibitory_neurons	Coloc	none	0.0167546	fail	
+PHACTR1	Inhibitory_neurons	SuSiE	none		fail	
+PHACTR1	Inhibitory_neurons	MR	suggestive	0.0252404	pass_suggestive	1.0
+PHACTR1	Inhibitory_neurons	SMR+HEIDI	none		fail	
+PHACTR1	Microglia	Coloc	none		not_tested	
+PHACTR1	Microglia	SuSiE	none		not_tested	
+PHACTR1	Microglia	MR	none		not_tested	
+PHACTR1	Microglia	SMR+HEIDI	none		not_tested	
+PHACTR1	Oligodendrocytes	Coloc	none		not_tested	
+PHACTR1	Oligodendrocytes	SuSiE	none		not_tested	
+PHACTR1	Oligodendrocytes	MR	none		not_tested	
+PHACTR1	Oligodendrocytes	SMR+HEIDI	none		not_tested	
+PHACTR1	Astrocytes	Coloc	none	0.035	fail	
+PHACTR1	Astrocytes	SuSiE	none		fail	
+PHACTR1	Astrocytes	MR	none		not_tested	
+PHACTR1	Astrocytes	SMR+HEIDI	none		fail	
+PHACTR1	Endothelial	Coloc	none		not_tested	
+PHACTR1	Endothelial	SuSiE	none		not_tested	
+PHACTR1	Endothelial	MR	none		not_tested	
+PHACTR1	Endothelial	SMR+HEIDI	none		not_tested	
+PHACTR1	Pericytes	Coloc	none		not_tested	
+PHACTR1	Pericytes	SuSiE	none		not_tested	
+PHACTR1	Pericytes	MR	none		not_tested	
+PHACTR1	Pericytes	SMR+HEIDI	none		not_tested	
+PHACTR1	OPC	Coloc	none		not_tested	
+PHACTR1	OPC	SuSiE	none		not_tested	
+PHACTR1	OPC	MR	none		not_tested	
+PHACTR1	OPC	SMR+HEIDI	none		not_tested	
+CFDP1	Excitatory_neurons	Coloc	suggestive	0.57372	pass_suggestive	
+CFDP1	Excitatory_neurons	SuSiE	none		not_tested	
+CFDP1	Excitatory_neurons	MR	suggestive	0.000515774	pass_suggestive	1.0
+CFDP1	Excitatory_neurons	SMR+HEIDI	suggestive	0.0008493555	pass_suggestive	
+CFDP1	Inhibitory_neurons	Coloc	none	0.306226	fail	
+CFDP1	Inhibitory_neurons	SuSiE	none		not_tested	
+CFDP1	Inhibitory_neurons	MR	none		not_tested	
+CFDP1	Inhibitory_neurons	SMR+HEIDI	none		fail	
+CFDP1	Microglia	Coloc	none	0.167045	fail	
+CFDP1	Microglia	SuSiE	none		not_tested	
+CFDP1	Microglia	MR	none		not_tested	
+CFDP1	Microglia	SMR+HEIDI	none		fail	
+CFDP1	Oligodendrocytes	Coloc	none	0.0438942	fail	
+CFDP1	Oligodendrocytes	SuSiE	none		not_tested	
+CFDP1	Oligodendrocytes	MR	none		not_tested	
+CFDP1	Oligodendrocytes	SMR+HEIDI	none		fail	
+CFDP1	Astrocytes	Coloc	none	0.0791203	fail	
+CFDP1	Astrocytes	SuSiE	none		not_tested	
+CFDP1	Astrocytes	MR	none		not_tested	
+CFDP1	Astrocytes	SMR+HEIDI	none		fail	
+CFDP1	Endothelial	Coloc	none	0.078931	fail	
+CFDP1	Endothelial	SuSiE	none		not_tested	
+CFDP1	Endothelial	MR	none		not_tested	
+CFDP1	Endothelial	SMR+HEIDI	none		fail	
+CFDP1	Pericytes	Coloc	none		not_tested	
+CFDP1	Pericytes	SuSiE	none		not_tested	
+CFDP1	Pericytes	MR	none		not_tested	
+CFDP1	Pericytes	SMR+HEIDI	none		not_tested	
+CFDP1	OPC	Coloc	none	0.0419287	fail	
+CFDP1	OPC	SuSiE	none		not_tested	
+CFDP1	OPC	MR	none		not_tested	
+CFDP1	OPC	SMR+HEIDI	none		fail	
+STAT6	Excitatory_neurons	Coloc	soft	0.448262	fail	
+STAT6	Excitatory_neurons	SuSiE	suggestive		pass_suggestive	
+STAT6	Excitatory_neurons	MR	suggestive	0.000183973	pass_suggestive	1.0
+STAT6	Excitatory_neurons	SMR+HEIDI	strong	0.0001854364	pass_strict	
+STAT6	Inhibitory_neurons	Coloc	none		not_tested	
+STAT6	Inhibitory_neurons	SuSiE	none		not_tested	
+STAT6	Inhibitory_neurons	MR	none		not_tested	
+STAT6	Inhibitory_neurons	SMR+HEIDI	none		not_tested	
+STAT6	Microglia	Coloc	none	0.0803368	fail	
+STAT6	Microglia	SuSiE	none		fail	
+STAT6	Microglia	MR	none		not_tested	
+STAT6	Microglia	SMR+HEIDI	none		fail	
+STAT6	Oligodendrocytes	Coloc	none		not_tested	
+STAT6	Oligodendrocytes	SuSiE	none		not_tested	
+STAT6	Oligodendrocytes	MR	none		not_tested	
+STAT6	Oligodendrocytes	SMR+HEIDI	none		not_tested	
+STAT6	Astrocytes	Coloc	none	0.089563	fail	
+STAT6	Astrocytes	SuSiE	none		fail	
+STAT6	Astrocytes	MR	none		not_tested	
+STAT6	Astrocytes	SMR+HEIDI	none		fail	
+STAT6	Endothelial	Coloc	none	0.0589702	fail	
+STAT6	Endothelial	SuSiE	none		fail	
+STAT6	Endothelial	MR	none		not_tested	
+STAT6	Endothelial	SMR+HEIDI	none		fail	
+STAT6	Pericytes	Coloc	none	0.058167	fail	
+STAT6	Pericytes	SuSiE	none		fail	
+STAT6	Pericytes	MR	none		not_tested	
+STAT6	Pericytes	SMR+HEIDI	none		fail	
+STAT6	OPC	Coloc	none		not_tested	
+STAT6	OPC	SuSiE	none		not_tested	
+STAT6	OPC	MR	none		not_tested	
+STAT6	OPC	SMR+HEIDI	none		not_tested	
+SLC25A38	Excitatory_neurons	Coloc	strong	0.857028	pass_strict	
+SLC25A38	Excitatory_neurons	SuSiE	none		not_tested	
+SLC25A38	Excitatory_neurons	MR	suggestive	0.000308363	pass_suggestive	1.0
+SLC25A38	Excitatory_neurons	SMR+HEIDI	strong	0.0003083629	pass_strict	
+SLC25A38	Inhibitory_neurons	Coloc	none	0.281772	fail	
+SLC25A38	Inhibitory_neurons	SuSiE	none		not_tested	
+SLC25A38	Inhibitory_neurons	MR	none		not_tested	
+SLC25A38	Inhibitory_neurons	SMR+HEIDI	none		fail	
+SLC25A38	Microglia	Coloc	none		not_tested	
+SLC25A38	Microglia	SuSiE	none		not_tested	
+SLC25A38	Microglia	MR	none		not_tested	
+SLC25A38	Microglia	SMR+HEIDI	none		not_tested	
+SLC25A38	Oligodendrocytes	Coloc	none	0.136981	fail	
+SLC25A38	Oligodendrocytes	SuSiE	none		not_tested	
+SLC25A38	Oligodendrocytes	MR	none		not_tested	
+SLC25A38	Oligodendrocytes	SMR+HEIDI	none		fail	
+SLC25A38	Astrocytes	Coloc	none	0.271879	fail	
+SLC25A38	Astrocytes	SuSiE	none		not_tested	
+SLC25A38	Astrocytes	MR	none		not_tested	
+SLC25A38	Astrocytes	SMR+HEIDI	none		fail	
+SLC25A38	Endothelial	Coloc	none	0.0456701	fail	
+SLC25A38	Endothelial	SuSiE	none		not_tested	
+SLC25A38	Endothelial	MR	none		not_tested	
+SLC25A38	Endothelial	SMR+HEIDI	none		fail	
+SLC25A38	Pericytes	Coloc	none		not_tested	
+SLC25A38	Pericytes	SuSiE	none		not_tested	
+SLC25A38	Pericytes	MR	none		not_tested	
+SLC25A38	Pericytes	SMR+HEIDI	none		not_tested	
+SLC25A38	OPC	Coloc	none	0.143164	fail	
+SLC25A38	OPC	SuSiE	none		not_tested	
+SLC25A38	OPC	MR	suggestive	0.017378	pass_suggestive	1.0
+SLC25A38	OPC	SMR+HEIDI	suggestive	0.01737797	pass_suggestive	
+REEP3	Excitatory_neurons	Coloc	none	0.0317247	fail	
+REEP3	Excitatory_neurons	SuSiE	none		not_tested	
+REEP3	Excitatory_neurons	MR	none		not_tested	
+REEP3	Excitatory_neurons	SMR+HEIDI	none		fail	
+REEP3	Inhibitory_neurons	Coloc	none		not_tested	
+REEP3	Inhibitory_neurons	SuSiE	none		not_tested	
+REEP3	Inhibitory_neurons	MR	none		not_tested	
+REEP3	Inhibitory_neurons	SMR+HEIDI	none		not_tested	
+REEP3	Microglia	Coloc	none	0.035111	fail	
+REEP3	Microglia	SuSiE	none		not_tested	
+REEP3	Microglia	MR	none	0.77554	fail	1.0
+REEP3	Microglia	SMR+HEIDI	none		fail	
+REEP3	Oligodendrocytes	Coloc	none	0.124975	fail	
+REEP3	Oligodendrocytes	SuSiE	none		not_tested	
+REEP3	Oligodendrocytes	MR	strong	4.7299e-05	pass_strict	2.0
+REEP3	Oligodendrocytes	SMR+HEIDI	suggestive	0.009725274	pass_suggestive	
+REEP3	Astrocytes	Coloc	none	0.0447057	fail	
+REEP3	Astrocytes	SuSiE	none		not_tested	
+REEP3	Astrocytes	MR	none		not_tested	
+REEP3	Astrocytes	SMR+HEIDI	none		fail	
+REEP3	Endothelial	Coloc	none	0.0962767	fail	
+REEP3	Endothelial	SuSiE	none		not_tested	
+REEP3	Endothelial	MR	none		not_tested	
+REEP3	Endothelial	SMR+HEIDI	none		fail	
+REEP3	Pericytes	Coloc	none	0.0506389	fail	
+REEP3	Pericytes	SuSiE	none		not_tested	
+REEP3	Pericytes	MR	none		not_tested	
+REEP3	Pericytes	SMR+HEIDI	none		fail	
+REEP3	OPC	Coloc	none	0.0438401	fail	
+REEP3	OPC	SuSiE	none		not_tested	
+REEP3	OPC	MR	none		not_tested	
+REEP3	OPC	SMR+HEIDI	none		fail	
+ILRUN	Excitatory_neurons	Coloc	suggestive	0.639623	pass_suggestive	
+ILRUN	Excitatory_neurons	SuSiE	none		not_tested	
+ILRUN	Excitatory_neurons	MR	suggestive	0.00397619	pass_suggestive	1.0
+ILRUN	Excitatory_neurons	SMR+HEIDI	suggestive	0.01548406	pass_suggestive	
+ILRUN	Inhibitory_neurons	Coloc	none	0.0261931	fail	
+ILRUN	Inhibitory_neurons	SuSiE	none		not_tested	
+ILRUN	Inhibitory_neurons	MR	none	0.362083	fail	1.0
+ILRUN	Inhibitory_neurons	SMR+HEIDI	none		fail	
+ILRUN	Microglia	Coloc	none	0.0254581	fail	
+ILRUN	Microglia	SuSiE	none		not_tested	
+ILRUN	Microglia	MR	none		not_tested	
+ILRUN	Microglia	SMR+HEIDI	none		fail	
+ILRUN	Oligodendrocytes	Coloc	none	0.0226075	fail	
+ILRUN	Oligodendrocytes	SuSiE	none		not_tested	
+ILRUN	Oligodendrocytes	MR	none		not_tested	
+ILRUN	Oligodendrocytes	SMR+HEIDI	none		fail	
+ILRUN	Astrocytes	Coloc	none	0.0413939	fail	
+ILRUN	Astrocytes	SuSiE	none		not_tested	
+ILRUN	Astrocytes	MR	none		not_tested	
+ILRUN	Astrocytes	SMR+HEIDI	none		fail	
+ILRUN	Endothelial	Coloc	none	0.0396445	fail	
+ILRUN	Endothelial	SuSiE	none		not_tested	
+ILRUN	Endothelial	MR	none		not_tested	
+ILRUN	Endothelial	SMR+HEIDI	none		fail	
+ILRUN	Pericytes	Coloc	none	0.0292385	fail	
+ILRUN	Pericytes	SuSiE	none		not_tested	
+ILRUN	Pericytes	MR	strong	0.0193379	pass_strict	2.0
+ILRUN	Pericytes	SMR+HEIDI	none	0.2491522	fail	
+ILRUN	OPC	Coloc	none	0.0294542	fail	
+ILRUN	OPC	SuSiE	none		not_tested	
+ILRUN	OPC	MR	none		not_tested	
+ILRUN	OPC	SMR+HEIDI	none		fail	
+POLR3H	Excitatory_neurons	Coloc	none	0.000689615	fail	
+POLR3H	Excitatory_neurons	SuSiE	none		fail	
+POLR3H	Excitatory_neurons	MR	strong	6.21395e-05	pass_strict	3.0
+POLR3H	Excitatory_neurons	SMR+HEIDI	suggestive	0.01330493	pass_suggestive	
+POLR3H	Inhibitory_neurons	Coloc	none		not_tested	
+POLR3H	Inhibitory_neurons	SuSiE	none		not_tested	
+POLR3H	Inhibitory_neurons	MR	none		not_tested	
+POLR3H	Inhibitory_neurons	SMR+HEIDI	none		not_tested	
+POLR3H	Microglia	Coloc	none		not_tested	
+POLR3H	Microglia	SuSiE	none		not_tested	
+POLR3H	Microglia	MR	none		not_tested	
+POLR3H	Microglia	SMR+HEIDI	none		not_tested	
+POLR3H	Oligodendrocytes	Coloc	none		not_tested	
+POLR3H	Oligodendrocytes	SuSiE	none		not_tested	
+POLR3H	Oligodendrocytes	MR	none		not_tested	
+POLR3H	Oligodendrocytes	SMR+HEIDI	none		not_tested	
+POLR3H	Astrocytes	Coloc	none	0.0331942	fail	
+POLR3H	Astrocytes	SuSiE	none		fail	
+POLR3H	Astrocytes	MR	none		not_tested	
+POLR3H	Astrocytes	SMR+HEIDI	none		fail	
+POLR3H	Endothelial	Coloc	none		not_tested	
+POLR3H	Endothelial	SuSiE	none		not_tested	
+POLR3H	Endothelial	MR	none		not_tested	
+POLR3H	Endothelial	SMR+HEIDI	none		not_tested	
+POLR3H	Pericytes	Coloc	none		not_tested	
+POLR3H	Pericytes	SuSiE	none		not_tested	
+POLR3H	Pericytes	MR	none		not_tested	
+POLR3H	Pericytes	SMR+HEIDI	none		not_tested	
+POLR3H	OPC	Coloc	none		not_tested	
+POLR3H	OPC	SuSiE	none		not_tested	
+POLR3H	OPC	MR	none		not_tested	
+POLR3H	OPC	SMR+HEIDI	none		not_tested	
+BCAR1	Excitatory_neurons	Coloc	none	0.0591705	fail	
+BCAR1	Excitatory_neurons	SuSiE	none		not_tested	
+BCAR1	Excitatory_neurons	MR	none		not_tested	
+BCAR1	Excitatory_neurons	SMR+HEIDI	none		fail	
+BCAR1	Inhibitory_neurons	Coloc	suggestive	0.659131	pass_suggestive	
+BCAR1	Inhibitory_neurons	SuSiE	none		not_tested	
+BCAR1	Inhibitory_neurons	MR	suggestive	0.0013856	pass_suggestive	1.0
+BCAR1	Inhibitory_neurons	SMR+HEIDI	suggestive	0.001140599	pass_suggestive	
+BCAR1	Microglia	Coloc	none		not_tested	
+BCAR1	Microglia	SuSiE	none		not_tested	
+BCAR1	Microglia	MR	none		not_tested	
+BCAR1	Microglia	SMR+HEIDI	none		not_tested	
+BCAR1	Oligodendrocytes	Coloc	none	0.0328758	fail	
+BCAR1	Oligodendrocytes	SuSiE	none		not_tested	
+BCAR1	Oligodendrocytes	MR	none		not_tested	
+BCAR1	Oligodendrocytes	SMR+HEIDI	none		fail	
+BCAR1	Astrocytes	Coloc	none		not_tested	
+BCAR1	Astrocytes	SuSiE	none		not_tested	
+BCAR1	Astrocytes	MR	none		not_tested	
+BCAR1	Astrocytes	SMR+HEIDI	none		not_tested	
+BCAR1	Endothelial	Coloc	none	0.202495	fail	
+BCAR1	Endothelial	SuSiE	none		not_tested	
+BCAR1	Endothelial	MR	none		not_tested	
+BCAR1	Endothelial	SMR+HEIDI	none		fail	
+BCAR1	Pericytes	Coloc	none		not_tested	
+BCAR1	Pericytes	SuSiE	none		not_tested	
+BCAR1	Pericytes	MR	none		not_tested	
+BCAR1	Pericytes	SMR+HEIDI	none		not_tested	
+BCAR1	OPC	Coloc	soft	0.484796	fail	
+BCAR1	OPC	SuSiE	none		not_tested	
+BCAR1	OPC	MR	suggestive	0.00153701	pass_suggestive	1.0
+BCAR1	OPC	SMR+HEIDI	suggestive	0.00108037	pass_suggestive	

@@ -1,0 +1,13 @@
+slice,domain,focus,n_spots,top_markers,anatomy_hint,Slc25a38_enrich,Stat6_enrich,note
+posterior,0,False,437,"Mbp, Fth1, Plp1, Mobp, Trf, Plekhb1, Mag, Cnp",White-matter / fiber tract,0.9465389673571436,1.0867132121062884,White-matter / fiber tract (Mbp/Plp1/Mobp/Mag).
+posterior,1,True,459,"Sparc, Agt, Ptgds, Slc6a11, Sparcl1, Apod, Rpl23, Apoe",Astro/meningeal-glia belt,1.101045788254346,1.3128668773219068,Astro/meningeal-glia belt (Sparc/Agt/Ptgds/Apoe); Stat6-preferring.
+posterior,2,False,322,"Vamp1, Nefl, Nefm, Nefh, Cplx1, Nat8l, Kcnj10, Gnas",Axonal cytoskeleton-rich,1.0279079572120964,0.6290216098009684,Axonal/neuronal cytoskeleton-rich (Nefl/Nefm/Nefh/Cplx1).
+posterior,3,False,423,"Camk2n1, Nrgn, Mef2c, Lmo4, Stx1a, Dkk3, 1110008P14Rik, Zfp365",Cortex L2/3-like,0.8471913641126015,1.0019551413257088,Cortex L2/3-like (Camk2n1/Nrgn/Mef2c).
+posterior,4,False,345,"Pcp2, Pvalb, Itpr1, Gng13, Sbk1, Car8, Rgs8, Calb1",Cerebellar Purkinje,0.9760353606214756,0.7951296256226412,Cerebellar Purkinje layer (Pcp2/Car8/Itpr1/Calb1).
+posterior,5,True,205,"mt-Nd2, mt-Co2, Ddn, mt-Atp6, Slc1a2, mt-Nd4, Cst3, mt-Co1",Hippocampal neuropil-like,1.113479566492624,0.9498109910239146,Hippocampal neuropil-like (Ddn/Slc1a2 + high mt); Slc25a38 mildly up.
+posterior,6,True,251,"Cbln3, Atp1a1, Cbln1, Nrep, Gm2694, Grin2c, Gabra6, Ddx5",Cerebellar granule,1.1292212656331624,1.0419687787805458,Cerebellar granule layer (Cbln1/Cbln3/Gabra6/Neurod1); Slc25a38 mildly up.
+posterior,7,True,381,"Ly6h, Lypd1, Pgrmc1, Hap1, Rtn1, Nsg2, Tubb2a, Gda",Hypothalamic/ventral neurons,1.1529057886419631,0.6293589026271316,"Hypothalamic/ventral neuron patch (Hap1/Ly6h/Lypd1); top Slc25a38, low Stat6."
+posterior,8,False,52,"Ncdn, C1ql2, Fam163b, Olfm1, Pitpnm2, Synpr, Cnih2, Rps2",Dentate gyrus-like,0.8646072484796714,0.7024090677455388,Dentate gyrus-like (C1ql2/Synpr/Olfm1).
+posterior,9,True,206,"Prkcd, Tnnt1, Ntng1, Amotl1, Adarb1, Pdp1, Plekhg1, Ptpn3",Thalamus,0.907670732813379,1.5382025607877297,Thalamic domain (Prkcd/Tnnt1/Ntng1/Ptpn3); strongest Stat6 enrich.
+posterior,10,True,190,"Nnat, Cpe, Cpne7, Snca, Crym, Cnih2, Hpcal4, Hpca",Hippocampus CA-like,0.9117457837982388,1.2394132606056634,Hippocampus CA-like (Crym/Hpca/Hpcal4/Snca); Stat6-preferring.
+posterior,11,False,84,"Enpp2, Neat1, Gsn, Car2, Trf, Gabra6, Dbi, Nrep",Choroid / granule border,0.6401850561926807,1.093976768421738,Choroid / granule border (Enpp2 + Gabra6); small domain.

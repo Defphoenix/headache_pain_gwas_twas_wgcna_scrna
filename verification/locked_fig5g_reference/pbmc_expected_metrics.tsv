@@ -1,0 +1,8 @@
+key	value
+power	20
+n_metacells	104
+n_genes	3009
+mono_cd14_ids	HC6||Mono_CD14;MD12||Mono_CD14;MD15||Mono_CD14;VM3||Mono_CD14
+module_sizes	black:69;blue:445;brown:344;green:247;grey:139;pink:41;red:87;turquoise:1347;yellow:290
+gene_module_md5	95311d1da0d42e44fb672ea91ed8b8a9
+gene_kme_md5	a3b74b209c63b8a316f8d77079ab229c

@@ -1,0 +1,11 @@
+Slice: sagittal posterior
+n_spots=3355, n_domains=12, k=12
+SpaGCN params: alpha=1.0, beta=49.0, seed=100
+Domain-mean Spearman(Slc25a38, Stat6)=-0.3147 (p=3.1914e-01)
+Focus domain anatomy hints:
+  D1: unassigned (no strong canonical markers in top15) | markers: Sparc, Agt, Ptgds, Slc6a11, Sparcl1, Apod, Rpl23, Apoe
+  D5: unassigned (no strong canonical markers in top15) | markers: mt-Nd2, mt-Co2, Ddn, mt-Atp6, Slc1a2, mt-Nd4, Cst3, mt-Co1
+  D6: granule_cb [Cbln3, Gabra6, Neurod1]; cerebellum [Gabra6, Neurod1] | markers: Cbln3, Atp1a1, Cbln1, Nrep, Gm2694, Grin2c, Gabra6, Ddx5
+  D7: unassigned (no strong canonical markers in top15) | markers: Ly6h, Lypd1, Pgrmc1, Hap1, Rtn1, Nsg2, Tubb2a, Gda
+  D9: thalamus [Ptpn3, Tnnt1] | markers: Prkcd, Tnnt1, Ntng1, Amotl1, Adarb1, Pdp1, Plekhg1, Ptpn3
+  D10: unassigned (no strong canonical markers in top15) | markers: Nnat, Cpe, Cpne7, Snca, Crym, Cnih2, Hpcal4, Hpca

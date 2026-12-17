@@ -1,0 +1,23 @@
+method: PBMC metacell WGCNA
+implementation: SampleID x celltype_coarse mean log1p(CP10k), then WGCNA::blockwiseModules
+hdWGCNA_R_package_used: FALSE
+seed 1
+max_cells_per_group 800
+min_cells 20
+n_cells_after_cap 38030
+n_metacells 104
+n_genes_network 3009
+chosen_power 20
+networkType signed
+TOMType signed
+minModuleSize 20
+mergeCutHeight 0.25
+pamRespectsDendro FALSE
+numericLabels TRUE
+saveTOMs FALSE
+n_threads 40
+Mono_CD14_metacells 4
+RP5-1068E13.7 is not imputed when it is absent from the expression matrix.
+MD is Meniere disease and is a disease control. The primary PBMC contrast is MI_VM vs HC.
+WGCNA 1.74
+Matrix 1.7.6

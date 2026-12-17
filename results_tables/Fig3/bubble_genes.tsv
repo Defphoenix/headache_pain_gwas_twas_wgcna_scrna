@@ -1,0 +1,9 @@
+gene_symbol	overall_tier	coloc_max_PPH4	coloc_best_cell	mr_best_cell	mr_best_b	mr_best_p	n_pass
+SLC25A38	high_confidence	0.857028	Excitatory_neurons	Excitatory_neurons	-0.130952	0.000308363	5
+BCAR1	moderate	0.659131	Inhibitory_neurons	Inhibitory_neurons	0.153071	0.0013856	6
+ILRUN	moderate	0.639623	Excitatory_neurons	Excitatory_neurons	0.158639	0.00397619	4
+CFDP1	moderate	0.57372	Excitatory_neurons	Excitatory_neurons	0.142293	0.000515774	3
+STAT6	suggestive	0.448262	Excitatory_neurons	Excitatory_neurons	-0.200394	0.000183973	4
+REEP3	suggestive	0.124975	Oligodendrocytes	Oligodendrocytes	0.098675	4.7299e-05	2
+POLR3H	suggestive	0.0331942	Astrocytes	Excitatory_neurons	0.15426	6.21395e-05	2
+PHACTR1	suggestive	0.035	Astrocytes	Inhibitory_neurons	-0.246898	0.0252404	1

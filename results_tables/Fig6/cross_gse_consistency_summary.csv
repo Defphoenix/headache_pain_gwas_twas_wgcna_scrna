@@ -1,0 +1,3 @@
+dataset,n_spots,n_domains,spearman_rho,spearman_p,Slc25a38_enrich_range,Stat6_enrich_range,Slc25a38_top3,Stat6_top3,top3_overlap_domains,pattern
+GSE201610_HC1,2663,12,0.189,0.5567,0.78-1.38x,0.52-1.76x,"D3(1.38x,34.6%); D2(1.25x,41.9%); D1(1.12x,38.6%)","D7(1.76x,20.9%); D5(1.32x,15.1%); D11(1.29x,17.1%)",None,low-background / mild preference + spatially offset
+GSE147747_20A,555,12,-0.147,0.6488,0.27-1.83x,0.46-2.40x,"D0(1.83x,23.1%); D7(1.24x,27.9%); D5(1.21x,20.4%)","D11(2.40x,17.6%); D0(1.88x,10.8%); D6(1.12x,9.1%)",[0],low-background / mild preference + spatially offset

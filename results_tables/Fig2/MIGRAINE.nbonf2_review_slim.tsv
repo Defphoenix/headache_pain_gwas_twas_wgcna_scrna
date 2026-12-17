@@ -1,0 +1,35 @@
+rank_mig	gene_symbol	module	evidence_tier	screen_priority	cross_pheno	MIG_n_methods_bonf	MIG_best_p	MIG_best_tissue	MIG_methods_bonf	MO_n_methods_bonf	MO_best_p	MA_n_methods_bonf	MA_best_p	literature_note	filter_tip
+1	PHACTR1	vascular_anchor	A_known	positive_control	MIG+MO+MA	3	8.52236e-17	Artery_Coronary	FUSION+JTI+SPrediXcan	3	9.70648e-12	2	1.06974e-06	classic migraine GWAS; vascular	已知锚定/阳性对照，不宜当新发现主线; MO交叉支持; 三方法过线
+2	LRP1	vascular_anchor	A_known	positive_control	MIG+MO	3	7.48566e-15	Artery_Aorta	FUSION+JTI+SPrediXcan	3	2.55154e-10	0	0.000346109	classic migraine GWAS; vascular/BBB	已知锚定/阳性对照，不宜当新发现主线; MO交叉支持; 三方法过线
+3	ANKK1	blood_dopamine_neighbor	B	caution	MIG+MA_weak	3	6.04721e-09	Whole_Blood	FUSION+JTI+SPrediXcan	0	7.71213e-05	3	1.86988e-06	DRD2 locus neighbor; blood-driven	三方法过线
+4	DESI1	brain_neuro	B_plus	explore	MIG_only	3	9.16e-09	Brain_Cerebellum	FUSION+JTI+SPrediXcan	0	3.68e-05	0	5.38e-05	MIG=3 multi-tissue; less famous	亚型未站稳，需coloc; 三方法过线
+5	CCDC134	brain_neuro	B_plus	explore	MIG_only	3	1.15399e-08	Brain_Hypothalamus	FUSION+JTI+SPrediXcan	0	8.07338e-06	0	0.000181706	MIG=3; MO weaker	亚型未站稳，需coloc; 三方法过线
+6	TMEM170A	brain_neuro	A_minus	priority_module	MIG+MO	3	5.35787e-08	Brain_Hypothalamus	FUSION+JTI+SPrediXcan	3	8.79672e-08	0	0.021567	MIG=3 and MO=3; multi-tissue brain/nerve	优先进模块挖掘; MO交叉支持; 三方法过线
+7	CX3CR1	immune_inflammation	B_plus	priority_module	MIG_only	3	1.94818e-07	Artery_Tibial	FUSION+JTI+SPrediXcan	0	0.000849044	0	0.00381	not top classic GWAS; chemokine/microglia axis	优先进模块挖掘; 亚型未站稳，需coloc; 三方法过线
+8	CFDP1	vascular_anchor	A_known	positive_control	MIG+MO	3	3.13105e-07	Brain_Cerebellum	FUSION+JTI+SPrediXcan	3	2.96205e-07	0	0.00723169	near FHL5 classic locus	已知锚定/阳性对照，不宜当新发现主线; MO交叉支持; 三方法过线
+9	LINC00652	lncrna	C	deprioritize	MIG_only	3	8.17e-07	Brain_Amygdala	FUSION+JTI+SPrediXcan	0	2.78459e-05	0	0.000214186	lncRNA; subtype support weak	建议降权（lnc/组蛋白/复杂区/管家）; 亚型未站稳，需coloc; 三方法过线
+10	STAT6	immune_inflammation	A_minus	known_extend	MIG+MO	2	3.92714e-13	Whole_Blood	JTI+SPrediXcan	2	4.19261e-11	0	2.36886e-05	literature gene-level; FUSION not bonf	MO交叉支持
+11	HIST1H2BD	chromatin_histone	C	deprioritize	MIG+MA_weak	2	4.69374e-09	Brain_Hippocampus	JTI+SPrediXcan	0	0.00493481	2	3.24063e-08	histone; noisy class	建议降权（lnc/组蛋白/复杂区/管家）
+12	RPP21	complex_locus	C	deprioritize	MIG+MA_weak	2	8.08841e-09	Brain_Hypothalamus	JTI+SPrediXcan	0	0.0073043	2	4.84703e-12	often near complex/MHC-like regions	建议降权（lnc/组蛋白/复杂区/管家）
+13	ZSWIM8	brain_neuro	B	explore	MIG+MA_weak	2	4.27041e-08	Brain_Amygdala	JTI+SPrediXcan	0	0.00856991	2	5.85486e-07	many SPred tissues; FUSION not bonf	
+14	NDST2	matrix_glycosaminoglycan	B	explore	MIG+MA_weak	2	6.3165e-08	Nerve_Tibial	FUSION+JTI	0	0.00663613	1	4.16e-06	GAG synthesis; blood/nerve	
+15	RPSA	housekeeping	C	deprioritize	MIG_only	2	7.69017e-08	Whole_Blood	FUSION+SPrediXcan	0	0.000648271	0	0.00242	ribosomal; blood; low specificity	建议降权（lnc/组蛋白/复杂区/管家）; 亚型未站稳，需coloc
+16	AC009054.2	lncrna	C	deprioritize	MIG+MO	2	7.89e-08	Whole_Blood	FUSION+JTI	2	1.33e-07	0	0.009822	lncRNA; no SPred	建议降权（lnc/组蛋白/复杂区/管家）; MO交叉支持
+17	SLC25A38	vascular_extend	B	explore	MIG_only	2	8.44144e-08	Artery_Aorta	FUSION+JTI	0	0.000617529	0	0.000171604	mito transporter; artery JTI	亚型未站稳，需coloc
+18	LYVE1	lymphatic_endothelial	B	explore	MIG_only	2	1.52236e-07	Brain_Cerebellum	FUSION+SPrediXcan	0	4.90357e-05	0	4.15388e-05	cerebellum TWAS; lymphatic marker	亚型未站稳，需coloc
+19	UFL1	ufmylation_proteostasis	A_minus	priority_module	MIG+MO	2	1.56009e-07	Artery_Aorta	FUSION+SPrediXcan	3	5.32e-10	0	0.2312	strong gene-based literature; MO also strong	优先进模块挖掘; MO交叉支持
+20	PTBP2	brain_neuro	B	explore	MIG_only	2	1.56267e-07	Nerve_Tibial	FUSION+JTI	0	0.00504352	0	6.99894e-06	RNA splicing; nerve	亚型未站稳，需coloc
+21	LINC00310	lncrna	C	deprioritize	MIG_only	2	3.38884e-07	Artery_Aorta	JTI+SPrediXcan	0	2.06397e-05	0	0.0256333	lncRNA; FUSION weak	建议降权（lnc/组蛋白/复杂区/管家）; 亚型未站稳，需coloc
+22	REEP3	brain_neuro	B_plus	explore	MIG+MO	2	3.49444e-07	Brain_Hypothalamus	FUSION+JTI	2	2.46e-07	0	9.99945e-05	hypothalamus-specific	MO交叉支持
+23	ILRUN	brain_neuro	B	caution	MIG+MA_weak	2	5.72629e-07	Brain_Cerebellum	FUSION+JTI	0	0.07362	2	9.77313e-07	aka C6orf106; check chr6 LD	
+24	POLR3H	vascular_extend	B	caution	MIG+MA_weak	2	7.19e-07	Artery_Coronary	FUSION+SPrediXcan	0	9.03679e-05	1	3.92e-06	may colocalize with DESI1 region	
+25	XRCC6	dna_repair	B_minus	explore	MIG_only	2	7.924e-07	Brain_Frontal_Cortex_BA9	JTI+SPrediXcan	0	0.000101	0	0.00170744	brain; DNA repair	亚型未站稳，需coloc
+26	SOX7	vascular_extend	B	explore	MIG+MA_weak	2	8.04545e-07	Brain_Frontal_Cortex_BA9	FUSION+SPrediXcan	0	0.0428519	2	1.24463e-06	vascular development TF	
+27	DTD1	brain_neuro	B_minus	explore	MIG_only	2	8.12e-07	Brain_Anterior_cingulate_cortex_BA24	FUSION+SPrediXcan	0	6.00915e-05	0	4.18e-05	ACC/nerve	亚型未站稳，需coloc
+28	BCAR1	vascular_extend	A_minus	priority_module	MIG+MO	2	1.43904e-06	Artery_Tibial	FUSION+JTI	3	3.72537e-07	0	0.00358324	focal adhesion; artery-consistent; MO=strong	优先进模块挖掘; MO交叉支持
+29	AF131215.6	lncrna	C	deprioritize	MIG+MA_weak	2	1.61e-06	Brain_Anterior_cingulate_cortex_BA24	FUSION+JTI	0	0.1112	1	2.59e-06	lncRNA	建议降权（lnc/组蛋白/复杂区/管家）
+30	FAM167A-AS1	lncrna	C	deprioritize	MIG_only	2	1.7965e-06	Brain_Cerebellar_Hemisphere	FUSION+JTI	0	0.0925054	0	9.02836e-05	antisense lncRNA (was ENSG00000184608)	建议降权（lnc/组蛋白/复杂区/管家）; 亚型未站稳，需coloc
+31	RP5-1068E13.7	lncrna	C	deprioritize	MIG_only	2	1.83e-06	Whole_Blood	FUSION+JTI	0	0.000270036	0	0.000860935	lncRNA	建议降权（lnc/组蛋白/复杂区/管家）; 亚型未站稳，需coloc
+32	SLC35G5	brain_neuro	B_minus	explore	MIG_only	2	3.26191e-06	Brain_Anterior_cingulate_cortex_BA24	FUSION+JTI	0	0.07026	0	5.73e-05	brain; limited cross-pheno	亚型未站稳，需coloc
+33	SREBF2-AS1	lncrna	C	deprioritize	MIG_only	2	3.43e-06	Whole_Blood	FUSION+JTI	0	1.92253e-05	0	0.00703	antisense transcript	建议降权（lnc/组蛋白/复杂区/管家）; 亚型未站稳，需coloc
+34	RP11-78O7.2	lncrna	C	deprioritize	MIG_only	2	3.48257e-06	Brain_Hypothalamus	FUSION+JTI	0	0.008346	0	0.000439634	lncRNA	建议降权（lnc/组蛋白/复杂区/管家）; 亚型未站稳，需coloc

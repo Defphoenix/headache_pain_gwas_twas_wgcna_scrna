@@ -1,0 +1,23 @@
+# Large or regenerable inputs stay outside this tree.
+# Point MIGRAINE_PROJECT_ROOT at the analysis project that holds them.
+*.h5ad
+*.rds
+*.dcd
+*.fastq
+*.fastq.gz
+*.fq.gz
+*.mtx
+*.h5
+*.loom
+__pycache__/
+*.pyc
+.Rhistory
+.RData
+.Rproj.user/
+*_old*
+*_discarded*
+*.tmp
+data_raw/*
+!data_raw/.gitkeep
+verification/legacy_wgcna_fallback/
+verification/deprecated_hdwgcna_0.4.13/

@@ -1,0 +1,8 @@
+layer	count	label
+L0	34	All genes
+L1	26	Bryois usable eQTL
+L2	4	coloc PP.H4 >= 0.5
+L3	1	coloc PP.H4 >= 0.8
+L4	1	SuSiE suggestive
+L5	9	MR P < 0.05 (>=1 IV)
+L6	3	MR P < 0.05 (>=2 IV)
