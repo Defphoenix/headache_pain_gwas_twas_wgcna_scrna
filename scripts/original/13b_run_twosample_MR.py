@@ -15,6 +15,7 @@ Outputs under 08_results/11_multiSNP_MR/twosample_sensitivity/.
 from __future__ import annotations
 
 import argparse
+import os
 import csv
 import math
 import time
@@ -23,7 +24,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(os.environ["MIGRAINE_PROJECT_ROOT"]) if os.environ.get("MIGRAINE_PROJECT_ROOT") else Path(__file__).resolve().parents[1]
 DEFAULT_CAND = ROOT / "data/08_results/07_candidates/MIGRAINE.candidates.tsv"
 DEFAULT_PAIR = ROOT / "data/08_results/08_Bryois_eQTL/by_pair"
 DEFAULT_LONG = ROOT / "data/08_results/08_Bryois_eQTL/MIGRAINE.gene_cell_long.tsv"

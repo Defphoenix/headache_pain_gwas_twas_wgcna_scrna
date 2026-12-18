@@ -81,8 +81,10 @@ seurat_in <- file.path(
   project,
   "data/08_results/22_scRNA_GSE269117/10_hdWGCNA/00_seurat_input"
 )
-out_dir <- file.path(repo, "results_tables", "Fig5", "pbmc_metacell_wgcna")
-log_path <- file.path(repo, "verification", "run_logs", "pbmc_metacell_wgcna.log")
+out_env <- Sys.getenv("MIGRAINE_PBMC_OUT", unset = "")
+log_env <- Sys.getenv("MIGRAINE_PBMC_LOG", unset = "")
+out_dir <- if (nzchar(out_env)) out_env else file.path(repo, "results_tables", "Fig5", "pbmc_metacell_wgcna")
+log_path <- if (nzchar(log_env)) log_env else file.path(repo, "verification", "run_logs", "pbmc_metacell_wgcna.log")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 dir.create(dirname(log_path), recursive = TRUE, showWarnings = FALSE)
 
@@ -314,11 +316,13 @@ names(sizes) <- c("module_color", "n_genes")
 write.table(sizes, file.path(out_dir, "module_sizes.tsv"), sep = "\t", quote = FALSE, row.names = FALSE)
 
 log_msg("overlap with official bulk WGCNA tables already stored in this repository")
+bulk_env <- Sys.getenv("MIGRAINE_BULK_MODULE_DIR", unset = "")
+bulk_dir <- if (nzchar(bulk_env)) bulk_env else file.path(repo, "results_tables", "Fig5", "bulk_wgcna")
 bulk_gm <- read.delim(
-  file.path(repo, "results_tables", "Fig5", "bulk_wgcna", "gene_module.tsv"),
+  file.path(bulk_dir, "gene_module.tsv"),
   stringsAsFactors = FALSE
 )
-bulk_core_path <- file.path(repo, "results_tables", "Fig5", "bulk_wgcna", "core_genes_module_membership.tsv")
+bulk_core_path <- file.path(bulk_dir, "core_genes_module_membership.tsv")
 if (file.exists(bulk_core_path)) {
   bulk_core <- read.delim(bulk_core_path, stringsAsFactors = FALSE)
   m <- merge(bulk_core, core_tab, by = "gene", suffixes = c("_bulk", "_sc"), all = TRUE)
@@ -393,5 +397,7 @@ ver_txt <- c(
   paste("seed", params$seed),
   paste("networkType", params$network_type)
 )
-writeLines(redact(c(ver_txt, "", si)), file.path(repo, "env", "sessionInfo_pbmc_metacell_wgcna.txt"))
+si_env <- Sys.getenv("MIGRAINE_PBMC_SESSION", unset = "")
+si_path <- if (nzchar(si_env)) si_env else file.path(repo, "env", "sessionInfo_pbmc_metacell_wgcna.txt")
+writeLines(redact(c(ver_txt, "", si)), si_path)
 log_msg("DONE wrote tables under results_tables/Fig5/pbmc_metacell_wgcna")

@@ -18,7 +18,7 @@ REPO = Path(__file__).resolve().parents[1]
 PROJECT = Path(os.environ["MIGRAINE_PROJECT_ROOT"])
 MD_ROOT = PROJECT / "data/08_results/27_fig7_sc_drug/04_md"
 REC = PROJECT / "data/08_results/27_fig7_sc_drug/03_docking/receptors"
-OUT = REPO / "results_tables" / "Fig7"
+OUT = Path(os.environ["MIGRAINE_MD_OUT"]) if os.environ.get("MIGRAINE_MD_OUT") else REPO / "results_tables" / "Fig7"
 OUT.mkdir(parents=True, exist_ok=True)
 
 SYSTEMS = [

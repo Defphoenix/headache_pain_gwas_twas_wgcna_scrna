@@ -15,9 +15,15 @@ allowWGCNAThreads()
 options(stringsAsFactors = FALSE)
 
 ROOT <- Sys.getenv("MIGRAINE_PROJECT_ROOT")
+out_root <- Sys.getenv("MIGRAINE_OUT_ROOT", unset = "")
 IN <- file.path(ROOT, "data/08_results/22_scRNA_GSE269117/10_hdWGCNA/00_seurat_input")
-OUT <- file.path(ROOT, "data/08_results/22_scRNA_GSE269117/10_hdWGCNA")
-FIG5 <- file.path(ROOT, "temp/paper_fig_an/Fig5/Fig5G_wgcna/scRNA")
+if (nzchar(out_root)) {
+  OUT <- file.path(out_root, "pbmc_metacell_wgcna_archived")
+  FIG5 <- file.path(out_root, "fig_exports/Fig5G_wgcna/scRNA")
+} else {
+  OUT <- file.path(ROOT, "data/08_results/22_scRNA_GSE269117/10_hdWGCNA")
+  FIG5 <- file.path(ROOT, "fig_exports/Fig5G_wgcna/scRNA")
+}
 dir.create(file.path(OUT, "plots"), recursive = TRUE, showWarnings = FALSE)
 dir.create(FIG5, recursive = TRUE, showWarnings = FALSE)
 

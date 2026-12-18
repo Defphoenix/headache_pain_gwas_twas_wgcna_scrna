@@ -7,7 +7,8 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(os.environ["MIGRAINE_PROJECT_ROOT"])
-OUT = ROOT / "data/08_results/24_scRNA_core_overlay"
+_out_root = os.environ.get("MIGRAINE_OUT_ROOT")
+OUT = Path(_out_root) / "24_scRNA_core_overlay" if _out_root else ROOT / "data/08_results/24_scRNA_core_overlay"
 PBMC = ROOT / "data/08_results/22_scRNA_GSE269117"
 TG = ROOT / "data/08_results/23_scRNA_GSE197289"
 KO = ["PHACTR1", "LRP1", "CFDP1", "BCAR1", "STAT6", "SLC25A38"]
@@ -47,7 +48,7 @@ Added after user approval: cell communication, metabolism, immune, virtual KO (6
 Virtual KO is a **computational proxy** (high vs low expressors), not experimental knockout.
 TG SST-based KOs have small n_high — interpret cautiously; LRP1 in Fibroblast_Mgp is stronger.
 
-Animal GSE213105 + CRA029421: **not yet in temp/** — awaiting download.
+Animal GSE213105 + CRA029421: not present under data/ — awaiting download.
 Drug prediction: deferred.
 """
 )

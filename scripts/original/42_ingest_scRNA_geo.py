@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # Archived original script. Machine paths were rewritten to MIGRAINE_PROJECT_ROOT and MIGRAINE_USER_ROOT.
 # The default verification entry does not execute this file.
-"""Ingest GSE269117 + GSE197289 from temp/newdownload → data/09_scRNA/.
+"""Ingest GSE269117 + GSE197289 into data/09_scRNA/.
 
-Mirrors PRJEB40032 pattern: copy/extract into data/, build clinical tables,
-write README. Downstream analysis must read data/ only (never temp/).
+Source directory is --src or MIGRAINE_INGEST_SRC (default: data/09_scRNA_staging).
+Downstream analysis must read data/ only.
 """
 from __future__ import annotations
 import os
@@ -19,8 +19,8 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(os.environ["MIGRAINE_PROJECT_ROOT"])
-DEFAULT_SRC = ROOT / "temp/newdownload"
-DEFAULT_OUT = ROOT / "data/09_scRNA"
+DEFAULT_SRC = Path(os.environ.get("MIGRAINE_INGEST_SRC", ROOT / "data/09_scRNA_staging"))
+DEFAULT_OUT = Path(os.environ.get("MIGRAINE_OUT_ROOT", ROOT / "data/09_scRNA"))
 
 # GSM8306593_VM1_filtered_feature_bc_matrix.h5  (or _copy_.h5)
 H5_RE = re.compile(
@@ -113,7 +113,7 @@ def ingest_gse269117(src: Path, out_root: Path, force: bool = False) -> Path:
 
 Source: GEO [GSE269117](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE269117)
 (López-Escámez et al., *Immunology* 2024; Multiome PBMC).
-Ingested from `temp/newdownload/GSE269117_RAW.tar` (do **not** analyze from temp/).
+Ingested from the staging directory passed as --src (do **not** analyze from a staging folder).
 
 Paired scATAC: GEO GSE269114 (not ingested in this step).
 
@@ -251,7 +251,7 @@ def ingest_gse197289(src: Path, out_root: Path, force: bool = False) -> Path:
 Source: GEO [GSE197289](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE197289)
 (Yang / Renthal et al., *Neuron* 2022; TG cell atlas for migraine / headache).
 Browser: https://tg.painseq.com  
-Ingested from `temp/newdownload/GSE197289_*` (do **not** analyze from temp/).
+Ingested from the staging directory passed as --src (do **not** analyze from a staging folder).
 
 ## Contents
 | Subdir | Assay | Notes |
@@ -293,7 +293,7 @@ def main() -> None:
     top.write_text(
         """# 09_scRNA — single-cell / single-nucleus resources
 
-Ingested copies for pipeline use. **Never point analysis scripts at `temp/`.**
+Ingested copies for pipeline use. **Analysis scripts read this data directory.**
 
 | Dataset | Role | Path |
 |---------|------|------|

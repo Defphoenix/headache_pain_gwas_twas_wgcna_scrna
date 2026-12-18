@@ -5,11 +5,12 @@
 from __future__ import annotations
 
 import argparse
+import os
 import importlib.util
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(os.environ["MIGRAINE_PROJECT_ROOT"]) if os.environ.get("MIGRAINE_PROJECT_ROOT") else Path(__file__).resolve().parents[1]
 DEFAULT_OUT = ROOT / "data/08_results/18_mediation_MR/C_vascular"
 
 # Prefer well-known OpenGWAS IDs; script skips empty tophits gracefully.
@@ -28,7 +29,7 @@ def main() -> None:
     args = ap.parse_args()
     args.outdir.mkdir(parents=True, exist_ok=True)
 
-    path = ROOT / "scripts/34_mediation_metabolite.py"
+    path = Path(__file__).resolve().parent / "34_mediation_metabolite.py"
     spec = importlib.util.spec_from_file_location("med_met", path)
     mod = importlib.util.module_from_spec(spec)
     assert spec.loader is not None

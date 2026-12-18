@@ -7,7 +7,7 @@ Outputs:
   19_bulk_network/02_WGCNA_official/enrichment/
   22_scRNA_GSE269117/10_hdWGCNA/enrichment/
   The 10_hdWGCNA folder name is historical. The network is PBMC metacell WGCNA.
-  temp/paper_fig_an/Fig5/Fig5G_wgcna/enrichment/
+  fig_exports/Fig5G_wgcna/enrichment/  (or MIGRAINE_OUT_ROOT)
 """
 from __future__ import annotations
 import os
@@ -24,10 +24,15 @@ import pandas as pd
 import requests
 
 ROOT = Path(os.environ["MIGRAINE_PROJECT_ROOT"])
-BULK = ROOT / "data/08_results/19_bulk_network/02_WGCNA_official"
-SC = ROOT / "data/08_results/22_scRNA_GSE269117/10_hdWGCNA"
-FIG5 = ROOT / "temp/paper_fig_an/Fig5/Fig5G_wgcna/enrichment"
-OVERLAP = ROOT / "data/08_results/26_wgcna_bulk_sc_overlap"
+_out = os.environ.get("MIGRAINE_OUT_ROOT")
+BULK = Path(os.environ["MIGRAINE_BULK_MODULE_DIR"]) if os.environ.get("MIGRAINE_BULK_MODULE_DIR") else ROOT / "data/08_results/19_bulk_network/02_WGCNA_official"
+SC = Path(os.environ["MIGRAINE_PBMC_MODULE_DIR"]) if os.environ.get("MIGRAINE_PBMC_MODULE_DIR") else ROOT / "data/08_results/22_scRNA_GSE269117/10_hdWGCNA"
+if _out:
+    FIG5 = Path(_out) / "fig_exports/Fig5G_wgcna/enrichment"
+    OVERLAP = Path(_out) / "wgcna_bulk_sc_overlap"
+else:
+    FIG5 = ROOT / "fig_exports/Fig5G_wgcna/enrichment"
+    OVERLAP = ROOT / "data/08_results/26_wgcna_bulk_sc_overlap"
 
 LIBRARIES = [
     "GO_Biological_Process_2023",

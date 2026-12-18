@@ -5,12 +5,13 @@
 from __future__ import annotations
 
 import argparse
+import os
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(os.environ["MIGRAINE_PROJECT_ROOT"]) if os.environ.get("MIGRAINE_PROJECT_ROOT") else Path(__file__).resolve().parents[1]
 DEFAULT_CAND = ROOT / "data/08_results/07_candidates/MIGRAINE.candidates.tsv"
 DEFAULT_BASE = ROOT / "data/08_results/18_mediation_MR"
 DEFAULT_BULK = ROOT / "data/08_results/19_bulk_network/05_panel_overlay/MIGRAINE.panel_bulk_summary.tsv"

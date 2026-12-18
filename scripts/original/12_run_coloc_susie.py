@@ -11,6 +11,7 @@ All 34 genes retained; layers label support without dropping rows.
 from __future__ import annotations
 
 import argparse
+import os
 import csv
 import gzip
 import time
@@ -18,7 +19,7 @@ from pathlib import Path
 
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(os.environ["MIGRAINE_PROJECT_ROOT"]) if os.environ.get("MIGRAINE_PROJECT_ROOT") else Path(__file__).resolve().parents[1]
 DEFAULT_CAND = ROOT / "data/08_results/07_candidates/MIGRAINE.candidates.tsv"
 DEFAULT_PAIR = ROOT / "data/08_results/08_Bryois_eQTL/by_pair"
 DEFAULT_LONG = ROOT / "data/08_results/08_Bryois_eQTL/MIGRAINE.gene_cell_long.tsv"

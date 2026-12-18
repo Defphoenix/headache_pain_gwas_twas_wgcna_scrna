@@ -9,10 +9,18 @@ suppressPackageStartupMessages({
 })
 
 ROOT <- Sys.getenv("MIGRAINE_PROJECT_ROOT")
-BULK <- file.path(ROOT, "data/08_results/19_bulk_network/02_WGCNA_official")
-SC <- file.path(ROOT, "data/08_results/22_scRNA_GSE269117/10_hdWGCNA")
-OUT <- file.path(ROOT, "temp/paper_fig_an/Fig5/Fig5G_wgcna/overlap")
-OUT2 <- file.path(ROOT, "data/08_results/26_wgcna_bulk_sc_overlap")
+out_root <- Sys.getenv("MIGRAINE_OUT_ROOT", unset = "")
+bulk_env <- Sys.getenv("MIGRAINE_BULK_MODULE_DIR", unset = "")
+sc_env <- Sys.getenv("MIGRAINE_PBMC_MODULE_DIR", unset = "")
+BULK <- if (nzchar(bulk_env)) bulk_env else file.path(ROOT, "data/08_results/19_bulk_network/02_WGCNA_official")
+SC <- if (nzchar(sc_env)) sc_env else file.path(ROOT, "data/08_results/22_scRNA_GSE269117/10_hdWGCNA")
+if (nzchar(out_root)) {
+  OUT <- file.path(out_root, "fig_exports/Fig5G_wgcna/overlap")
+  OUT2 <- file.path(out_root, "wgcna_bulk_sc_overlap")
+} else {
+  OUT <- file.path(ROOT, "fig_exports/Fig5G_wgcna/overlap")
+  OUT2 <- file.path(ROOT, "data/08_results/26_wgcna_bulk_sc_overlap")
+}
 dir.create(OUT, recursive = TRUE, showWarnings = FALSE)
 dir.create(OUT2, recursive = TRUE, showWarnings = FALSE)
 

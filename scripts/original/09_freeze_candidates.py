@@ -10,9 +10,10 @@ from __future__ import annotations
 
 import argparse
 import csv
+import os
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(os.environ["MIGRAINE_PROJECT_ROOT"]) if os.environ.get("MIGRAINE_PROJECT_ROOT") else Path(__file__).resolve().parents[1]
 DEFAULT_REVIEW = ROOT / "data/08_results/06_TWAS_matrix/MIGRAINE.nbonf2_review.tsv"
 DEFAULT_OUT = ROOT / "data/08_results/07_candidates"
 FUSION_POS_DIR = ROOT / "data/04_FUSION/weights_unpacked"

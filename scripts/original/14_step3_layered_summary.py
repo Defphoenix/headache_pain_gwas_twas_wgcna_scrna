@@ -5,10 +5,11 @@
 from __future__ import annotations
 
 import argparse
+import os
 import csv
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(os.environ["MIGRAINE_PROJECT_ROOT"]) if os.environ.get("MIGRAINE_PROJECT_ROOT") else Path(__file__).resolve().parents[1]
 DEFAULT_CAND = ROOT / "data/08_results/07_candidates/MIGRAINE.candidates.tsv"
 DEFAULT_BRYOIS = ROOT / "data/08_results/08_Bryois_eQTL/MIGRAINE.bryois_hits.tsv"
 DEFAULT_COLOC = ROOT / "data/08_results/09_coloc/MIGRAINE.coloc_by_gene.tsv"

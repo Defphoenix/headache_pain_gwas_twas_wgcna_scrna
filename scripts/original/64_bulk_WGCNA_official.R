@@ -11,9 +11,15 @@ allowWGCNAThreads()
 options(stringsAsFactors = FALSE)
 
 ROOT <- Sys.getenv("MIGRAINE_PROJECT_ROOT")
+out_root <- Sys.getenv("MIGRAINE_OUT_ROOT", unset = "")
 IN <- file.path(ROOT, "data/07_WGCNA/PRJEB40032")
-OUT <- file.path(ROOT, "data/08_results/19_bulk_network/02_WGCNA_official")
-FIG5 <- file.path(ROOT, "temp/paper_fig_an/Fig5/Fig5G_wgcna/bulk")
+if (nzchar(out_root)) {
+  OUT <- file.path(out_root, "bulk_wgcna")
+  FIG5 <- file.path(out_root, "fig_exports/Fig5G_wgcna/bulk")
+} else {
+  OUT <- file.path(ROOT, "data/08_results/19_bulk_network/02_WGCNA_official")
+  FIG5 <- file.path(ROOT, "fig_exports/Fig5G_wgcna/bulk")
+}
 dir.create(OUT, recursive = TRUE, showWarnings = FALSE)
 dir.create(FIG5, recursive = TRUE, showWarnings = FALSE)
 dir.create(file.path(OUT, "plots"), recursive = TRUE, showWarnings = FALSE)

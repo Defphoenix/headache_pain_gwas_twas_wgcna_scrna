@@ -5,12 +5,13 @@
 from __future__ import annotations
 
 import argparse
+import os
 import csv
 import math
 from collections import Counter
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(os.environ["MIGRAINE_PROJECT_ROOT"]) if os.environ.get("MIGRAINE_PROJECT_ROOT") else Path(__file__).resolve().parents[1]
 DEFAULT_CAND = ROOT / "data/08_results/07_candidates/MIGRAINE.candidates.tsv"
 DEFAULT_PAIRS = ROOT / "data/08_results/13_SMR_HEIDI/inputs/pairs.tsv"
 DEFAULT_BY = ROOT / "data/08_results/13_SMR_HEIDI/by_pair"
