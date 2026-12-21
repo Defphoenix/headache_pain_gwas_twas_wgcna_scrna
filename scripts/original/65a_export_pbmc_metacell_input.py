@@ -3,7 +3,7 @@
 # The default verification entry does not execute this file.
 """Export GSE269117 annotated h5ad to MTX + metadata for PBMC metacell WGCNA.
 
-The output folder name 10_hdWGCNA is historical.
+The MTX export path under GSE269117 keeps a historical folder name.
 """
 from __future__ import annotations
 import os

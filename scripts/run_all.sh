@@ -17,7 +17,7 @@ pick_rscript() {
     return
   fi
   local candidate
-  # The conda directory may be named hdwgcna. That is only where WGCNA is installed.
+  # Prefer the local conda env that already has WGCNA and Matrix installed.
   for candidate in \
     "${MIGRAINE_USER_ROOT}/miniforge3/envs/hdwgcna/bin/Rscript" \
     "$(command -v Rscript 2>/dev/null || true)"

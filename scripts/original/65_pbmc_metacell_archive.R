@@ -4,7 +4,7 @@
 # Historical filename only. This is PBMC metacell WGCNA:
 # SampleID x celltype_coarse mean log1p, then WGCNA::blockwiseModules.
 # The live script is scripts/04_fig5_pbmc_wgcna/pbmc_metacell_wgcna.R.
-# The input folder name 10_hdWGCNA is the historical export directory.
+# The MTX input path uses a historical export directory name.
 suppressPackageStartupMessages({
   library(Matrix)
   library(WGCNA)
@@ -31,7 +31,6 @@ GENES11 <- c(
   "ILRUN", "POLR3H", "SOX7", "DTD1", "BCAR1", "LRP1"
 )
 
-has_hd <- requireNamespace("hdWGCNA", quietly = TRUE)
 has_seurat <- requireNamespace("Seurat", quietly = TRUE)
 message("PBMC metacell WGCNA. Seurat namespace present=", has_seurat)
 

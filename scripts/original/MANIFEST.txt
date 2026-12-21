@@ -67,8 +67,8 @@
 62_human_gbm_spagcn.py
 63_gse269117_marker_heatmap_diagonal.py
 64_bulk_WGCNA_official.R
-65_pbmc_hdWGCNA.R
-65a_export_pbmc_for_hdwgcna.py
+65_pbmc_metacell_archive.R
+65a_export_pbmc_metacell_input.py
 66_wgcna_core_overlap.R
 67_wgcna_module_enrichment.py
 70b_fig7_mouse_human_orthologs.R

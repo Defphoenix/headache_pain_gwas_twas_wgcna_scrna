@@ -2,7 +2,7 @@
 
 Outputs were written only under a new empty directory outside this repository and outside the existing analysis result tree. No file in `results_tables/` was replaced. Comparisons below are against those locked tables, or against the previous full result file when the locked table is a summary of it.
 
-Not rerun, by request: FinnGen standardization (`01`), TWAS model training (`02` / `06` / `07`), the 100 ns GPU trajectories (`73b_md_pipeline_gpu.sh`), SpaGCN fitting, and Monocle3 fitting. Their scripts stay in `scripts/original/`.
+Not rerun, by request: FinnGen standardization (`01`), TWAS model training (`02` / `06` / `07`), SpaGCN fitting, and Monocle3 fitting. Their scripts stay in `scripts/original/`. Compound-connectivity, docking, and MD scripts were removed from this repository when Fig. 7 was locked to ClusterGVis dual-core cotrend only.
 
 `temp/paper_fig_an` is no longer an output path for scripts `42`, `49`, `64`, `65`, `66`, or `67`. A vacuum run sets `MIGRAINE_OUT_ROOT`. The PBMC metacell script accepts `MIGRAINE_PBMC_OUT` and `MIGRAINE_BULK_MODULE_DIR`.
 

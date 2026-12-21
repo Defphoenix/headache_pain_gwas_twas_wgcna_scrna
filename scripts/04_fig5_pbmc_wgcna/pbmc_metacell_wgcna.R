@@ -6,12 +6,12 @@
 # group that has at least pbmc_metacell_min_cells cells, after a seeded cap of
 # pbmc_metacell_max_cells_per_group cells per group. The network is signed
 # blockwiseModules. Seed, power rule, and module-cutting parameters are read
-# from config/params.yaml and match the locked Fig. 5G run (power 20, 3009 genes,
-# 104 metacells).
+# from config/params.yaml and match the locked Fig. 5G run (power 20, 3006 genes,
+# 104 metacells, genes9 force set).
 #
 # The count matrix stays outside this repository, under MIGRAINE_PROJECT_ROOT.
-# The input directory name 10_hdWGCNA is a historical export folder name.
-# This script only reads the MTX exported there.
+# The MTX input lives under a historical export folder name that is kept only
+# as a filesystem path. This script only reads that MTX.
 #
 # Writes results_tables/Fig5/pbmc_metacell_wgcna/ and
 # env/sessionInfo_pbmc_metacell_wgcna.txt. Does not redraw paper figures and

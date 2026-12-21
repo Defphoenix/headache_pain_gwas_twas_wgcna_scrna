@@ -5,8 +5,8 @@
 
 Outputs:
   19_bulk_network/02_WGCNA_official/enrichment/
-  22_scRNA_GSE269117/10_hdWGCNA/enrichment/
-  The 10_hdWGCNA folder name is historical. The network is PBMC metacell WGCNA.
+  22_scRNA_GSE269117/<historical_export>/enrichment/
+  The PBMC network is metacell WGCNA. The default path still points at the historical MTX export folder.
   fig_exports/Fig5G_wgcna/enrichment/  (or MIGRAINE_OUT_ROOT)
 """
 from __future__ import annotations

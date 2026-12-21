@@ -35,15 +35,15 @@ Pending or failed steps: Fig5 PBMC metacell WGCNA.
 END check_before exit=0 elapsed_sec=0
 BEGIN pbmc_metacell_wgcna
 [1] TRUE
-2026-12-21 07:00:49 PBMC metacell WGCNA start. Method is WGCNA::blockwiseModules on sample x cell-type means. 
+2026-12-21 07:11:05 PBMC metacell WGCNA start. Method is WGCNA::blockwiseModules on sample x cell-type means. 
 Allowing multi-threading with up to 40 threads.
-2026-12-21 07:00:53 load MTX (genes x cells) and metadata 
-2026-12-21 07:02:32 build metacells: SampleID x celltype_coarse mean log1p 
-2026-12-21 07:02:47 metacell groups passing min cells: 104 
-2026-12-21 07:02:58 forced genes present: PHACTR1,CFDP1,STAT6,SLC25A38,REEP3,ILRUN,POLR3H,BCAR1 
-2026-12-21 07:02:58 metacells 104 genes 3006 
-2026-12-21 07:02:58 Mono_CD14 metacells 4 
-2026-12-21 07:02:58 soft threshold 
+2026-12-21 07:11:09 load MTX (genes x cells) and metadata 
+2026-12-21 07:12:47 build metacells: SampleID x celltype_coarse mean log1p 
+2026-12-21 07:13:02 metacell groups passing min cells: 104 
+2026-12-21 07:13:11 forced genes present: PHACTR1,CFDP1,STAT6,SLC25A38,REEP3,ILRUN,POLR3H,BCAR1 
+2026-12-21 07:13:11 metacells 104 genes 3006 
+2026-12-21 07:13:11 Mono_CD14 metacells 4 
+2026-12-21 07:13:11 soft threshold 
    Power SFT.R.sq  slope truncated.R.sq mean.k. median.k. max.k.
 1      1   0.7690  8.560          0.913  1700.0    1750.0   1970
 2      2   0.7000  4.090          0.919  1060.0    1090.0   1430
@@ -60,11 +60,11 @@ Allowing multi-threading with up to 40 threads.
 13    16   0.8180 -1.320          0.901    49.3      26.5    265
 14    18   0.8450 -1.330          0.923    38.5      18.5    231
 15    20   0.8660 -1.340          0.949    30.7      13.3    203
-2026-12-21 07:03:06 power 20 
-2026-12-21 07:03:06 blockwiseModules 
-2026-12-21 07:03:23 overlap with official bulk WGCNA tables already stored in this repository 
-2026-12-21 07:03:24 DONE wrote tables under results_tables/Fig5/pbmc_metacell_wgcna 
-END pbmc_metacell_wgcna exit=0 elapsed_sec=156
+2026-12-21 07:13:17 power 20 
+2026-12-21 07:13:17 blockwiseModules 
+2026-12-21 07:13:32 overlap with official bulk WGCNA tables already stored in this repository 
+2026-12-21 07:13:32 DONE wrote tables under results_tables/Fig5/pbmc_metacell_wgcna 
+END pbmc_metacell_wgcna exit=0 elapsed_sec=149
 BEGIN check_after
 # Verification report
 
@@ -98,4 +98,4 @@ Labels: **[全量重跑通过]** the step was run again in this repository; **[�
 
 Pending or failed steps: none.
 
-END check_after exit=0 elapsed_sec=1
+END check_after exit=0 elapsed_sec=0
