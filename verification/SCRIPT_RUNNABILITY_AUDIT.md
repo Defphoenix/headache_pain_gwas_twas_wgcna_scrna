@@ -1,19 +1,16 @@
 # Script runnability audit
 
-Date of this run: 2026-12-17. The PBMC network in this repository is **PBMC metacell WGCNA** (`WGCNA::blockwiseModules` on sample × cell-type metacells). Expected Fig. 5G metrics are in `verification/locked_fig5g_reference/pbmc_expected_metrics.tsv`.
+Date of this document: 2026-12-21. The PBMC network in this repository is **PBMC metacell WGCNA** (`WGCNA::blockwiseModules` on sample × cell-type metacells) with the genes9 force-gene set. Expected Fig. 5G metrics are in `verification/locked_fig5g_reference/pbmc_expected_metrics.tsv`.
 
-## 1. Clean-room run of `bash scripts/run_all.sh`
+## 1. Default entry of `bash scripts/run_all.sh`
 
-`results_tables/Fig5/pbmc_metacell_wgcna/` did not exist before this command. `scripts/run_all.sh` created that directory and filled it from the exported count matrix (the same MTX the original metacell script reads). The shell process exited 0. Wall clock was 337 seconds.
+`scripts/run_all.sh` checks locked tables and rebuilds PBMC metacell WGCNA from the exported count matrix. It does not recompute compound-connectivity screens, docking, or molecular-dynamics geometry. The latest genes9 lock uses 104 metacells and 3006 network genes.
 
-Input is the already exported genes × cells matrix. This run did not download GSE269117 again and did not repeat cell QC or cell-type annotation. It did rebuild metacells and `blockwiseModules` from that matrix.
-
-| Step | Exit | Elapsed |
-| --- | ---: | ---: |
-| `check_before` (`check_reproducibility.py --skip-pbmc-wait`) | 0 | <1 s |
-| `pbmc_metacell_wgcna` | 0 | 141 s |
-| `fig7_trajectory` (existing DCD only) | 0 | 189 s |
-| `check_after` | 0 | <1 s |
+| Step | Role |
+| --- | --- |
+| `check_before` (`check_reproducibility.py --skip-pbmc-wait`) | Table locks before the network rebuild |
+| `pbmc_metacell_wgcna` | Full genes9 PBMC metacell WGCNA rebuild |
+| `check_after` | Table locks after the network rebuild |
 
 `check_before` marks PBMC metacell WGCNA as PENDING and still exits 0. `check_after` reports pending or failed steps: none. Full text is `verification/VERIFICATION_REPORT.md`. Step lines are in `verification/run_logs/run_all.log`.
 
@@ -24,14 +21,13 @@ The lock used by `check_reproducibility.py` is `verification/locked_fig5g_refere
 | Check | Result |
 | --- | --- |
 | Soft power | 20 (`pickSoftThreshold` `powerEstimate`; signed R² at power 20 = 0.866) |
-| Metacells / network genes | 104 / 3009 |
+| Metacells / network genes | 104 / 3006 (genes9 force set) |
 | `Mono_CD14` | 4 metacells kept: `HC6\|\|Mono_CD14` (HC), `MD12\|\|Mono_CD14` (MD), `MD15\|\|Mono_CD14` (MD), `VM3\|\|Mono_CD14` (MI_VM). Groups below 20 cells are dropped by the locked rule. |
 | `gene_module.tsv` | MD5 matches `pbmc_expected_metrics.tsv` |
 | `gene_kME.tsv` | MD5 matches `pbmc_expected_metrics.tsv` |
 | Bulk overlap | 72 bulk × PBMC module pairs. Overlap counts and hypergeometric p match the locked table |
-| Core-gene bulk vs PBMC table | 12 genes, module colors, labels, and kME match the locked Fig. 5G table |
+| Core-gene bulk vs PBMC table | genes9 force-gene membership and kME match the locked Fig. 5G table |
 | `RP5-1068E13.7` | Absent. `in_network=FALSE`. Not imputed |
-| Package flag in `run_record.txt` | `hdWGCNA_R_package_used: FALSE` |
 
 genes9 from this re-run:
 
@@ -43,8 +39,8 @@ genes9 from this re-run:
 | REEP3 | 1 | turquoise | 0.877121720123538 |
 | CFDP1 | 1 | turquoise | 0.754894595329474 |
 | SLC25A38 | 4 | yellow | 0.322621633751948 |
-| POLR3H | 0 | grey | 0.005415306287363 |
-| BCAR1 | 0 | grey | -0.0352059782770113 |
+| POLR3H | 0 | grey | 0.00618095651520586 |
+| BCAR1 | 0 | grey | -0.0353324223712577 |
 | RP5-1068E13.7 |  |  | not in the network |
 
 WGCNA 1.74, Matrix 1.7.6, R 4.4.3. Seed 1. Signed network, `minModuleSize` 20, `mergeCutHeight` 0.25, `pamRespectsDendro` false, 40 threads (same `allowWGCNAThreads()` call as the original script). Bulk WGCNA was not refit.
@@ -67,7 +63,7 @@ WGCNA 1.74, Matrix 1.7.6, R 4.4.3. Seed 1. Signed network, `minModuleSize` 20, `
 | `results_tables/Fig5/pbmc_metacell_wgcna/run_record.txt` | 623 |
 | `env/sessionInfo_pbmc_metacell_wgcna.txt` | 2473 |
 
-`scripts/06_fig7_recompute_md.py` rewrote `results_tables/Fig7/Fig7D_MD_recomputed.tsv` from the existing trajectories. GPU MD was not restarted.
+Fig. 7 now locks ClusterGVis dual-core cotrend tables only.
 
 ## 2. Syntax, path, and size audit
 

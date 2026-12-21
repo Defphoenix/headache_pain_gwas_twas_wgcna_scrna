@@ -1,0 +1,10 @@
+gene	in_FUMA_input	FUMA_ensembl	FUMA_entrez	in_FUMA_GTEx_log2TPM	note
+PHACTR1	yes	ENSG00000112137	221692	yes	
+CFDP1	yes	ENSG00000153774	10428	yes	
+STAT6	yes	ENSG00000166888	6778	yes	
+SLC25A38	yes	ENSG00000144659	54977	yes	
+REEP3	yes	ENSG00000165476	221035	yes	
+ILRUN	yes	NA	NA	no	FUMA input symbol unresolved; absent from GTEx log2TPM
+POLR3H	yes	ENSG00000100413	171568	yes	
+BCAR1	yes	ENSG00000050820	9564	yes	
+RP5-1068E13.7	yes	ENSG00000273148	100270804	yes	present in the 34-gene FUMA GTEx export; absent from the locked genes11 heatmap

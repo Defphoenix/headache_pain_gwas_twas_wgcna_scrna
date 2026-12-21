@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Recompute locked summary statistics and write the verification reports.
 
-Does not retrain TWAS, SpaGCN, or Monocle3, and does not start GPU MD.
+Does not retrain TWAS, SpaGCN, or Monocle3.
 """
 
 from __future__ import annotations
@@ -216,28 +216,58 @@ def check_fig3(rep: Report):
 
 
 def check_fig4(rep: Report):
-    rows = read_tsv(REPO / "results_tables/Fig4/mediation_forest.tsv")
+    genes9 = set(GENES9)
+    fuma = {r["gene"]: r for r in read_tsv(REPO / "results_tables/Fig4/genes9_fuma.tsv")}
+    ok_fuma = (
+        list(fuma) == GENES9
+        and fuma["ILRUN"]["in_FUMA_GTEx_log2TPM"] == "no"
+        and fuma["RP5-1068E13.7"]["in_FUMA_GTEx_log2TPM"] == "yes"
+    )
+    gtex = read_csv(REPO / "results_tables/Fig4/gtex_log2TPM_genes9.csv")
+    gtex_genes = [r["symbol"] for r in gtex]
+    ok_gtex = gtex_genes == [
+        "PHACTR1", "CFDP1", "STAT6", "SLC25A38", "REEP3", "POLR3H", "BCAR1", "RP5-1068E13.7"
+    ] and "ILRUN" not in gtex_genes
+    rows = read_tsv(REPO / "results_tables/Fig4/mediation_forest_genes9.tsv")
     strict = [r for r in rows if r["tier"] == "Strict"]
     joint = [r for r in rows if r["tier"] == "Joint"]
     genes = {r["gene"] for r in rows}
-    ok = (
-        len(rows) == 9
+    ok_med = (
+        len(rows) == 8
         and len(strict) == 5
-        and len(joint) == 4
+        and len(joint) == 3
         and "STAT6" not in genes
-        and "SOX7" in genes
+        and "SOX7" not in genes
+        and genes.issubset(genes9)
         and close(strict[0]["p_med"], 0.0043283515273671, 1e-12)
     )
+    catalog = read_tsv(REPO / "results_tables/Fig4/gwas_catalog_top12.tsv")
+    path = read_tsv(REPO / "results_tables/Fig4/pathway_hits.tsv")
+    chord = read_tsv(REPO / "results_tables/Fig4/chord_links.tsv")
+    ok_ann = (
+        "genes9_overlap" in catalog[0]
+        and "n_genes9_overlap" in catalog[0]
+        and "is_genes9" in path[0]
+        and "genes9_overlap" in path[0]
+        and "is_genes9" in chord[0]
+        and close(catalog[0]["adjP"], 9.748821171812724e-10, 1e-20)
+    )
     rep.add(
-        "Fig4 mediation paths",
-        "[汇总表复算通过]" if ok else "FAIL",
-        f"{len(strict)} Strict and {len(joint)} Joint. STAT6 is not in the 9 same-sign paths. "
-        "SOX7 is Joint and is not in genes9. ILRUN has no GTEx expression row in the FUMA export used for Fig. 4.",
+        "Fig4 genes9 GTEx and mediation",
+        "[汇总表复算通过]" if ok_fuma and ok_gtex and ok_med else "FAIL",
+        f"FUMA genes9 table {len(fuma)} rows; GTEx valued genes {len(gtex)} including RP5; "
+        f"mediation {len(strict)} Strict + {len(joint)} Joint. ILRUN has no GTEx row.",
+    )
+    rep.add(
+        "Fig4 34-gene FUMA panorama annotations",
+        "[汇总表复算通过]" if ok_ann else "FAIL",
+        "gwas_catalog_top12, pathway_hits, and chord_links keep the original 34-gene FUMA statistics "
+        "and add genes9 overlap annotation columns. FUMA was not rerun.",
     )
     rep.add(
         "Fig4 FUMA / mediation model fitting",
         "[脚本归档未重训]",
-        "FUMA and two-step mediation were not rerun. ILRUN stays missing from the GTEx panel.",
+        "FUMA and two-step mediation were not rerun. OpenGWAS JWT is required to recompute mediation.",
     )
 
 
@@ -363,69 +393,60 @@ def check_fig6(rep: Report):
 
 
 def check_fig7_tables(rep: Report):
-    vina_path = REPO / "results_tables/Fig7/vina_scores.tsv"
-    vina = read_tsv(vina_path)
-    by = {r["system"]: float(r["vina_kcal_mol"]) for r in vina}
-    ok = (
-        close(by["STAT6_SH2__LY-83583"], -6.7, 1e-6)
-        and close(by["SLC25A38__LY-83583"], -7.3, 1e-6)
-        and close(by["SLC25A38__LDN-193189"], -8.7, 1e-6)
+    fig7 = REPO / "results_tables/Fig7"
+    forbidden = []
+    for path in fig7.rglob("*"):
+        if not path.is_file():
+            continue
+        name = path.name.lower()
+        if any(tok in name for tok in ("tau", "vina", "md_", "ly-83583", "ldn", "cmap", "dock")):
+            forbidden.append(path.name)
+        try:
+            text = path.read_text(errors="ignore")
+        except Exception:
+            continue
+        if any(tok in text for tok in ("LY-83583", "LDN-193189", "MM-GBSA", "Vina", "CMap", "tau_all_queries")):
+            forbidden.append(path.name)
+    markers = read_tsv(fig7 / "ClusterGVis_markers_in_clusters.tsv")
+    by = {(r["scope"], r["gene"]): r["cluster"] for r in markers}
+    ok_m = (
+        by.get(("NP", "Stat6")) == "1"
+        and by.get(("NP", "Slc25a38")) == "1"
+        and by.get(("sensory", "Stat6")) == "3"
+        and by.get(("sensory", "Slc25a38")) == "3"
     )
-    failed = (REPO / "results_tables/Fig7/SLC25A38__LDN-193189_FAILED.txt").read_text().lower()
+    summary = {r["scope"]: r for r in read_tsv(fig7 / "ClusterGVis_run_summary.tsv")}
+    ok_s = (
+        int(float(summary["NP"]["k"])) == 4
+        and int(float(summary["sensory"]["k"])) == 4
+        and int(float(summary["NP"]["n_cells"])) == 2881
+        and int(float(summary["sensory"]["n_cells"])) == 23670
+    )
+    stats = read_tsv(fig7 / "ClusterGVis_dual_core_cotrend_stats.tsv")
+    anchors = {(r["scope"], r["marker_anchor"], r["gene_mouse"]) for r in stats}
+    ok_c = (
+        ("NP", "Slc25a38", "Slc25a38") in anchors
+        and ("NP", "Stat6", "Stat6") in anchors
+        and ("sensory", "Slc25a38", "Slc25a38") in anchors
+        and ("sensory", "Stat6", "Stat6") in anchors
+        and len(stats) >= 100
+    )
+    ortho = read_tsv(fig7 / "dual_core_mouse_human_orthologs.tsv")
+    ok_o = {r["gene_mouse"]: r["gene_human"] for r in ortho} == {"Slc25a38": "SLC25A38", "Stat6": "STAT6"}
+    curves = read_tsv(fig7 / "ClusterGVis_NP_marker_bin_curves.tsv")
+    ok_b = len(curves) == 80 and max(int(r["bin"]) for r in curves) == 40
     rep.add(
-        "Fig7 Vina scores",
-        "[汇总表复算通过]" if ok and "no production trajectory" in failed else "FAIL",
-        "LY–STAT6 -6.7, LY–SLC -7.3, LDN–SLC -8.7. LDN minimization failed; no production trajectory.",
-    )
-    limits = (REPO / "results_tables/Fig7/MD_limits.txt").read_text() if (REPO / "results_tables/Fig7/MD_limits.txt").exists() else ""
-    archived = (REPO / "results_tables/Fig7/Fig7D_MD_summary_archived.tsv")
-    arch = {r["system"]: r for r in read_tsv(archived)}
-    ok_arch = (
-        close(arch["STAT6_SH2__LY-83583"]["dt_ps_from_log"], 0.004, 1e-6)
-        and close(arch["STAT6_SH2__LY-83583"]["lig_vs_first_median_A"], 9.9106, 1e-3)
-        and close(arch["STAT6_SH2__LY-83583"]["lig_vs_input_median_A"], 11.3550, 1e-3)
-        and close(arch["SLC25A38__LY-83583"]["lig_vs_first_median_A"], 3.7859, 1e-3)
-        and close(arch["SLC25A38__LY-83583"]["dt_ps_from_log"], 0.002, 1e-6)
-    )
-    rep.add(
-        "Fig7 archived MD summary",
-        "[汇总表复算通过]" if ok_arch else "FAIL",
-        "Archived summary kept for comparison. STAT6 dt=0.004 ps from the log; ligand median RMSD vs first frame 9.91 Å. "
-        "SLC25A38 ligand median RMSD vs first frame 3.79 Å. MM-GBSA is absent.",
-    )
-    recomputed = REPO / "results_tables/Fig7/Fig7D_MD_recomputed.tsv"
-    if not recomputed.exists():
-        rep.add(
-            "Fig7 trajectory geometry",
-            "PENDING",
-            "Recompute script has not written Fig7D_MD_recomputed.tsv yet.",
-        )
-        return
-    rec = {r["system"]: r for r in read_tsv(recomputed)}
-    ok_r = True
-    bits = []
-    for system, keys in (
-        ("STAT6_SH2__LY-83583", ("lig_vs_first_median_A", "lig_vs_input_median_A", "dt_ps_from_log", "hbond_mean", "contact_4A_mean")),
-        ("SLC25A38__LY-83583", ("lig_vs_first_median_A", "lig_vs_input_median_A", "dt_ps_from_log", "hbond_mean", "contact_4A_mean")),
-    ):
-        for key in keys:
-            a = float(rec[system][key])
-            b = float(arch[system][key])
-            tol = 0.05 if "dt" not in key else 1e-4
-            if "hbond" in key or "contact" in key:
-                tol = 0.05
-            match = close(a, b, tol)
-            ok_r = ok_r and match
-            bits.append(f"{system} {key} recomputed={a:.4f} archived={b:.4f}")
-    rep.add(
-        "Fig7 trajectory geometry",
-        "[原始轨迹复算通过]" if ok_r else "FAIL",
-        "Existing DCD files were reread. " + "; ".join(bits) + ". GPU MD was not restarted.",
+        "Fig7 ClusterGVis dual-core cotrend",
+        "[汇总表复算通过]" if ok_m and ok_s and ok_c and ok_o and ok_b and not forbidden else "FAIL",
+        "NP and sensory ClusterGVis tables are locked. "
+        f"NP markers in cluster 1; sensory markers in cluster 3; cotrend rows={len(stats)}. "
+        "Fig. 7 no longer stores connectivity, docking, or MD outputs. "
+        + (f"Forbidden leftovers: {sorted(set(forbidden))}." if forbidden else "No connectivity/docking/MD leftovers."),
     )
     rep.add(
-        "Fig7 100 ns GPU MD",
+        "Fig7 ClusterGVis / ortholog scripts",
         "[脚本归档未重训]",
-        "73b_md_pipeline_gpu.sh is archived and was not executed.",
+        "74_fig7_clustergvis_cotrend.R and the ortholog helpers are archived. Wet-lab TG staining is outside this repository.",
     )
 
 
@@ -436,8 +457,8 @@ LOCKED_GENES9 = {
     "SLC25A38": ("4", "yellow", 0.322621633751948),
     "REEP3": ("1", "turquoise", 0.877121720123538),
     "ILRUN": ("1", "turquoise", 0.851986332350354),
-    "POLR3H": ("0", "grey", 0.005415306287363),
-    "BCAR1": ("0", "grey", -0.0352059782770113),
+    "POLR3H": ("0", "grey", 0.00618095651520586),
+    "BCAR1": ("0", "grey", -0.0353324223712577),
 }
 
 
@@ -504,8 +525,6 @@ def check_pbmc_metacell_wgcna(rep: Report):
         and power == expected["power"]
         and sizes_ok
     )
-    package_unused = "hdWGCNA_R_package_used: FALSE" in record
-
     ref_ov_path = REPO / "verification/locked_fig5g_reference/module_overlap_counts.tsv"
     new_ov_path = out / "module_overlap_counts.tsv"
     overlap_ok = False
@@ -522,19 +541,28 @@ def check_pbmc_metacell_wgcna(rep: Report):
         overlap_note = f"overlap rows {len(new_ov)} match locked counts and hypergeometric p={overlap_ok}"
 
     session = REPO / "env/sessionInfo_pbmc_metacell_wgcna.txt"
-    session_ok = session.exists() and "hdWGCNA_R_package_used: FALSE" in session.read_text()
+    session_ok = session.exists() and "PBMC metacell WGCNA" in session.read_text()
+    disease = REPO / "results_tables/Fig5/pbmc_disease_group_dual_core.csv"
+    disease_ok = False
+    disease_note = "disease-group dual-core table missing"
+    if disease.exists():
+        drows = read_csv(disease)
+        keys = {(r["gene"], r["group"]) for r in drows}
+        need = {(g, grp) for g in ("STAT6", "SLC25A38") for grp in ("HC", "MI", "VM", "MD", "MI_VM")}
+        disease_ok = keys == need and len(drows) == 10
+        disease_note = f"disease-group dual-core rows={len(drows)}"
     ok = all([
-        gene_ok, rp5_ok, module_ok, kme_ok, size_ok, package_unused,
-        mono_ok, overlap_ok, session_ok,
+        gene_ok, rp5_ok, module_ok, kme_ok, size_ok,
+        mono_ok, overlap_ok, session_ok, disease_ok,
     ])
     rep.add(
         "Fig5 PBMC metacell WGCNA",
         "[全量重跑通过]" if ok else "FAIL",
-        "WGCNA::blockwiseModules on sample x cell-type metacells; hdWGCNA R package not used. "
+        "WGCNA::blockwiseModules on sample x cell-type metacells with genes9 force genes. "
         f"power={power} metacells={n_meta} genes={n_genes} Mono_CD14 metacells={len(mono_ids)} "
         f"gene_module md5 match={module_ok} gene_kME md5 match={kme_ok}. "
         + "; ".join(bits)
-        + f". RP5 left missing={rp5_ok}. {overlap_note}.",
+        + f". RP5 left missing={rp5_ok}. {overlap_note}. {disease_note}.",
     )
     rep.add(
         "Fig5 bulk WGCNA PRJEB40032",
@@ -547,14 +575,24 @@ def check_hygiene(rep: Report):
     too_big = []
     dirty = []
     discarded = []
+    banned = []
+    ban_tokens = ("LY-83583", "LDN-193189", "MM-GBSA", "Vina", "CMap", "tau_all_queries")
+    skip_ban_rels = {
+        "verification/check_reproducibility.py",
+        "verification/VERIFICATION_REPORT.md",
+    }
     for path in REPO.rglob("*"):
         if not path.is_file():
             continue
+        rel = path.relative_to(REPO).as_posix()
+        # Never scan git internals or generated verification logs for content bans.
+        if rel.startswith(".git/") or rel.startswith("verification/run_logs/"):
+            continue
         if path.stat().st_size > 50 * 1024 * 1024:
-            too_big.append(path.relative_to(REPO).as_posix())
+            too_big.append(rel)
         name = path.name
         if "_old" in name or "_discarded" in name or name.endswith("_old"):
-            discarded.append(path.relative_to(REPO).as_posix())
+            discarded.append(rel)
         if path.suffix.lower() in {".png", ".pdf", ".gz", ".h5ad", ".rds"}:
             continue
         try:
@@ -562,13 +600,20 @@ def check_hygiene(rep: Report):
         except Exception:
             continue
         if any(needle in text for needle in forbidden_needles()):
-            dirty.append(path.relative_to(REPO).as_posix())
-    ok = not too_big and not dirty and not discarded
+            dirty.append(rel)
+        if rel in skip_ban_rels:
+            continue
+        if any(tok in text for tok in ban_tokens) or any(
+            tok.lower() in name.lower() for tok in ("ly-83583", "vina", "mm-gbsa", "cmap")
+        ):
+            banned.append(rel)
+    ok = not too_big and not dirty and not discarded and not banned
     rep.add(
         "Repository hygiene",
         "[汇总表复算通过]" if ok else "FAIL",
         f"files >50 MB: {too_big or 'none'}; discarded names: {discarded or 'none'}; "
-        f"path or username leftovers: {dirty or 'none'}.",
+        f"path or username leftovers: {dirty or 'none'}; "
+        f"connectivity/docking/MD leftovers: {banned or 'none'}.",
     )
 
 
@@ -614,7 +659,7 @@ def main():
         rep.add(
             "Fig5 PBMC metacell WGCNA",
             "PENDING",
-            "Checked before PBMC metacell WGCNA. The network is WGCNA::blockwiseModules on sample x cell-type metacells.",
+            "Checked before PBMC metacell WGCNA. The network is WGCNA::blockwiseModules on sample x cell-type metacells with genes9 force genes.",
         )
         rep.add(
             "Fig5 bulk WGCNA PRJEB40032",

@@ -1,12 +1,11 @@
 method: PBMC metacell WGCNA
 implementation: SampleID x celltype_coarse mean log1p(CP10k), then WGCNA::blockwiseModules
-hdWGCNA_R_package_used: FALSE
 seed 1
 max_cells_per_group 800
 min_cells 20
 n_cells_after_cap 38030
 n_metacells 104
-n_genes_network 3009
+n_genes_network 3006
 chosen_power 20
 networkType signed
 TOMType signed

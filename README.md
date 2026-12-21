@@ -7,11 +7,11 @@ This tree archives the analysis scripts for the migraine multi-omics manuscript 
 ## Layout
 
 - `config/params.yaml` — seeds and locked thresholds. `project_root: ".."` is the analysis project next to this repository.
-- `scripts/original/` — archived scripts `01`–`77` and `73b_md_pipeline_gpu.sh`, with machine paths removed.
+- `scripts/original/` — archived analysis scripts with machine paths removed.
 - `scripts/04_fig5_pbmc_wgcna/pbmc_metacell_wgcna.R` — the live PBMC network.
 - `scripts/run_all.sh` — default verification entry. The full-from-scratch entry is documented there and is not run by default.
 - `results_tables/` — small tables used to check Fig. 2–Fig. 7, including the Fig. 3, Fig. 4, and Fig. 7 plotting sources. Fig. 6 does not include human GBM slices.
-- `results_tables/Fig5/pbmc_metacell_wgcna/` — output of PBMC metacell WGCNA.
+- `results_tables/Fig5/pbmc_metacell_wgcna/` — output of PBMC metacell WGCNA with the genes9 force-gene set.
 - `verification/locked_fig5g_reference/` — expected Fig. 5G metrics and the bulk-overlap counts.
 - `verification/VERIFICATION_REPORT.md` — one status label per step.
 
@@ -27,21 +27,28 @@ Archived scripts read those variables. They do not contain a machine path.
 ## What the default entry runs
 
 1. Recompute GWAS locus counts, TWAS gene counts, and beta concordance from the stored summary tables.
-2. Recompute genes9, dual-core, and mediation counts from the stored tables.
-3. Run PBMC metacell WGCNA (`WGCNA::blockwiseModules` on sample × cell-type metacells) from the exported count matrix.
-4. Recompute Fig. 7 ligand and Cα RMSD from the existing trajectories when those files are present under `MIGRAINE_PROJECT_ROOT`. This does not start a new GPU simulation.
-5. Write `verification/VERIFICATION_REPORT.md`.
+2. Recompute genes9, dual-core, mediation, and Fig. 7 ClusterGVis locks from the stored tables.
+3. Run PBMC metacell WGCNA (`WGCNA::blockwiseModules` on sample × cell-type metacells) from the exported count matrix with the genes9 force-gene set.
+4. Write `verification/VERIFICATION_REPORT.md`.
 
 ## What it does not run
 
-3×13 TWAS training, 100 ns GPU MD, SpaGCN fitting, and Monocle3 fitting stay archived. Their status is **脚本归档未重训**. See the commented block at the bottom of `scripts/run_all.sh`.
+3×13 TWAS training, SpaGCN fitting, and Monocle3 fitting stay archived. Their status is **脚本归档未重训**. See the commented block at the bottom of `scripts/run_all.sh`.
 
 ## PBMC network
 
-The PBMC coexpression result is **PBMC metacell WGCNA** (`WGCNA::blockwiseModules` on sample × cell-type metacells). Each metacell is the mean log1p(CP10k) of one SampleID × celltype_coarse group with at least 20 cells, after a seeded cap of 800 cells per group (`pbmc_metacell_seed: 1`). The network is signed, `minModuleSize` 20, `mergeCutHeight` 0.25, `pamRespectsDendro` false. Soft power is `pickSoftThreshold` `powerEstimate` (locked run: 20).
+The PBMC coexpression result is **PBMC metacell WGCNA** (`WGCNA::blockwiseModules` on sample × cell-type metacells). Each metacell is the mean log1p(CP10k) of one SampleID × celltype_coarse group with at least 20 cells, after a seeded cap of 800 cells per group (`pbmc_metacell_seed: 1`). The network is signed, `minModuleSize` 20, `mergeCutHeight` 0.25, `pamRespectsDendro` false. Soft power is `pickSoftThreshold` `powerEstimate` (locked run: 20). Force genes are the eight genes9 coding symbols present in the matrix. `RP5-1068E13.7` is absent and is not imputed.
 
-MD in the PBMC cohort is Meniere disease and is only a disease control. The primary contrast is MI_VM versus HC.
+MD in the PBMC cohort is Meniere disease and is only a disease control. The primary contrast is MI_VM versus HC. `results_tables/Fig5/pbmc_disease_group_dual_core.csv` reports STAT6 and SLC25A38 detection rates and means in HC, MI, VM, MD, and MI_VM.
+
+## Fig. 4
+
+Fig. 4A GTEx and Fig. 4D mediation are locked to genes9 (`genes9_fuma.tsv`, `gtex_log2TPM_genes9.csv`, `mediation_forest_genes9.tsv`). Fig. 4B–C keep the upstream 34-gene TWAS discovery FUMA panorama (`gwas_catalog_top12.tsv`, `pathway_hits.tsv`, `chord_links.tsv`) and annotate genes9 overlaps without recomputing or refiltering `adjP`. See `results_tables/Fig4/README.md`.
 
 ## Fig. 6
 
-Spatial checks keep the normal mouse 10x sagittal-posterior section and the GSE147747 / GSE201610 backups. Human GBM tumor slices are not copied into `results_tables/Fig6`.
+Spatial checks keep the normal mouse 10x sagittal-posterior section and the GSE147747 / GSE201610 backups. Human GBM tumor slices are not copied into `results_tables/Fig6`. Author table writers for Fig. 6B and the NP inflammation contrast are archived under `scripts/original/fig6_*.R`.
+
+## Fig. 7
+
+Fig. 7 is trigeminal-ganglion pseudotime dual-core (`Slc25a38` / `Stat6`) ClusterGVis co-trend clustering, plus mouse–human orthology for those genes. Wet-lab trigeminal staining images are supplied outside this repository. Connectivity screens, docking, and molecular-dynamics tables are not part of this repository.

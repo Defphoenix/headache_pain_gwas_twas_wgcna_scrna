@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
-# Default entry: locked-table checks, PBMC metacell WGCNA, and Fig. 7 trajectory recompute.
+# Default entry: locked-table checks and PBMC metacell WGCNA.
 # PBMC metacell WGCNA is WGCNA::blockwiseModules on sample x cell-type metacells.
-# It does not load the hdWGCNA R package.
-# Does not train TWAS, start GPU MD, fit SpaGCN, or fit Monocle3.
+# Does not train TWAS, fit SpaGCN, or fit Monocle3.
 set -euo pipefail
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
@@ -19,7 +18,6 @@ pick_rscript() {
   fi
   local candidate
   # The conda directory may be named hdwgcna. That is only where WGCNA is installed.
-  # pbmc_metacell_wgcna.R does not load the hdWGCNA R package.
   for candidate in \
     "${MIGRAINE_USER_ROOT}/miniforge3/envs/hdwgcna/bin/Rscript" \
     "$(command -v Rscript 2>/dev/null || true)"
@@ -82,22 +80,6 @@ if [[ "${RUN_PBMC_WGCNA:-1}" == "1" ]]; then
   run_step "pbmc_metacell_wgcna" "${RSCRIPT_BIN}" "${REPO}/scripts/04_fig5_pbmc_wgcna/pbmc_metacell_wgcna.R"
 fi
 
-if [[ "${RUN_MD_RECOMPUTE:-1}" == "1" ]]; then
-  MD_PY="${MD_PYTHON:-}"
-  if [[ -z "${MD_PY}" && -x "${MIGRAINE_USER_ROOT}/miniforge3/envs/fig7md/bin/python" ]]; then
-    MD_PY="${MIGRAINE_USER_ROOT}/miniforge3/envs/fig7md/bin/python"
-  fi
-  if [[ -n "${MD_PY}" ]]; then
-    run_step "fig7_trajectory" "${MD_PY}" "${REPO}/scripts/06_fig7_recompute_md.py"
-  else
-    {
-      echo "BEGIN fig7_trajectory"
-      echo "END fig7_trajectory exit=0 elapsed_sec=0"
-      echo "MD python with mdtraj was not found; trajectory recompute skipped"
-    } | tee -a "${RUN_LOG}"
-  fi
-fi
-
 redact_run_log
 run_step "check_after" "${PY}" "${REPO}/verification/check_reproducibility.py"
 redact_run_log
@@ -115,15 +97,12 @@ echo "  verification/VERIFICATION_REPORT.md"
 #   01–09   FinnGen standardize, S-PrediXcan, FUSION, JTI, 34-gene freeze
 #   10–27   Bryois coloc / SuSiE / MR / SMR+HEIDI and subtype supplements
 #   29–41   Bulk QC, WGCNA, pathways, mediation
+#           34_mediation_metabolite.py needs a personal OpenGWAS JWT
 #   42–54   GSE269117, GSE197289, mouse TG
+#   fig6_*  Author Fig. 6 panel/table writers (archived notebooks)
 #   57–63   Visium maps and SpaGCN, including the GBM script
 #           Fig. 6 of this repository drops human GBM outputs
 #   64–67   Bulk WGCNA and PBMC metacell WGCNA overlap
 #           The live PBMC network is scripts/04_fig5_pbmc_wgcna/pbmc_metacell_wgcna.R
-#           Historical filenames under scripts/original/ still contain the
-#           string hdWGCNA. Those scripts do not call the hdWGCNA R package.
-#   70–77   Signatures, CMap, docking, ClusterGVis / Monocle3
-#   73b_md_pipeline_gpu.sh
-#           100 ns GPU MD. Do not start it to regenerate Fig. 7D.
-#           Recompute geometry with scripts/06_fig7_recompute_md.py.
+#   70b/70c/74  Dual-core orthologs and ClusterGVis co-trend (Fig. 7)
 # ---------------------------------------------------------------------------

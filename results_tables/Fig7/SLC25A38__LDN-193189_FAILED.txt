@@ -1,1 +1,0 @@
-SLC25A38__LDN-193189: smoke minimization energy exploded; no production trajectory; no RMSD/MM-GBSA figure.

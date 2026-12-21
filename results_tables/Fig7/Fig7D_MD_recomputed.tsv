@@ -1,3 +1,0 @@
-system	n_frames	time_start_ns	time_end_ns	dt_ps_from_log	residue_offset_ref_minus_md	ca_vs_first_median_A	lig_vs_first_median_A	lig_vs_first_frac_lt_5A	lig_vs_input_median_A	hbond_mean	contact_4A_mean	potential_median_kJ_mol	mmgbsa	ref_note
-STAT6_SH2__LY-83583	12500	0.00800	100.00000	0.004000	479	5.8659	9.9106	0.0024	11.3550	1.7211	60.8773	-20296.2346	not_computed	4Y5U residues 480-640
-SLC25A38__LY-83583	25000	0.00400	100.00000	0.002000	0	8.1436	3.7859	0.9861	5.3649	2.1047	48.3914	-26197.3937	not_computed	AlphaFold Q96DW6

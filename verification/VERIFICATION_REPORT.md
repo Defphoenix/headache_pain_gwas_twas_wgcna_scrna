@@ -11,8 +11,9 @@ Labels: **[全量重跑通过]** the step was run again in this repository; **[�
 | Fig2 3×13 TWAS model training | [脚本归档未重训] | S-PrediXcan, FUSION, and JTI weights were not retrained. Scripts 01–09 are in scripts/original/. |
 | Fig3 genes9 lock | [汇总表复算通过] | 9 genes; RP5 noise_flag=True Endo MR P=0.042907. |
 | Fig3 dual-core coloc / MR / SMR | [汇总表复算通过] | STAT6 MO PP.H4=0.901832 (strict), MIG PP.H4=0.448262 (soft); SLC25A38 MIG PP.H4=0.857028. |
-| Fig4 mediation paths | [汇总表复算通过] | 5 Strict and 4 Joint. STAT6 is not in the 9 same-sign paths. SOX7 is Joint and is not in genes9. ILRUN has no GTEx expression row in the FUMA export used for Fig. 4. |
-| Fig4 FUMA / mediation model fitting | [脚本归档未重训] | FUMA and two-step mediation were not rerun. ILRUN stays missing from the GTEx panel. |
+| Fig4 genes9 GTEx and mediation | [汇总表复算通过] | FUMA genes9 table 9 rows; GTEx valued genes 8 including RP5; mediation 5 Strict + 3 Joint. ILRUN has no GTEx row. |
+| Fig4 34-gene FUMA panorama annotations | [汇总表复算通过] | gwas_catalog_top12, pathway_hits, and chord_links keep the original 34-gene FUMA statistics and add genes9 overlap annotation columns. FUMA was not rerun. |
+| Fig4 FUMA / mediation model fitting | [脚本归档未重训] | FUMA and two-step mediation were not rerun. OpenGWAS JWT is required to recompute mediation. |
 | Fig5 expression percentages | [汇总表复算通过] | STAT6 PBMC Mono_CD16 38.15%; SLC25A38 PBMC B 3.61%; human TG SST 40.88% / 46.72%; mouse TG NP 55.22% / 38.49%. RP5-1068E13.7 is present only as a blank row (no zero imputation). |
 | Fig5 PBMC contrast | [汇总表复算通过] | Primary contrast is MI_VM vs HC. MD is Meniere disease and is a disease control only. |
 | Fig6 mouse TG differential expression | [汇总表复算通过] | IS vs Naive padj<0.05: NF1 Slc25a38, PEP Stat6, TRPM8 Stat6, cLTMR Slc25a38. CSD vs Naive padj<0.05 count=0. |
@@ -21,12 +22,10 @@ Labels: **[全量重跑通过]** the step was run again in this repository; **[�
 | Fig6 GSE147747 / GSE201610 backup | [汇总表复算通过] | GSE201610 Spearman=0.189 p=0.5567; GSE147747 Spearman=-0.147 p=0.6488. |
 | Fig6 human GBM exclusion | [汇总表复算通过] | No GBM tumor-slice table is stored under results_tables/Fig6. |
 | Fig6 SpaGCN and Monocle3 training | [脚本归档未重训] | Domain labels and mouse TG trajectories were not refit. Scripts are in scripts/original/. |
-| Fig7 Vina scores | [汇总表复算通过] | LY–STAT6 -6.7, LY–SLC -7.3, LDN–SLC -8.7. LDN minimization failed; no production trajectory. |
-| Fig7 archived MD summary | [汇总表复算通过] | Archived summary kept for comparison. STAT6 dt=0.004 ps from the log; ligand median RMSD vs first frame 9.91 Å. SLC25A38 ligand median RMSD vs first frame 3.79 Å. MM-GBSA is absent. |
-| Fig7 trajectory geometry | [原始轨迹复算通过] | Existing DCD files were reread. STAT6_SH2__LY-83583 lig_vs_first_median_A recomputed=9.9106 archived=9.9106; STAT6_SH2__LY-83583 lig_vs_input_median_A recomputed=11.3550 archived=11.3550; STAT6_SH2__LY-83583 dt_ps_from_log recomputed=0.0040 archived=0.0040; STAT6_SH2__LY-83583 hbond_mean recomputed=1.7211 archived=1.7211; STAT6_SH2__LY-83583 contact_4A_mean recomputed=60.8773 archived=60.8773; SLC25A38__LY-83583 lig_vs_first_median_A recomputed=3.7859 archived=3.7859; SLC25A38__LY-83583 lig_vs_input_median_A recomputed=5.3649 archived=5.3649; SLC25A38__LY-83583 dt_ps_from_log recomputed=0.0020 archived=0.0020; SLC25A38__LY-83583 hbond_mean recomputed=2.1047 archived=2.1047; SLC25A38__LY-83583 contact_4A_mean recomputed=48.3914 archived=48.3914. GPU MD was not restarted. |
-| Fig7 100 ns GPU MD | [脚本归档未重训] | 73b_md_pipeline_gpu.sh is archived and was not executed. |
-| Fig5 PBMC metacell WGCNA | [全量重跑通过] | WGCNA::blockwiseModules on sample x cell-type metacells; hdWGCNA R package not used. power=20 metacells=104 genes=3009 Mono_CD14 metacells=4 gene_module md5 match=True gene_kME md5 match=True. PHACTR1 green/M5 kME=0.737; CFDP1 turquoise/M1 kME=0.755; STAT6 green/M5 kME=0.836; SLC25A38 yellow/M4 kME=0.323; REEP3 turquoise/M1 kME=0.877; ILRUN turquoise/M1 kME=0.852; POLR3H grey/M0 kME=0.005; BCAR1 grey/M0 kME=-0.035. RP5 left missing=True. overlap rows 72 match locked counts and hypergeometric p=True. |
+| Fig7 ClusterGVis dual-core cotrend | [汇总表复算通过] | NP and sensory ClusterGVis tables are locked. NP markers in cluster 1; sensory markers in cluster 3; cotrend rows=200. Fig. 7 no longer stores connectivity, docking, or MD outputs. No connectivity/docking/MD leftovers. |
+| Fig7 ClusterGVis / ortholog scripts | [脚本归档未重训] | 74_fig7_clustergvis_cotrend.R and the ortholog helpers are archived. Wet-lab TG staining is outside this repository. |
+| Fig5 PBMC metacell WGCNA | [全量重跑通过] | WGCNA::blockwiseModules on sample x cell-type metacells with genes9 force genes. power=20 metacells=104 genes=3006 Mono_CD14 metacells=4 gene_module md5 match=True gene_kME md5 match=True. PHACTR1 green/M5 kME=0.737; CFDP1 turquoise/M1 kME=0.755; STAT6 green/M5 kME=0.836; SLC25A38 yellow/M4 kME=0.323; REEP3 turquoise/M1 kME=0.877; ILRUN turquoise/M1 kME=0.852; POLR3H grey/M0 kME=0.006; BCAR1 grey/M0 kME=-0.035. RP5 left missing=True. overlap rows 72 match locked counts and hypergeometric p=True. disease-group dual-core rows=10. |
 | Fig5 bulk WGCNA PRJEB40032 | [脚本归档未重训] | Official bulk modules were copied for the overlap table. blockwiseModules was not refit. |
-| Repository hygiene | [汇总表复算通过] | files >50 MB: none; discarded names: none; path or username leftovers: none. |
+| Repository hygiene | [汇总表复算通过] | files >50 MB: none; discarded names: none; path or username leftovers: none; connectivity/docking/MD leftovers: none. |
 
 Pending or failed steps: none.

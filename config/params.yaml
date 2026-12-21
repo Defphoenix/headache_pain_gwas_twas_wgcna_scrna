@@ -12,20 +12,16 @@ pbmc_metacell_tom_type: signed
 pbmc_metacell_min_module_size: 20
 pbmc_metacell_merge_cut_height: 0.25
 pbmc_metacell_pam_respects_dendro: false
-# genes11 plus LRP1. LRP1 is force-included in this network and is not part of genes9.
+# genes9 coding genes present in the PBMC expression matrix. RP5-1068E13.7 is absent and is not imputed.
 pbmc_network_force_genes:
   - PHACTR1
   - CFDP1
   - STAT6
   - SLC25A38
-  - LYVE1
   - REEP3
   - ILRUN
   - POLR3H
-  - SOX7
-  - DTD1
   - BCAR1
-  - LRP1
 
 gws_p: 5.0e-8
 twas_mig_n_methods_bonf_min: 2
@@ -58,12 +54,6 @@ exclude_human_gbm: true
 
 rp5_symbol: RP5-1068E13.7
 rp5_imputation: forbidden
-
-md_thermostat_K: 310
-md_solvent: GBSA-OBC2
-stat6_receptor: PDB_4Y5U_SH2
-slc25a38_receptor: AlphaFold_Q96DW6
-mmgbsa_computed: false
 
 genes9:
   - PHACTR1

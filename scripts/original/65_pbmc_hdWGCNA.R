@@ -3,8 +3,7 @@
 # The default verification entry does not execute this file.
 # Historical filename only. This is PBMC metacell WGCNA:
 # SampleID x celltype_coarse mean log1p, then WGCNA::blockwiseModules.
-# It does not call the hdWGCNA R package. The live script is
-# scripts/04_fig5_pbmc_wgcna/pbmc_metacell_wgcna.R.
+# The live script is scripts/04_fig5_pbmc_wgcna/pbmc_metacell_wgcna.R.
 # The input folder name 10_hdWGCNA is the historical export directory.
 suppressPackageStartupMessages({
   library(Matrix)
@@ -34,7 +33,7 @@ GENES11 <- c(
 
 has_hd <- requireNamespace("hdWGCNA", quietly = TRUE)
 has_seurat <- requireNamespace("Seurat", quietly = TRUE)
-message("PBMC metacell WGCNA. hdWGCNA R package is not called. namespace present=", has_hd, " Seurat=", has_seurat)
+message("PBMC metacell WGCNA. Seurat namespace present=", has_seurat)
 
 message("[1] load MTX")
 counts <- readMM(file.path(IN, "counts.mtx"))
@@ -238,8 +237,7 @@ write.table(sizes, file.path(OUT, "module_sizes.tsv"), sep = "\t", quote = FALSE
 writeLines(c(
   "# PBMC metacell WGCNA",
   "- method: SampleID x celltype metacell means, then WGCNA::blockwiseModules",
-  "- The hdWGCNA R package is not called.",
-  paste0("- hdWGCNA namespace present but unused: ", has_hd),
+  paste0("- historical export folder used for MTX input"),
   paste0("- power=", power, " genes=", ncol(datExpr), " metacells=", nrow(datExpr)),
   "- traits: Contrast (HC/MI_VM/MD) + celltype"
 ), file.path(OUT, "README.md"))

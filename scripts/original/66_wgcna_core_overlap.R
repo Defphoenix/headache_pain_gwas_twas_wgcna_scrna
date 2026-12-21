@@ -3,7 +3,7 @@
 # The default verification entry does not execute this file.
 # Cross-compare bulk WGCNA vs PBMC metacell WGCNA.
 # The sc path below is the historical export directory name. The network is
-# WGCNA::blockwiseModules on sample x cell-type metacells, not the hdWGCNA R package.
+# WGCNA::blockwiseModules on sample x cell-type metacells.
 suppressPackageStartupMessages({
   library(WGCNA)
 })

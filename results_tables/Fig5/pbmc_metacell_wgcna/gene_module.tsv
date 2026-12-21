@@ -2,14 +2,10 @@ gene	module_label	module_color
 SLC25A38	4	yellow
 PHACTR1	5	green
 ILRUN	1	turquoise
-SOX7	0	grey
 REEP3	1	turquoise
-LYVE1	0	grey
 STAT6	5	green
-LRP1	1	turquoise
 BCAR1	0	grey
 CFDP1	1	turquoise
-DTD1	2	blue
 POLR3H	0	grey
 AFF3	3	brown
 BANK1	3	brown
@@ -1109,6 +1105,7 @@ CD63	1	turquoise
 DIP2B	5	green
 CSTB	4	yellow
 APBA2	2	blue
+LRP1	1	turquoise
 FOXN3	1	turquoise
 LRP12	1	turquoise
 ATF7IP	2	blue

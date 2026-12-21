@@ -1,5 +1,4 @@
 method: PBMC metacell WGCNA (WGCNA::blockwiseModules on sample x cell-type metacells)
-hdWGCNA_R_package_used: FALSE
 WGCNA 1.74
 Matrix 1.7.6
 seed 1

@@ -1,0 +1,5 @@
+scope	gene_mouse	gene_human	cluster	n_cotrend_top50	marker_spearman_vs_bin	early10_mean	late10_mean
+NP	Slc25a38	SLC25A38	1	50	0.480034	0.209749	0.573573
+NP	Stat6	STAT6	1	50	0.370989	0.379270	0.831420
+sensory	Slc25a38	SLC25A38	3	50	0.313523	0.239291	0.294449
+sensory	Stat6	STAT6	3	50	0.326266	0.383707	0.494942

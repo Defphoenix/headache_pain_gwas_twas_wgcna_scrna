@@ -1,7 +1,7 @@
 #!/usr/bin/env Rscript
 # Archived original script. Machine paths were rewritten to MIGRAINE_PROJECT_ROOT and MIGRAINE_USER_ROOT.
 # The default verification entry does not execute this file.
-# Build mouse → human 1:1 symbol map via biomaRt for Fig7 CMap signatures.
+# Build mouse → human 1:1 symbol map via biomaRt for Fig7 dual-core orthologs.
 suppressPackageStartupMessages({
   library(biomaRt)
 })

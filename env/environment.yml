@@ -14,6 +14,6 @@ dependencies:
   - r-biocmanager
   - bioconductor-harmony
 # PBMC metacell WGCNA needs r-wgcna and r-matrix only.
-# Do not install or load the hdWGCNA R package for this analysis.
+# Official PBMC network uses WGCNA::blockwiseModules on metacells.
 # scripts/04_fig5_pbmc_wgcna/pbmc_metacell_wgcna.R writes
 # env/sessionInfo_pbmc_metacell_wgcna.txt.

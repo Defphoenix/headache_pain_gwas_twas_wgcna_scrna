@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
 # PBMC metacell WGCNA (WGCNA::blockwiseModules on sample x cell-type metacells).
-# Does not load or call the hdWGCNA R package.
+# Official PBMC network for this repository.
 #
 # Metacells are mean log1p(CP10k) expression within each SampleID x celltype_coarse
 # group that has at least pbmc_metacell_min_cells cells, after a seeded cap of
@@ -10,8 +10,8 @@
 # 104 metacells).
 #
 # The count matrix stays outside this repository, under MIGRAINE_PROJECT_ROOT.
-# The input directory name 10_hdWGCNA is the historical export folder. This
-# script only reads the MTX that was exported there.
+# The input directory name 10_hdWGCNA is a historical export folder name.
+# This script only reads the MTX exported there.
 #
 # Writes results_tables/Fig5/pbmc_metacell_wgcna/ and
 # env/sessionInfo_pbmc_metacell_wgcna.txt. Does not redraw paper figures and
@@ -72,7 +72,7 @@ stopifnot(
   !is.na(params$seed),
   params$network_type == "signed",
   params$tom_type == "signed",
-  length(params$force_genes) == 12L,
+  length(params$force_genes) == 8L,
   length(params$genes9) == 9L
 )
 
@@ -113,7 +113,7 @@ on.exit({
   }
 }, add = TRUE)
 
-log_msg("PBMC metacell WGCNA start. Method is WGCNA::blockwiseModules on sample x cell-type means. The hdWGCNA R package is not loaded.")
+log_msg("PBMC metacell WGCNA start. Method is WGCNA::blockwiseModules on sample x cell-type means.")
 
 need <- c("Matrix", "WGCNA")
 missing <- need[!vapply(need, requireNamespace, logical(1), quietly = TRUE)]
@@ -365,7 +365,6 @@ n_threads <- tryCatch(WGCNA::WGCNAnThreads(), error = function(e) NA_integer_)
 writeLines(c(
   "method: PBMC metacell WGCNA",
   "implementation: SampleID x celltype_coarse mean log1p(CP10k), then WGCNA::blockwiseModules",
-  "hdWGCNA_R_package_used: FALSE",
   paste("seed", params$seed),
   paste("max_cells_per_group", params$max_cells),
   paste("min_cells", params$min_cells),
@@ -391,7 +390,6 @@ writeLines(c(
 si <- capture.output(sessionInfo())
 ver_txt <- c(
   "method: PBMC metacell WGCNA (WGCNA::blockwiseModules on sample x cell-type metacells)",
-  "hdWGCNA_R_package_used: FALSE",
   paste("WGCNA", as.character(packageVersion("WGCNA"))),
   paste("Matrix", as.character(packageVersion("Matrix"))),
   paste("seed", params$seed),

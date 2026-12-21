@@ -1,6 +1,0 @@
-Geometry was recomputed from the existing production trajectories.
-MM-GBSA was not computed.
-SLC25A38–LDN-193189 has no production trajectory: minimization failed.
-STAT6 SH2–LY-83583 ligand leaves the dock; use dt from md.log, not a conflicting DONE.json.
-Ligand RMSD is after C-alpha alignment, without a second fit on the ligand.
-Ligand residue name UNK is excluded from the protein selection.
