@@ -10,6 +10,8 @@ These tables were copied or summarized from stored analysis outputs. Marker rank
   - `mean_expr` is the mean of the annotated object's log1p-normalized matrix.
   - `pct_expr` is the percentage of cells with expression greater than 0. The B-cell BANK1 rate matches the stored C2e detection fraction.
 - `pbmc_qc_summary.csv` — cell count and the median and quartiles of `n_genes_by_counts`, `total_counts`, and `pct_counts_mt` for the same six cell types.
+- `pbmc_umap_full_meta_markers.tsv.gz` — 14,000-cell plotting sample from the annotated object. UMAP coordinates, leiden, celltype_coarse, Contrast, and Group_code are copied from that object. All 264 Mono_CD14 cells are kept. The other five cell types are sampled with seed 1, stratified by celltype_coarse and Group_code. Expression columns are the object's log1p-normalized values rounded to 3 decimals: IL7R, CD8A, NKG7, MS4A1, LYZ, CSF1R, FCGR3A, STAT6, SLC25A38.
+- `pbmc_leiden_to_celltype.tsv` — full-object leiden to celltype_coarse map. There are 12 leiden clusters, and each cluster has one annotation.
 
 ## Bulk PRJEB40032
 
