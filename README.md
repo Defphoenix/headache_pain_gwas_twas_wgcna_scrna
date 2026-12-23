@@ -12,6 +12,7 @@ This tree archives the analysis scripts for the migraine multi-omics manuscript 
 - `scripts/run_all.sh` — default verification entry. The full-from-scratch entry is documented there and is not run by default.
 - `results_tables/` — small tables used to check Fig. 2–Fig. 7, including the Fig. 3, Fig. 4, and Fig. 7 plotting sources. Fig. 6 does not include human GBM slices.
 - `results_tables/Fig5/pbmc_metacell_wgcna/` — output of PBMC metacell WGCNA with the genes9 force-gene set.
+- `results_tables/Fig5/row1_extra/` — PBMC classical-marker and QC summaries, plus PRJEB40032 bulk volcano, sample, and top-DEG log2(CPM+1) tables for Fig. 5 plotting.
 - `verification/locked_fig5g_reference/` — expected Fig. 5G metrics and the bulk-overlap counts.
 - `verification/VERIFICATION_REPORT.md` — one status label per step.
 
