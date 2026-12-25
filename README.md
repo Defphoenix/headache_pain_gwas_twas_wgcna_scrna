@@ -48,7 +48,7 @@ Fig. 4A GTEx and Fig. 4D mediation are locked to genes9 (`genes9_fuma.tsv`, `gte
 
 ## Fig. 6
 
-Spatial checks keep the normal mouse 10x sagittal-posterior section and the GSE147747 / GSE201610 backups. Human GBM tumor slices are not copied into `results_tables/Fig6`. Author table writers for Fig. 6B and the NP inflammation contrast are archived under `scripts/original/fig6_*.R`.
+Spatial checks keep the normal mouse 10x sagittal-posterior section and the GSE147747 / GSE201610 backups. Human GBM tumor slices are not copied into `results_tables/Fig6`. Author table writers for Fig. 6B and the NP inflammation contrast are archived under `scripts/original/fig6_*.R`. Official 10x hires H&E images, scalefactors, and coronal SpaGCN domain markers are in `results_tables/Fig6/visium_hires/`.
 
 ## Fig. 7
 
