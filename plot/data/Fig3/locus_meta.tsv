@@ -1,0 +1,3 @@
+gene	cell	chr	lead_SNP	lead_bp	window_lo	window_hi	PP.H4.abf	coloc_layer	MR_beta	MR_p	SMR_beta	SMR_p	HEIDI_p	n_gwas_snps	n_eqtl_snps	n_ld	n_gwas_with_r2	n_eqtl_with_r2	n_gwas_with_beta	n_eqtl_with_beta
+SLC25A38	Excitatory_neurons	3	rs3772146	39406713	38383512	40383325	0.857028	pass_strict	-0.130952	0.000308363	-0.130952	0.0003083629	0.7249253	5000	3892	1697	348	779	5000	3892
+STAT6	Excitatory_neurons	12	rs324013	57116878	56117024	58116720	0.448262	fail	-0.200394	0.000183973	-0.200157	0.0001854364	0.07712669	8000	557	1452	525	557	8000	557

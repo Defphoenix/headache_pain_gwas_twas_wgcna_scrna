@@ -1,0 +1,18 @@
+dataset	module_color	n_genes_enriched	top_library	top_term	adj_pval	pval
+bulk	black	78	GO_Biological_Process_2023	Regulation Of Vascular Endothelial Growth Factor Production (GO:0010574)	0.0627580670034187	0.0001390719790039
+bulk	blue	400	GO_Biological_Process_2023	Peptide Biosynthetic Process (GO:0043043)	1.850405113404729e-23	1.2360755600565987e-26
+bulk	brown	400	GO_Biological_Process_2023	T Cell Activation (GO:0042110)	0.0132732044036652	1.4099778287279643e-05
+bulk	green	273	MSigDB_Hallmark_2020	heme Metabolism	1.7790982125069068e-14	4.808373547315964e-16
+bulk	magenta	38	MSigDB_Hallmark_2020	Glycolysis	0.0449700093388537	0.0064242870484076
+bulk	pink	60	MSigDB_Hallmark_2020	Interferon Alpha Response	1.290705901674735e-37	7.170588342637417e-39
+bulk	red	95	GO_Biological_Process_2023	B Cell Receptor Signaling Pathway (GO:0050853)	1.5918642010569295e-10	7.959321005284647e-13
+bulk	turquoise	400	GO_Biological_Process_2023	Positive Regulation Of DNA-templated Transcription (GO:0045893)	5.441792946382496e-11	2.7154655421070343e-14
+bulk	yellow	400	MSigDB_Hallmark_2020	TNF-alpha Signaling via NF-kB	1.964053100559004e-77	4.178836384168094e-79
+scRNA	black	69	GO_Biological_Process_2023	Calcitonin Family Receptor Signaling Pathway (GO:0097646)	0.103236682990125	0.0001743862888346
+scRNA	blue	400	GO_Biological_Process_2023	T Cell Receptor Signaling Pathway (GO:0050852)	1.0199403883955019e-16	4.505037051216881e-20
+scRNA	brown	344	GO_Biological_Process_2023	B Cell Receptor Signaling Pathway (GO:0050853)	1.4534487640200588e-12	7.946685423838484e-16
+scRNA	green	247	MSigDB_Hallmark_2020	Allograft Rejection	0.0017521395372793	4.074743109951958e-05
+scRNA	pink	41	MSigDB_Hallmark_2020	Allograft Rejection	3.770327257988668e-09	2.2178395635227455e-10
+scRNA	red	87	GO_Biological_Process_2023	Hemopoiesis (GO:0030097)	0.0650356206835177	7.91187599556177e-05
+scRNA	turquoise	400	MSigDB_Hallmark_2020	Inflammatory Response	1.0641827478931331e-10	2.171801526312517e-12
+scRNA	yellow	290	GO_Biological_Process_2023	Cytoplasmic Translation (GO:0002181)	9.81539998040228e-132	6.377777765043716e-135

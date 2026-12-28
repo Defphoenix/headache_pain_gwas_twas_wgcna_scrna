@@ -1,0 +1,21 @@
+"group","Description","pvalue","ratio"
+"C1","developmental cell growth",1.58746813418766e-14,6.79156908665105
+"C1","vesicle-mediated transport in synapse",4.92289567167872e-14,7.02576112412178
+"C1","axon guidance",5.89146224226195e-14,6.3231850117096
+"C1","neuron projection guidance",6.46102362589444e-14,6.3231850117096
+"C1","protein localization to cell periphery",9.12468941968561e-14,7.72833723653396
+"C2","synapse assembly",5.27331597150532e-30,8.79478827361564
+"C2","regulation of synapse organization",1.93655947222826e-29,9.77198697068404
+"C2","regulation of synapse structure or activity",6.37883610951338e-29,9.77198697068404
+"C2","regulation of cell junction assembly",2.91800613124992e-23,7.65472312703583
+"C2","postsynapse organization",3.18350161713675e-22,7.49185667752443
+"C3","axo-dendritic transport",5.65364705920245e-21,5.36912751677852
+"C3","cytoskeleton-dependent intracellular transport",1.73996726218195e-18,6.71140939597315
+"C3","transport along microtubule",1.01787547028057e-17,6.26398210290828
+"C3","axonal transport",1.24737652527411e-17,4.25055928411633
+"C3","vesicle localization",8.26342498115499e-17,6.48769574944072
+"C4","cytoplasmic translation",1.5023687010467e-50,8.38323353293413
+"C4","vesicle-mediated transport in synapse",6.16628232888252e-36,8.26347305389222
+"C4","energy derivation by oxidation of organic compounds",5.81112841088292e-35,9.58083832335329
+"C4","translation at synapse",6.92843885509517e-34,3.7125748502994
+"C4","translation at postsynapse",6.92843885509517e-34,3.7125748502994

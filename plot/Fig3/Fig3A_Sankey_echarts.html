@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>Figure 3A — Single-Cell eQTL Causal Routing (Apache ECharts 5 JS Interactive Color Studio)</title>
+<script src="../assets/echarts.min.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 18px 20px 28px 20px;
+    background: #F4F6F9;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: #111827;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Interactive Color Control Panel (hidden cleanly during export/print) */
+  .studio-bar {
+    width: 1360px;
+    background: #FFFFFF;
+    border: 1px solid #D8E0EA;
+    border-radius: 6px;
+    padding: 11px 16px;
+    margin-bottom: 14px;
+    font-size: 12px;
+    color: #334155;
+    box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+  }
+  .studio-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .studio-row + .studio-row {
+    margin-top: 9px;
+    padding-top: 9px;
+    border-top: 1px solid #EEF2F6;
+  }
+  .ctrl-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .ctrl-label {
+    font-weight: 700;
+    color: #0F172A;
+    font-size: 11.5px;
+    margin-right: 2px;
+  }
+  .preset-btn {
+    padding: 4px 10px;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    background: #F8FAFC;
+    color: #1E293B;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .preset-btn:hover { background: #E2E8F0; }
+  .preset-btn.active {
+    background: #1E293B;
+    color: #FFFFFF;
+    border-color: #1E293B;
+  }
+  .swatch-pick {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 4px;
+    padding: 2px 6px 2px 4px;
+    font-size: 11px;
+    color: #334155;
+  }
+  .swatch-pick input[type="color"] {
+    width: 18px;
+    height: 18px;
+    border: none;
+    padding: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .slider-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.2px;
+  }
+  .slider-wrap input[type="range"] { width: 76px; cursor: pointer; }
+  select.mode-sel {
+    padding: 3px 6px;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    font-size: 11.5px;
+    background: #FFFFFF;
+    color: #0F172A;
+  }
+  .action-btn {
+    padding: 5px 11px;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    background: #FFFFFF;
+    color: #0F172A;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .action-btn:hover { background: #F1F5F9; }
+  .action-btn.primary {
+    background: #2563EB;
+    color: #FFFFFF;
+    border-color: #2563EB;
+  }
+  .action-btn.primary:hover { background: #1D4ED8; }
+  #copy-toast {
+    font-size: 11px;
+    color: #15803D;
+    font-weight: 700;
+    display: none;
+  }
+
+  /* =========================================================================
+     Main Publication Figure Canvas (Pure White, Strict CNS Editorial Grammar)
+     ========================================================================= */
+  #fig-canvas {
+    width: 1360px;
+    background: #FFFFFF;
+    padding: 22px 26px 16px 26px;
+    border: 1px solid #E2E8F0;
+    position: relative;
+  }
+  .fig-header {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    margin-bottom: 14px;
+  }
+  .panel-tag {
+    font-size: 21px;
+    font-weight: 800;
+    color: #111827;
+    line-height: 1;
+  }
+  .panel-title {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #111827;
+    letter-spacing: -0.01em;
+  }
+
+  .col-headers {
+    position: relative;
+    height: 20px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 0;
+  }
+  .col-hdr-item {
+    position: absolute;
+    top: 1px;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+
+  .main-body {
+    display: flex;
+    align-items: flex-start;
+    position: relative;
+  }
+  .sankey-wrap {
+    position: relative;
+    width: 970px;
+    height: 550px;
+    flex-shrink: 0;
+  }
+  #sankey-chart {
+    width: 970px;
+    height: 550px;
+  }
+  #bracket-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 970px;
+    height: 550px;
+    pointer-events: none;
+  }
+
+  /* Standardized Nature / NEJM Right-Side Annotation Column (NO rounded cards!) */
+  .annot-col {
+    width: 338px;
+    padding-left: 22px;
+    padding-top: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .sec-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .sec-sub {
+    font-size: 10.5px;
+    font-weight: 400;
+    color: #64748B;
+  }
+
+  /* Authentic Academic Three-Line Table */
+  table.cns-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.2px;
+    color: #1F2937;
+    border-top: 1.4px solid #111827;
+    border-bottom: 1.4px solid #111827;
+  }
+  table.cns-table thead th {
+    padding: 5px 6px;
+    font-weight: 700;
+    color: #111827;
+    border-bottom: 0.8px solid #111827;
+    text-align: right;
+    font-size: 11.3px;
+  }
+  table.cns-table thead th:first-child {
+    text-align: left;
+    padding-left: 2px;
+  }
+  table.cns-table tbody td {
+    padding: 4.5px 6px;
+    text-align: right;
+    border-bottom: 0.4px solid #EEF2F6;
+    font-variant-numeric: tabular-nums;
+  }
+  table.cns-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+  table.cns-table tbody td:first-child {
+    text-align: left;
+    padding-left: 2px;
+    color: #374151;
+  }
+  .gene-th { font-style: italic; }
+  .val-strong {
+    font-weight: 700;
+    color: #111827;
+  }
+  .val-pass {
+    font-weight: 700;
+    color: #15803D;
+  }
+  .val-dim {
+    color: #6B7280;
+  }
+  .bar-cell {
+    position: relative;
+  }
+  .mini-bar-bg {
+    display: inline-block;
+    width: 78px;
+    text-align: right;
+    position: relative;
+    padding: 1px 4px;
+  }
+  .mini-bar-fill {
+    position: absolute;
+    left: 0;
+    top: 1px;
+    bottom: 1px;
+    opacity: 0.22;
+    pointer-events: none;
+  }
+  .mini-bar-txt {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Standardized 8-Brain-Cell Coverage Table (Three-line minimalist key) */
+  table.cov-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.8px;
+    color: #1F2937;
+    border-top: 1.2px solid #111827;
+    border-bottom: 1.2px solid #111827;
+  }
+  table.cov-table thead th {
+    padding: 4.5px 4px;
+    font-weight: 700;
+    color: #111827;
+    border-bottom: 0.7px solid #111827;
+    text-align: left;
+  }
+  table.cov-table tbody td {
+    padding: 4.5px 4px;
+    vertical-align: top;
+    border-bottom: 0.4px solid #EEF2F6;
+    line-height: 1.4;
+  }
+  table.cov-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+  .lin-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 5px;
+    vertical-align: middle;
+  }
+  .muted-cell { color: #94A3B8; }
+  .note-block {
+    font-size: 10.2px;
+    color: #4B5563;
+    line-height: 1.45;
+    margin-top: 5px;
+  }
+
+  /* Standardized Bottom Legend Bar */
+  .legend-bar {
+    margin-top: 6px;
+    padding-top: 9px;
+    border-top: 0.7px solid #E5E7EB;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+    color: #1F2937;
+  }
+  .leg-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .leg-sw {
+    width: 24px;
+    height: 10px;
+    display: inline-block;
+    border: 0.5px solid rgba(17,24,39,0.22);
+  }
+  .leg-right {
+    font-size: 10.8px;
+    color: #4B5563;
+  }
+
+  @page {
+    size: 1360px 720px;
+    margin: 0;
+  }
+  @media print {
+    body { background: #FFFFFF; padding: 0; align-items: flex-start; }
+    .studio-bar { display: none !important; }
+    #fig-canvas { border: none; }
+  }
+  body.export-mode {
+    background: #FFFFFF;
+    padding: 0;
+    align-items: flex-start;
+  }
+  body.export-mode .studio-bar { display: none !important; }
+  body.export-mode #fig-canvas { border: none; }
+  body.embed-mode {
+    background: #FFFFFF;
+    padding: 0;
+    align-items: flex-start;
+  }
+  body.embed-mode .studio-bar { display: none !important; }
+  body.embed-mode #fig-canvas {
+    border: none;
+    padding: 6px 14px 8px 18px;
+  }
+  body.embed-mode .panel-tag { visibility: hidden; width: 12px; }
+</style>
+</head>
+<body>
+
+<!-- ==================== Interactive Color Studio Toolbar ==================== -->
+<div class="studio-bar" id="studio-bar">
+  <div class="studio-row">
+    <div class="ctrl-group">
+      <span class="ctrl-label">柔和配色预设：</span>
+      <button class="preset-btn active" data-preset="nature_soft" onclick="applyPreset('nature_soft')">已锁定配色 (蓝/珊瑚/橄榄/绛紫)</button>
+      <button class="preset-btn" data-preset="morandi" onclick="applyPreset('morandi')">莫兰迪雾蓝/陶粉</button>
+      <button class="preset-btn" data-preset="cell_warm" onclick="applyPreset('cell_warm')">Cell 墨蓝/暖绯</button>
+      <button class="preset-btn" data-preset="okabe_soft" onclick="applyPreset('okabe_soft')">Okabe-Ito 柔青/杏橙</button>
+    </div>
+    <div class="ctrl-group">
+      <button class="action-btn" onclick="copyColorsJSON()">复制当前色号</button>
+      <span id="copy-toast">已复制色号!</span>
+      <button class="action-btn" onclick="exportSankeySVG()">导出桑基 SVG</button>
+      <button class="action-btn" onclick="exportSankeyPNG()">导出桑基 PNG</button>
+      <button class="action-btn primary" onclick="window.print()">打印 / 存整图 PDF</button>
+    </div>
+  </div>
+
+  <div class="studio-row">
+    <div class="ctrl-group">
+      <span class="ctrl-label">自定义色块：</span>
+      <label class="swatch-pick"><input type="color" id="c-prot1" />保护深</label>
+      <label class="swatch-pick"><input type="color" id="c-prot2" />保护浅</label>
+      <label class="swatch-pick"><input type="color" id="c-risk1" />风险深</label>
+      <label class="swatch-pick"><input type="color" id="c-risk2" />风险浅</label>
+      <label class="swatch-pick"><input type="color" id="c-neu" />神经元</label>
+      <label class="swatch-pick"><input type="color" id="c-glia" />胶质</label>
+      <label class="swatch-pick"><input type="color" id="c-vasc" />血管壁</label>
+      <label class="swatch-pick"><input type="color" id="c-val" />验证层</label>
+    </div>
+    <div class="ctrl-group">
+      <label class="slider-wrap">彩带透明度 <input type="range" id="s-opacity" min="0.20" max="0.80" step="0.01" value="0.54" /><span id="v-opacity">0.54</span></label>
+      <label class="slider-wrap">弯曲度 <input type="range" id="s-curve" min="0.25" max="0.75" step="0.01" value="0.39" /><span id="v-curve">0.39</span></label>
+      <label class="slider-wrap">连线模式
+        <select class="mode-sel" id="s-mode">
+          <option value="gradient" selected>柔和渐变 (gradient)</option>
+          <option value="source">跟随源端 (source)</option>
+          <option value="target">跟随目标 (target)</option>
+        </select>
+      </label>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== Main Publication Figure Canvas ==================== -->
+<div id="fig-canvas">
+  <div class="fig-header">
+    <span class="panel-tag">A</span>
+    <span class="panel-title">Single-cell eQTL causal routing from migraine risk genes to brain cell types and statistical validation</span>
+  </div>
+
+  <div class="col-headers">
+    <div id="hdr-0" class="col-hdr-item" style="left:126px;">Causal Genes (<em>n</em> = 8 coding)</div>
+    <div id="hdr-1" class="col-hdr-item" style="left:470px;">Brain Cell Types (Bryois Atlas)</div>
+    <div id="hdr-2" class="col-hdr-item" style="left:820px;">Statistical Validation</div>
+  </div>
+
+  <div class="main-body">
+    <div class="sankey-wrap">
+      <div id="sankey-chart"></div>
+      <svg id="bracket-overlay" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+
+    <!-- Strict Nature / NEJM Publication Summary & Coverage Panel -->
+    <div class="annot-col">
+      <div>
+        <div class="sec-title">
+          <span>Dual-Core Causal Summary</span>
+          <span class="sec-sub">Excitatory neurons</span>
+        </div>
+        <table class="cns-table">
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th class="gene-th" id="th-slc">SLC25A38</th>
+              <th class="gene-th" id="th-st6">STAT6</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Lead eSNP (chr)</td>
+              <td>rs3772146 (3)</td>
+              <td>rs324013 (12)</td>
+            </tr>
+            <tr>
+              <td>MIG Coloc PP.H4</td>
+              <td class="bar-cell">
+                <span class="mini-bar-bg"><span class="mini-bar-fill" id="bar-slc-mig" style="width:85.7%;"></span><span class="mini-bar-txt val-strong">0.857</span></span>
+              </td>
+              <td class="bar-cell">
+                <span class="mini-bar-bg"><span class="mini-bar-fill" id="bar-st6-mig" style="width:44.8%;"></span><span class="mini-bar-txt">0.448</span></span>
+              </td>
+            </tr>
+            <tr>
+              <td>MO Coloc PP.H4</td>
+              <td class="bar-cell">
+                <span class="mini-bar-bg"><span class="mini-bar-fill" id="bar-slc-mo" style="width:16.5%;"></span><span class="mini-bar-txt val-dim">0.165</span></span>
+              </td>
+              <td class="bar-cell">
+                <span class="mini-bar-bg"><span class="mini-bar-fill" id="bar-st6-mo" style="width:90.2%;"></span><span class="mini-bar-txt val-strong">0.902</span></span>
+              </td>
+            </tr>
+            <tr>
+              <td>MA Coloc PP.H4</td>
+              <td class="val-dim">0.080</td>
+              <td class="val-dim">0.052</td>
+            </tr>
+            <tr>
+              <td>SuSiE fine-map</td>
+              <td class="val-dim">N/T</td>
+              <td class="val-pass">Pass (CS)</td>
+            </tr>
+            <tr>
+              <td>MR β (<em>P</em>)</td>
+              <td><span class="val-strong">−0.131</span> <span class="val-dim">(3.08×10<sup>−4</sup>)</span></td>
+              <td><span class="val-strong">−0.200</span> <span class="val-dim">(1.84×10<sup>−4</sup>)</span></td>
+            </tr>
+            <tr>
+              <td>SMR <em>P</em><sub>HEIDI</sub></td>
+              <td class="val-pass">0.725 (pass)</td>
+              <td class="val-pass">0.077 (pass)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div>
+        <div class="sec-title">
+          <span>Brain Cell-Type Coverage</span>
+          <span class="sec-sub">8 tested lineages</span>
+        </div>
+        <table class="cov-table">
+          <thead>
+            <tr>
+              <th style="width:94px;">Lineage</th>
+              <th>Active MR hits (<em>n</em>) / Inactive (0)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="lin-dot" id="dot-neu"></span><strong>Neuronal</strong></td>
+              <td>Excitatory (5), Inhibitory (2)</td>
+            </tr>
+            <tr>
+              <td><span class="lin-dot" id="dot-glia"></span><strong>Glial</strong></td>
+              <td>Oligodendrocytes (1), OPC (2)<br/><span class="muted-cell">Astrocytes (0), Microglia (0)</span></td>
+            </tr>
+            <tr>
+              <td><span class="lin-dot" id="dot-vasc"></span><strong>Vascular</strong></td>
+              <td>Pericytes (1)<br/><span class="muted-cell">Endothelial (0 coding; <em>RP5</em>†)</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="note-block">
+          † 9th candidate <em>RP5-1068E13.7</em> (lncRNA): Endothelial MR <em>P</em> = 0.043 (IV noise flag; omitted from SMR/Coloc).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Standardized Bottom Legend -->
+  <div class="legend-bar">
+    <div class="leg-left">
+      <span class="leg-item"><span class="leg-sw" id="leg-prot"></span>Protective MR (β &lt; 0)</span>
+      <span class="leg-item"><span class="leg-sw" id="leg-risk"></span>Risk-increasing MR (β &gt; 0)</span>
+      <span class="leg-item">
+        <svg width="32" height="12" viewBox="0 0 32 12">
+          <defs>
+            <linearGradient id="lg-rib" x1="0" y1="0" x2="1" y2="0">
+              <stop id="lg-s1" offset="0%" stop-color="#3B6EB5" stop-opacity="0.60"/>
+              <stop id="lg-s2" offset="100%" stop-color="#6888A8" stop-opacity="0.35"/>
+            </linearGradient>
+          </defs>
+          <path d="M1,1.5 C12,1.5 20,4 31,4 L31,8 C20,8 12,10.5 1,10.5 Z" fill="url(#lg-rib)" stroke="#64748B" stroke-width="0.5"/>
+        </svg>
+        <span>Ribbon width ∝ −log<sub>10</sub>(<em>P</em><sub>MR</sub>); Stage 2→3 conserved across passing methods</span>
+      </span>
+    </div>
+    <div class="leg-right">Source: Bryois 8-cell cis-eQTL × FinnGen R13 MIG/MO/MA</div>
+  </div>
+</div>
+
+<script>
+const _qp = new URLSearchParams(window.location.search);
+if (_qp.get('export') === '1') {
+  document.body.classList.add('export-mode');
+}
+if (_qp.get('embed') === '1') {
+  document.body.classList.add('embed-mode');
+}
+
+const DATA = {"geneOrder": ["SLC25A38", "STAT6", "PHACTR1", "BCAR1", "ILRUN", "CFDP1", "REEP3", "POLR3H"], "protGenes": ["SLC25A38", "STAT6", "PHACTR1"], "riskGenes": ["BCAR1", "ILRUN", "CFDP1", "REEP3", "POLR3H"], "cellOrder": ["Excitatory_neurons", "Inhibitory_neurons", "Oligodendrocytes", "OPC", "Pericytes"], "cellDisplay": {"Excitatory_neurons": "Excitatory\nneurons", "Inhibitory_neurons": "Inhibitory\nneurons", "Oligodendrocytes": "Oligodendrocytes", "OPC": "OPC", "Pericytes": "Pericytes"}, "cellLineage": {"Excitatory_neurons": "Neuronal", "Inhibitory_neurons": "Neuronal", "Oligodendrocytes": "Glial", "OPC": "Glial", "Pericytes": "Vascular"}, "cellGeneCounts": {"Excitatory_neurons": 5, "OPC": 2, "Inhibitory_neurons": 2, "Pericytes": 1, "Oligodendrocytes": 1}, "methodOrder": ["MR", "SMR+HEIDI", "Coloc", "SuSiE"], "methodDisplay": {"MR": "MR\n(P < 0.05)", "SMR+HEIDI": "SMR+HEIDI\n(P_HEIDI > 0.05)", "Coloc": "Coloc\n(PP.H4 ≥ 0.45)", "SuSiE": "SuSiE CS"}, "methodGeneCounts": {"MR": 8, "SMR+HEIDI": 7, "Coloc": 5, "SuSiE": 1}, "links": [{"source": "SLC25A38", "target": "Excitatory\nneurons", "value": 3.5109, "meta": "SLC25A38 → Excitatory neurons | Protective (β < 0) | MR P = 3.08e-04 (−log10 P = 3.51)"}, {"source": "SLC25A38", "target": "OPC", "value": 1.76, "meta": "SLC25A38 → OPC | Protective (β < 0) | MR P = 1.74e-02 (−log10 P = 1.76)"}, {"source": "STAT6", "target": "Excitatory\nneurons", "value": 3.7352, "meta": "STAT6 → Excitatory neurons | Protective (β < 0) | MR P = 1.84e-04 (−log10 P = 3.74)"}, {"source": "PHACTR1", "target": "Inhibitory\nneurons", "value": 1.5979, "meta": "PHACTR1 → Inhibitory neurons | Protective (β < 0) | MR P = 2.52e-02 (−log10 P = 1.60)"}, {"source": "BCAR1", "target": "Inhibitory\nneurons", "value": 2.8584, "meta": "BCAR1 → Inhibitory neurons | Risk (β > 0) | MR P = 1.39e-03 (−log10 P = 2.86)"}, {"source": "BCAR1", "target": "OPC", "value": 2.8133, "meta": "BCAR1 → OPC | Risk (β > 0) | MR P = 1.54e-03 (−log10 P = 2.81)"}, {"source": "ILRUN", "target": "Excitatory\nneurons", "value": 2.4005, "meta": "ILRUN → Excitatory neurons | Risk (β > 0) | MR P = 3.98e-03 (−log10 P = 2.40)"}, {"source": "ILRUN", "target": "Pericytes", "value": 1.7136, "meta": "ILRUN → Pericytes | Risk (β > 0) | MR P = 1.93e-02 (−log10 P = 1.71)"}, {"source": "CFDP1", "target": "Excitatory\nneurons", "value": 3.2875, "meta": "CFDP1 → Excitatory neurons | Risk (β > 0) | MR P = 5.16e-04 (−log10 P = 3.29)"}, {"source": "REEP3", "target": "Oligodendrocytes", "value": 4.3251, "meta": "REEP3 → Oligodendrocytes | Risk (β > 0) | MR P = 4.73e-05 (−log10 P = 4.33)"}, {"source": "POLR3H", "target": "Excitatory\nneurons", "value": 4.2066, "meta": "POLR3H → Excitatory neurons | Risk (β > 0) | MR P = 6.21e-05 (−log10 P = 4.21)"}, {"source": "Excitatory\nneurons", "target": "MR\n(P < 0.05)", "value": 6.1034, "meta": "Excitatory neurons → MR | 5 gene(s): SLC25A38, STAT6, ILRUN, CFDP1, POLR3H"}, {"source": "Excitatory\nneurons", "target": "SMR+HEIDI\n(P_HEIDI > 0.05)", "value": 6.1034, "meta": "Excitatory neurons → SMR+HEIDI | 5 gene(s): SLC25A38, STAT6, ILRUN, CFDP1, POLR3H"}, {"source": "Excitatory\nneurons", "target": "Coloc\n(PP.H4 ≥ 0.45)", "value": 4.0001, "meta": "Excitatory neurons → Coloc | 4 gene(s): SLC25A38, STAT6, ILRUN, CFDP1"}, {"source": "Excitatory\nneurons", "target": "SuSiE CS", "value": 0.9338, "meta": "Excitatory neurons → SuSiE | 1 gene(s): STAT6"}, {"source": "Inhibitory\nneurons", "target": "MR\n(P < 0.05)", "value": 2.5507, "meta": "Inhibitory neurons → MR | 2 gene(s): PHACTR1, BCAR1"}, {"source": "Inhibitory\nneurons", "target": "SMR+HEIDI\n(P_HEIDI > 0.05)", "value": 0.9528, "meta": "Inhibitory neurons → SMR+HEIDI | 1 gene(s): BCAR1"}, {"source": "Inhibitory\nneurons", "target": "Coloc\n(PP.H4 ≥ 0.45)", "value": 0.9528, "meta": "Inhibitory neurons → Coloc | 1 gene(s): BCAR1"}, {"source": "Oligodendrocytes", "target": "MR\n(P < 0.05)", "value": 2.1625, "meta": "Oligodendrocytes → MR | 1 gene(s): REEP3"}, {"source": "Oligodendrocytes", "target": "SMR+HEIDI\n(P_HEIDI > 0.05)", "value": 2.1625, "meta": "Oligodendrocytes → SMR+HEIDI | 1 gene(s): REEP3"}, {"source": "OPC", "target": "MR\n(P < 0.05)", "value": 1.8178, "meta": "OPC → MR | 2 gene(s): SLC25A38, BCAR1"}, {"source": "OPC", "target": "SMR+HEIDI\n(P_HEIDI > 0.05)", "value": 1.8178, "meta": "OPC → SMR+HEIDI | 2 gene(s): SLC25A38, BCAR1"}, {"source": "OPC", "target": "Coloc\n(PP.H4 ≥ 0.45)", "value": 0.9378, "meta": "OPC → Coloc | 1 gene(s): BCAR1"}, {"source": "Pericytes", "target": "MR\n(P < 0.05)", "value": 1.7136, "meta": "Pericytes → MR | 1 gene(s): ILRUN"}], "dual": {"STAT6": {"gene": "STAT6", "MIG_PPH4": "0.448262", "MIG_status": "soft", "MO_PPH4": "0.901832", "MO_status": "strict", "MA_PPH4": "0.0522775", "MA_status": "weak / not supported", "susie_layer": "pass_suggestive", "mr_b": "-0.200394", "mr_p": "0.000183973", "smr_b": "-0.200157", "smr_p": "0.0001854364", "smr_topSNP": "rs324013", "p_HEIDI": "0.07712669"}, "SLC25A38": {"gene": "SLC25A38", "MIG_PPH4": "0.857028", "MIG_status": "strict", "MO_PPH4": "0.165189", "MO_status": "weak / not supported", "MA_PPH4": "0.0798671", "MA_status": "weak / not supported", "susie_layer": "not_tested", "mr_b": "-0.130952", "mr_p": "0.000308363", "smr_b": "-0.130952", "smr_p": "0.0003083629", "smr_topSNP": "rs3772146", "p_HEIDI": "0.7249253"}}, "rp5": {"gene": "RP5-1068E13.7", "gene_id": "ENSG00000273148", "inclusion": "Step3 L5 MR p<0.05 in at least one Bryois cell", "mr_best_cell": "Endothelial", "mr_best_p": "0.042907", "mr_best_layer": "pass_suggestive", "smr_best_cell": "", "smr_best_p": "", "smr_layer": "not_tested", "smr_and_heidi": "0", "overall_tier": "suggestive|noise_flag", "screen_priority": "deprioritize", "noise_flag": "True"}};
+
+// 4 Curated Soft-Gradient CNS Palettes
+const PRESETS = {
+  nature_soft: {
+    prot1: '#3B6EB5', prot2: '#7BA6D8',
+    risk1: '#C95B5B', risk2: '#F2B0A2',
+    neu:   '#6888A8', glia:  '#619C90', vasc: '#A3A67D',
+    val:   '#62356E', opacity: 0.54, curve: 0.39, mode: 'gradient'
+  },
+  morandi: {
+    prot1: '#53738C', prot2: '#9CB4C5',
+    risk1: '#B8726E', risk2: '#E2B4AD',
+    neu:   '#788E9F', glia:  '#7AA095', vasc: '#9D8CA1',
+    val:   '#4A5B6C', opacity: 0.50, curve: 0.52, mode: 'gradient'
+  },
+  cell_warm: {
+    prot1: '#2A5B8C', prot2: '#6B9AC4',
+    risk1: '#B84048', risk2: '#E89B93',
+    neu:   '#5B7A99', glia:  '#4F8F7F', vasc: '#886599',
+    val:   '#2B3E54', opacity: 0.44, curve: 0.50, mode: 'gradient'
+  },
+  okabe_soft: {
+    prot1: '#2678A8', prot2: '#7AB8D9',
+    risk1: '#D4743B', risk2: '#F2BA8C',
+    neu:   '#5D8BA8', glia:  '#3A9B7E', vasc: '#B07AA1',
+    val:   '#384F66', opacity: 0.48, curve: 0.52, mode: 'gradient'
+  }
+};
+
+let currentState = { ...PRESETS.nature_soft };
+
+// Linear hex color interpolation helper for smooth multi-step soft gradients
+function hexToRgb(hex) {
+  const h = hex.replace('#', '');
+  return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)];
+}
+function rgbToHex(r, g, b) {
+  return '#' + [r, g, b].map(x => Math.max(0, Math.min(255, Math.round(x))).toString(16).padStart(2, '0')).join('');
+}
+function lerpColor(c1, c2, t) {
+  const [r1,g1,b1] = hexToRgb(c1), [r2,g2,b2] = hexToRgb(c2);
+  return rgbToHex(r1 + (r2 - r1)*t, g1 + (g2 - g1)*t, b1 + (b2 - b1)*t);
+}
+function lighten(hex, amt) { return lerpColor(hex, '#FFFFFF', amt); }
+
+const dom = document.getElementById('sankey-chart');
+const myChart = echarts.init(dom, null, { renderer: 'svg' });
+
+function renderAll() {
+  const st = currentState;
+
+  // Compute smooth gradients along Protective genes, Risk genes, Cell lineages, Validation blocks
+  const geneCols = {};
+  DATA.protGenes.forEach((g, i) => {
+    const t = DATA.protGenes.length > 1 ? i / (DATA.protGenes.length - 1) : 0;
+    geneCols[g] = lerpColor(st.prot1, st.prot2, t);
+  });
+  DATA.riskGenes.forEach((g, i) => {
+    const t = DATA.riskGenes.length > 1 ? i / (DATA.riskGenes.length - 1) : 0;
+    geneCols[g] = lerpColor(st.risk1, st.risk2, t);
+  });
+
+  const cellCols = {
+    Excitatory_neurons: st.neu,
+    Inhibitory_neurons: lighten(st.neu, 0.22),
+    Oligodendrocytes:   st.glia,
+    OPC:                lighten(st.glia, 0.22),
+    Pericytes:          st.vasc
+  };
+
+  const methodCols = {};
+  DATA.methodOrder.forEach((m, i) => {
+    methodCols[m] = lighten(st.val, i * 0.14);
+  });
+
+  const nodes = [];
+  DATA.geneOrder.forEach(g => {
+    const isCore = (g === 'SLC25A38' || g === 'STAT6');
+    nodes.push({
+      name: g,
+      depth: 0,
+      itemStyle: { color: geneCols[g], borderColor: '#FFFFFF', borderWidth: 1, borderRadius: 2 },
+      label: {
+        position: 'left', distance: 10, fontStyle: 'italic',
+        fontWeight: isCore ? 'bold' : 600,
+        fontSize: isCore ? 13.2 : 12.2,
+        color: isCore ? '#111827' : '#374151'
+      }
+    });
+  });
+
+  DATA.cellOrder.forEach(c => {
+    nodes.push({
+      name: DATA.cellDisplay[c],
+      depth: 1,
+      itemStyle: { color: cellCols[c], borderColor: '#FFFFFF', borderWidth: 1, borderRadius: 2 },
+      label: {
+        position: 'right', distance: 10, fontWeight: 600, fontSize: 12.2, lineHeight: 15, color: '#111827',
+        textBorderColor: 'rgba(255,255,255,0.88)', textBorderWidth: 2.5
+      }
+    });
+  });
+
+  const methodRichLabel = {
+    'MR':        '{tit|MR}\n{cond|(}{pit|P}{cond| < 0.05)}',
+    'SMR+HEIDI': '{tit|SMR+HEIDI}\n{cond|(}{pit|P}{idx|HEIDI}{cond| > 0.05)}',
+    'Coloc':     '{tit|Coloc}\n{cond|(PP.H4 ≥ 0.45)}',
+    'SuSiE':     '{tit|SuSiE CS}'
+  };
+  DATA.methodOrder.forEach(m => {
+    const nG = DATA.methodGeneCounts[m];
+    const lbl = methodRichLabel[m] || DATA.methodDisplay[m];
+    nodes.push({
+      name: DATA.methodDisplay[m],
+      depth: 2,
+      itemStyle: { color: methodCols[m], borderColor: '#FFFFFF', borderWidth: 1, borderRadius: 2 },
+      label: {
+        position: 'right', distance: 10,
+        formatter: `${lbl}\n{cnt|${nG} gene${nG !== 1 ? 's' : ''}}`,
+        rich: {
+          tit:  { fontSize: 12.0, fontWeight: 700, color: '#111827', lineHeight: 15 },
+          cond: { fontSize: 11.0, fontWeight: 600, color: '#334155', lineHeight: 14 },
+          pit:  { fontSize: 11.0, fontWeight: 600, fontStyle: 'italic', color: '#334155', lineHeight: 14 },
+          idx:  { fontSize: 8.5,  fontWeight: 600, color: '#334155', verticalAlign: 'bottom', lineHeight: 14 },
+          cnt:  { fontSize: 10.2, fontWeight: 400, color: '#64748B', lineHeight: 14 }
+        }
+      }
+    });
+  });
+
+  const option = {
+    animation: false,
+    backgroundColor: '#FFFFFF',
+    tooltip: {
+      trigger: 'item',
+      backgroundColor: 'rgba(255,255,255,0.97)',
+      borderColor: '#CBD5E1',
+      borderWidth: 1,
+      textStyle: { color: '#111827', fontSize: 12 },
+      formatter: function(params) {
+        if (params.dataType === 'edge' && params.data && params.data.meta) return params.data.meta;
+        return '<strong>' + params.name.replace(/\n/g, ' ') + '</strong>';
+      }
+    },
+    series: [{
+      type: 'sankey',
+      name: 'sc-eQTL Causal Routing',
+      left: 110,
+      right: 150,
+      top: 34,
+      bottom: 40,
+      nodeWidth: 21,
+      nodeGap: 14,
+      layoutIterations: 0,
+      draggable: false,
+      emphasis: { focus: 'adjacency' },
+      data: nodes,
+      links: DATA.links,
+      lineStyle: {
+        color: st.mode,
+        curveness: st.curve,
+        opacity: st.opacity
+      }
+    }]
+  };
+
+  myChart.setOption(option, true);
+  drawLineageBrackets();
+  syncRightPanelAndLegend();
+}
+
+function drawLineageBrackets() {
+  const model = myChart.getModel();
+  const seriesModel = model.getSeriesByIndex(0);
+  const graph = seriesModel.getGraph();
+  const offX = 110, offY = 34;
+  const nodeBounds = {}, depthX = {};
+
+  graph.eachNode(function(node) {
+    const l = node.getLayout();
+    if (l) {
+      const gx = l.x + offX, gy = l.y + offY;
+      nodeBounds[node.id] = { x: gx, y: gy, dx: l.dx, dy: l.dy };
+      if (l.depth !== undefined && depthX[l.depth] === undefined) {
+        depthX[l.depth] = gx + l.dx / 2;
+      }
+    }
+  });
+
+  if (depthX[0]) document.getElementById('hdr-0').style.left = (depthX[0] - 8) + 'px';
+  if (depthX[1]) document.getElementById('hdr-1').style.left = (depthX[1] + 22) + 'px';
+  if (depthX[2]) document.getElementById('hdr-2').style.left = (depthX[2] + 34) + 'px';
+
+  const st = currentState;
+  const groups = [
+    { label: 'Neuronal',          color: st.neu,  nodes: ['Excitatory\nneurons', 'Inhibitory\nneurons'] },
+    { label: 'Glial',             color: st.glia, nodes: ['Oligodendrocytes', 'OPC'] },
+    { label: 'Vascular /\nMural', color: st.vasc, nodes: ['Pericytes'] },
+  ];
+
+  const svg = document.getElementById('bracket-overlay');
+  svg.innerHTML = '';
+  const ns = 'http://www.w3.org/2000/svg';
+
+  groups.forEach(g => {
+    const ys = [];
+    let xMin = 9999;
+    g.nodes.forEach(n => {
+      const b = nodeBounds[n];
+      if (b) { ys.push(b.y, b.y + b.dy); xMin = Math.min(xMin, b.x); }
+    });
+    if (!ys.length) return;
+    const y1 = Math.min(...ys) + 1, y2 = Math.max(...ys) - 1, bx = xMin - 9;
+
+    const p = document.createElementNS(ns, 'path');
+    p.setAttribute('d', `M ${bx+6},${y1} L ${bx},${y1} L ${bx},${y2} L ${bx+6},${y2}`);
+    p.setAttribute('fill', 'none');
+    p.setAttribute('stroke', g.color);
+    p.setAttribute('stroke-width', '1.7');
+    svg.appendChild(p);
+
+    const lines = g.label.split('\n');
+    const midY = (y1 + y2) / 2;
+    lines.forEach((ln, idx) => {
+      const ty = midY + (idx - (lines.length - 1)/2)*13 + 4;
+      const halo = document.createElementNS(ns, 'text');
+      halo.setAttribute('x', bx - 7); halo.setAttribute('y', ty);
+      halo.setAttribute('text-anchor', 'end'); halo.setAttribute('font-size', '11.2');
+      halo.setAttribute('font-weight', '700'); halo.setAttribute('stroke', '#FFFFFF');
+      halo.setAttribute('stroke-width', '4.5'); halo.setAttribute('stroke-linejoin', 'round');
+      halo.textContent = ln; svg.appendChild(halo);
+
+      const txt = document.createElementNS(ns, 'text');
+      txt.setAttribute('x', bx - 7); txt.setAttribute('y', ty);
+      txt.setAttribute('text-anchor', 'end'); txt.setAttribute('font-size', '11.2');
+      txt.setAttribute('font-weight', '700'); txt.setAttribute('fill', g.color);
+      txt.textContent = ln; svg.appendChild(txt);
+    });
+  });
+}
+
+function syncRightPanelAndLegend() {
+  const st = currentState;
+  document.getElementById('leg-prot').style.background = `linear-gradient(90deg, ${st.prot1}, ${st.prot2})`;
+  document.getElementById('leg-risk').style.background = `linear-gradient(90deg, ${st.risk1}, ${st.risk2})`;
+  document.getElementById('lg-s1').setAttribute('stop-color', st.prot1);
+  document.getElementById('lg-s2').setAttribute('stop-color', st.neu);
+  document.getElementById('dot-neu').style.background  = st.neu;
+  document.getElementById('dot-glia').style.background = st.glia;
+  document.getElementById('dot-vasc').style.background = st.vasc;
+  document.getElementById('th-slc').style.color = st.prot1;
+  document.getElementById('th-st6').style.color = lerpColor(st.prot1, st.prot2, 0.35);
+  ['bar-slc-mig','bar-slc-mo'].forEach(id => document.getElementById(id).style.background = st.prot1);
+  ['bar-st6-mig','bar-st6-mo'].forEach(id => document.getElementById(id).style.background = lerpColor(st.prot1, st.prot2, 0.35));
+}
+
+function syncInputsFromState() {
+  const st = currentState;
+  document.getElementById('c-prot1').value = st.prot1;
+  document.getElementById('c-prot2').value = st.prot2;
+  document.getElementById('c-risk1').value = st.risk1;
+  document.getElementById('c-risk2').value = st.risk2;
+  document.getElementById('c-neu').value   = st.neu;
+  document.getElementById('c-glia').value  = st.glia;
+  document.getElementById('c-vasc').value  = st.vasc;
+  document.getElementById('c-val').value   = st.val;
+  document.getElementById('s-opacity').value = st.opacity;
+  document.getElementById('v-opacity').textContent = Number(st.opacity).toFixed(2);
+  document.getElementById('s-curve').value = st.curve;
+  document.getElementById('v-curve').textContent = Number(st.curve).toFixed(2);
+  document.getElementById('s-mode').value = st.mode;
+}
+
+function applyPreset(key) {
+  currentState = { ...PRESETS[key] };
+  document.querySelectorAll('.preset-btn').forEach(b => b.classList.toggle('active', b.dataset.preset === key));
+  syncInputsFromState();
+  renderAll();
+}
+
+// Bind live pickers & sliders
+const colorMap = [
+  ['c-prot1','prot1'], ['c-prot2','prot2'], ['c-risk1','risk1'], ['c-risk2','risk2'],
+  ['c-neu','neu'], ['c-glia','glia'], ['c-vasc','vasc'], ['c-val','val']
+];
+colorMap.forEach(([id, k]) => {
+  document.getElementById(id).addEventListener('input', e => {
+    currentState[k] = e.target.value;
+    document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+    renderAll();
+  });
+});
+document.getElementById('s-opacity').addEventListener('input', e => {
+  currentState.opacity = parseFloat(e.target.value);
+  document.getElementById('v-opacity').textContent = currentState.opacity.toFixed(2);
+  renderAll();
+});
+document.getElementById('s-curve').addEventListener('input', e => {
+  currentState.curve = parseFloat(e.target.value);
+  document.getElementById('v-curve').textContent = currentState.curve.toFixed(2);
+  renderAll();
+});
+document.getElementById('s-mode').addEventListener('change', e => {
+  currentState.mode = e.target.value;
+  renderAll();
+});
+
+function copyColorsJSON() {
+  const txt = JSON.stringify(currentState, null, 2);
+  if (navigator.clipboard) navigator.clipboard.writeText(txt);
+  const t = document.getElementById('copy-toast');
+  t.style.display = 'inline';
+  setTimeout(() => t.style.display = 'none', 1800);
+}
+
+function buildMergedSVG() {
+  const raw = myChart.renderToSVGString();
+  const brackets = document.getElementById('bracket-overlay').innerHTML;
+  return raw.replace('</svg>', '<g id="lineage-brackets">' + brackets + '</g></svg>');
+}
+function exportSankeySVG() {
+  const blob = new Blob([buildMergedSVG()], { type: 'image/svg+xml;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Fig3A_Sankey_echarts.svg';
+  a.click();
+}
+function exportSankeyPNG() {
+  const img = new Image();
+  const blob = new Blob([buildMergedSVG()], { type: 'image/svg+xml;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  img.onload = function() {
+    const scale = 3;
+    const c = document.createElement('canvas');
+    c.width = img.width * scale; c.height = img.height * scale;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.scale(scale, scale); ctx.drawImage(img, 0, 0);
+    const a = document.createElement('a');
+    a.href = c.toDataURL('image/png');
+    a.download = 'Fig3A_Sankey_echarts_300dpi.png';
+    a.click(); URL.revokeObjectURL(url);
+  };
+  img.src = url;
+}
+
+// Initialize default view
+syncInputsFromState();
+renderAll();
+</script>
+</body>
+</html>

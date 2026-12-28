@@ -2,7 +2,7 @@
 
 Public repository: `headache_pain_gwas_twas_wgcna_scrna`.
 
-This tree archives the analysis scripts for the migraine multi-omics manuscript and checks the locked numbers. It does not redraw the paper figures.
+This tree archives the analysis scripts for the migraine multi-omics manuscript, checks the locked numbers, and reproduces Figures 2–7 directly from locked tables via canonical R/Python packages (`plot/`).
 
 ## Layout
 
@@ -15,6 +15,7 @@ This tree archives the analysis scripts for the migraine multi-omics manuscript 
 - `results_tables/Fig5/row1_extra/` — PBMC classical-marker and QC summaries, plus PRJEB40032 bulk volcano, sample, and top-DEG log2(CPM+1) tables for Fig. 5 plotting.
 - `verification/locked_fig5g_reference/` — expected Fig. 5G metrics and the bulk-overlap counts.
 - `verification/VERIFICATION_REPORT.md` — one status label per step.
+- `plot/` — reproducible canonical-package figure-generation suite (`plot/run_all_classic_plots.sh`, `plot/Fig2/`–`plot/Fig7/`, plus compact plot-ready coordinates in `plot/data/`). Run `bash plot/run_all_classic_plots.sh` to regenerate Figures 2–7 with `ComplexHeatmap`, `circlize`, `forestploter`, `UpSetR`, `EnhancedVolcano`, `ggalluvial`, `ggraph`, `ClusterGVis`, Apache ECharts 5, and real 10x Visium H&E. See [`plot/README.md`](plot/README.md).
 
 ## Environment variables
 
