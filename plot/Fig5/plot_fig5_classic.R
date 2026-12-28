@@ -116,15 +116,21 @@ ggsave(file.path(out_dir, "Fig5C_PBMC_6Marker_FeaturePlots.pdf"), pC, width = 10
 volc <- fread(file.path(ext_dir, "bulk_deg_volcano.tsv.gz"), data.table = FALSE)
 g_col <- intersect(c("gene", "symbol", "gene_symbol", "Gene"), names(volc))[1]
 l_col <- intersect(c("log2FoldChange", "logFC", "log2FC"), names(volc))[1]
-p_col <- intersect(c("pvalue", "PValue", "P.Value", "p"), names(volc))[1]
-f_col <- intersect(c("padj", "FDR", "adj.P.Val"), names(volc))[1]
+p_col <- intersect(c("pvalue", "pval", "PValue", "P.Value", "p"), names(volc))[1]
+f_col <- intersect(c("padj", "fdr", "FDR", "adj.P.Val"), names(volc))[1]
 
 if ("contrast" %in% names(volc)) {
   volc <- volc %>% filter(grepl("Interictal", contrast, ignore.case = TRUE))
 }
 
+gene_lab <- as.character(volc[[g_col]])
+if ("gene_id" %in% names(volc)) {
+  miss <- is.na(gene_lab) | gene_lab == ""
+  gene_lab[miss] <- as.character(volc$gene_id[miss])
+}
+
 volc_df <- tibble(
-  gene = as.character(volc[[g_col]]),
+  gene = gene_lab,
   lfc  = as.numeric(volc[[l_col]]),
   pval = pmax(as.numeric(volc[[p_col]]), 1e-300),
   fdr  = as.numeric(volc[[f_col]])
@@ -174,16 +180,19 @@ ggsave(file.path(out_dir, "Fig5D_WholeBlood_DEG_Volcano.pdf"), pD, width = 5.8, 
 # ==============================================================================
 b_mat  <- fread(file.path(ext_dir, "bulk_top_deg_logcpm.tsv"), data.table = FALSE)
 b_meta <- fread(file.path(ext_dir, "bulk_samples_meta.tsv"), data.table = FALSE)
-gs_c   <- names(b_mat)[1]
-s_col  <- intersect(c("sample", "sample_id", "Sample", "run_accession"), names(b_meta))[1]
-grp_c  <- intersect(c("group", "Group", "condition", "phase", "status"), names(b_meta))[1]
+gs_c   <- intersect(c("gene_symbol", "gene", "symbol", "gene_id"), names(b_mat))[1]
+s_col  <- intersect(c("sample", "sample_id", "SampleID", "Sample", "run_accession"), names(b_meta))[1]
+grp_c  <- intersect(c("group", "Group", "Condition", "condition", "phase", "status"), names(b_meta))[1]
 
 b_meta <- b_meta %>%
   mutate(grp = factor(.data[[grp_c]], levels = intersect(c("Control", "Interictal", "Ictal"), unique(.data[[grp_c]])))) %>%
   arrange(grp)
 samps <- intersect(b_meta[[s_col]], names(b_mat))
 m_e   <- as.matrix(b_mat[, samps, drop = FALSE])
-rownames(m_e) <- b_mat[[gs_c]]
+gene_ids <- if ("gene_id" %in% names(b_mat)) as.character(b_mat$gene_id) else as.character(b_mat[[gs_c]])
+gene_syms <- as.character(b_mat[[gs_c]])
+gene_syms[is.na(gene_syms) | gene_syms == ""] <- gene_ids[is.na(gene_syms) | gene_syms == ""]
+rownames(m_e) <- gene_syms
 
 g9_code <- c("SLC25A38", "STAT6", "PHACTR1", "CFDP1", "REEP3", "ILRUN", "POLR3H", "BCAR1")
 top_degs <- setdiff(rownames(m_e), g9_code)[1:min(26, length(setdiff(rownames(m_e), g9_code)))]
@@ -218,10 +227,11 @@ wgcna_ov <- fread(file.path(res_dir, "pbmc_metacell_wgcna/module_overlap_counts.
   filter(padj_bh < 0.05, n_overlap > 0)
 if (requireNamespace("ggalluvial", quietly = TRUE)) {
   message("[Fig5F] Using native ggalluvial package")
+  suppressPackageStartupMessages(library(ggalluvial))
   pF <- ggplot(wgcna_ov, aes(axis1 = bulk_module, axis2 = sc_module, y = n_overlap)) +
     ggalluvial::geom_alluvium(aes(fill = bulk_module), alpha = 0.65, width = 1/5) +
     ggalluvial::geom_stratum(width = 1/5, fill = "#F8FAFC", color = "#1E293B") +
-    geom_text(stat = "stratum", aes(label = after_stat(stratum)), size = 2.8, fontface = "bold") +
+    ggalluvial::stat_stratum(geom = "text", aes(label = after_stat(stratum)), size = 2.8, fontface = "bold") +
     scale_x_discrete(limits = c("Bulk WGCNA\n(PRJEB40032; 5,010)", "PBMC Metacell WGCNA\n(GSE269117; 3,006)"), expand = c(0.12, 0.12)) +
     labs(title = "F  Dual-platform WGCNA significant module overlaps (BH-FDR < 0.05; ggalluvial)",
          y = "Overlapping genes (n)", fill = "Bulk module") +

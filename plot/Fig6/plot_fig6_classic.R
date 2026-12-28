@@ -34,8 +34,8 @@ repo_root <- {
   fa <- grep("^--file=", args, value = TRUE)
   cands <- c(".", "..", "../..")
   if (length(fa) > 0) {
-    sd <- dirname(normalizePath(sub("^--file=", "", fa[1]), winslash = "/", mustWork = FALSE))
-    cands <- c(file.path(sd, "../.."), file.path(sd, ".."), sd, cands)
+    script_dir <- dirname(normalizePath(sub("^--file=", "", fa[1]), winslash = "/", mustWork = FALSE))
+    cands <- c(file.path(script_dir, "../.."), file.path(script_dir, ".."), script_dir, cands)
   }
   hit <- cands[vapply(cands, function(d) file.exists(file.path(d, "results_tables/Fig6/Fig6B_author_STAT6_SLC.csv")), logical(1))]
   normalizePath(hit[1], winslash = "/")
