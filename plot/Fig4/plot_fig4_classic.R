@@ -1,11 +1,10 @@
 #!/usr/bin/env Rscript
 # ==============================================================================
-# Figure 4 (Canonical R Packages — Final Locked 3-Row genes9 Architecture)
+# Figure 4 (Canonical R Packages — Polished CNS Release, PDF + 300 DPI PNG)
 #   * Panel A: ComplexHeatmap (54 GTEx v8 tissues, locked genes9; ILRUN NA marked)
-#   * Panel B: circlize::chordDiagram (29 locked genes9 pleiotropy links; DTD1 excl.)
+#   * Panel B: circlize::chordDiagram (29 locked genes9 pleiotropy links; expanded margins)
 #   * Panel C: ggplot2 (FUMA GWAS Catalog top-12 enrichment + genes9 overlap labels)
-#   * Panel D: forestploter + ggplot2 (8 locked genes9 two-step MR mediation paths)
-#   * Panel E: ggplot2 quantitative two-step MR mediation path diagram
+#   * Panel D: forestploter (wide layout, zero clipping) + ggplot2 (8 locked genes9 paths)
 # Data: 100% locked tables in results_tables/Fig4/
 # ==============================================================================
 
@@ -28,8 +27,8 @@ repo_root <- {
   fa <- grep("^--file=", args, value = TRUE)
   cands <- c(".", "..", "../..")
   if (length(fa) > 0) {
-    sd <- dirname(normalizePath(sub("^--file=", "", fa[1]), winslash = "/", mustWork = FALSE))
-    cands <- c(file.path(sd, "../.."), file.path(sd, ".."), sd, cands)
+    script_dir <- dirname(normalizePath(sub("^--file=", "", fa[1]), winslash = "/", mustWork = FALSE))
+    cands <- c(file.path(script_dir, "../.."), file.path(script_dir, ".."), script_dir, cands)
   }
   hit <- cands[vapply(cands, function(d) file.exists(file.path(d, "results_tables/Fig4/mediation_forest_genes9.tsv")), logical(1))]
   normalizePath(hit[1], winslash = "/")
@@ -86,14 +85,14 @@ for (g in gene_ord) {
     mat_raw[g, ] <- as.numeric(gtex_df[idx, t_meta$raw])
   }
 }
-# Row Z-score (preserve NA for ILRUN without imputation!)
+
 mat_z <- t(apply(mat_raw, 1, function(r) {
   if (all(is.na(r))) return(r)
-  s <- sd(r, na.rm = TRUE)
+  s <- stats::sd(r, na.rm = TRUE)
   if (is.na(s) || s < 1e-8) return(rep(0, length(r)))
   pmax(-2.2, pmin(2.2, (r - mean(r, na.rm = TRUE)) / s))
 }))
-rownames(mat_z) <- ifelse(rownames(mat_z) == "ILRUN", "ILRUN†", rownames(mat_z))
+rownames(mat_z) <- ifelse(rownames(mat_z) == "ILRUN", "ILRUN*", rownames(mat_z))
 
 col_fun <- circlize::colorRamp2(c(-2, 0, 2), c("#2166AC", "#F7F7F7", "#B2182B"))
 top_ha <- HeatmapAnnotation(
@@ -117,23 +116,31 @@ htA <- Heatmap(
   border = TRUE, rect_gp = gpar(col = "#FFFFFF", lwd = 0.35),
   cell_fun = function(j, i, x, y, w, h, fill) {
     if (is.na(mat_z[i, j]) && j == ceiling(ncol(mat_z) / 2)) {
-      grid.text("Absent in FUMA GTEx v8 (Ensembl = NA; zero imputation)", x, y, gp = gpar(fontsize = 7.2, fontface = "italic", col = "#64748B"))
+      grid.text("Absent in FUMA GTEx v8 (Ensembl = NA; zero imputation)", x, y,
+                gp = gpar(fontsize = 7.2, fontface = "italic", col = "#475569"))
     }
   }
 )
 
-pdf(file.path(out_dir, "Fig4A_GTEx54_ComplexHeatmap.pdf"), width = 10.2, height = 4.3)
-draw(htA, column_title = "A  Multi-tissue expression across 54 GTEx v8 tissues (locked genes9; ComplexHeatmap)",
-     column_title_gp = gpar(fontsize = 10.5, fontface = "bold"))
+draw_htA <- function() {
+  draw(htA, column_title = "A  Multi-tissue expression across 54 GTEx v8 tissues (locked genes9; ComplexHeatmap)",
+       column_title_gp = gpar(fontsize = 10.5, fontface = "bold"))
+}
+cairo_pdf(file.path(out_dir, "Fig4A_GTEx54_ComplexHeatmap.pdf"), width = 10.4, height = 4.4)
+draw_htA()
+dev.off()
+png(file.path(out_dir, "Fig4A_GTEx54_ComplexHeatmap.png"), width = 10.4, height = 4.4, units = "in", res = 300, type = "cairo")
+draw_htA()
 dev.off()
 
 # ==============================================================================
 # Panel B: Authentic circlize::chordDiagram — 29 Locked genes9 Pleiotropy Links
+#   Expanded canvas.xlim / ylim so ZERO outer trait labels clip!
 # ==============================================================================
 ch_clean <- chord_df %>%
   transmute(
     from = as.character(gene),
-    to   = str_trunc(as.character(geneset), 32),
+    to   = str_trunc(as.character(geneset), 28),
     value = 1,
     cat = case_when(
       grepl("Migraine|Headache|antimigraine", geneset, ignore.case = TRUE) ~ "Headache",
@@ -150,28 +157,41 @@ gene_cols["STAT6"]    <- "#1E3A5F"
 trait_cols <- setNames(cat_cols[ch_clean$cat[!duplicated(ch_clean$to)]], ch_clean$to[!duplicated(ch_clean$to)])
 grid_cols  <- c(gene_cols, trait_cols)
 
-pdf(file.path(out_dir, "Fig4B_Pleiotropy_circlize.pdf"), width = 7.2, height = 6.8)
-circos.clear()
-circos.par(start.degree = 90, gap.after = c(rep(2, length(gene_cols) - 1), 10, rep(2, length(trait_cols) - 1), 10))
-chordDiagram(
-  ch_clean[, c("from", "to", "value")],
-  grid.col = grid_cols,
-  col = adjustcolor(cat_cols[ch_clean$cat], alpha.f = 0.55),
-  transparency = 0.25,
-  annotationTrack = "grid",
-  preAllocateTracks = list(track.height = 0.28)
-)
-circos.trackPlotRegion(track.index = 1, panel.fun = function(x, y) {
-  sn <- get.cell.meta.data("sector.index")
-  xlim <- get.cell.meta.data("xlim")
-  ylim <- get.cell.meta.data("ylim")
-  is_g <- sn %in% names(gene_cols)
-  circos.text(mean(xlim), ylim[1] + 0.1, sn, facing = "clockwise", niceFacing = TRUE,
-              adj = c(0, 0.5), cex = ifelse(is_g, 0.78, 0.64),
-              font = ifelse(is_g, 4, 1), col = "#0F172A")
-}, bg.border = NA)
-title("B  Genetic pleiotropy in GWAS Catalog & positional loci (29 genes9 links; circlize)", cex.main = 0.95)
-circos.clear()
+draw_chordB <- function() {
+  par(mar = c(0.6, 0.8, 2.4, 0.8))
+  circos.clear()
+  circos.par(
+    start.degree = 90,
+    canvas.xlim = c(-1.42, 1.42),
+    canvas.ylim = c(-1.42, 1.42),
+    gap.after = c(rep(2, length(gene_cols) - 1), 10, rep(2, length(trait_cols) - 1), 10)
+  )
+  chordDiagram(
+    ch_clean[, c("from", "to", "value")],
+    grid.col = grid_cols,
+    col = adjustcolor(cat_cols[ch_clean$cat], alpha.f = 0.55),
+    transparency = 0.25,
+    annotationTrack = "grid",
+    preAllocateTracks = list(track.height = 0.25)
+  )
+  circos.trackPlotRegion(track.index = 1, panel.fun = function(x, y) {
+    sn <- get.cell.meta.data("sector.index")
+    xlim <- get.cell.meta.data("xlim")
+    ylim <- get.cell.meta.data("ylim")
+    is_g <- sn %in% names(gene_cols)
+    circos.text(mean(xlim), ylim[1] + 0.12, sn, facing = "clockwise", niceFacing = TRUE,
+                adj = c(0, 0.5), cex = ifelse(is_g, 0.82, 0.68),
+                font = ifelse(is_g, 4, 1), col = "#0F172A")
+  }, bg.border = NA)
+  title("B  Genetic pleiotropy in GWAS Catalog & positional loci (29 genes9 links; circlize)", cex.main = 0.96, font.main = 2)
+  circos.clear()
+}
+
+cairo_pdf(file.path(out_dir, "Fig4B_Pleiotropy_circlize.pdf"), width = 8.4, height = 8.0)
+draw_chordB()
+dev.off()
+png(file.path(out_dir, "Fig4B_Pleiotropy_circlize.png"), width = 8.4, height = 8.0, units = "in", res = 300, type = "cairo")
+draw_chordB()
 dev.off()
 
 # ==============================================================================
@@ -189,16 +209,21 @@ pC <- ggplot(gc_df, aes(x = neglog10_adjP, y = trait, fill = is_mig)) +
   geom_col(width = 0.68, alpha = 0.92) +
   geom_text(aes(label = paste0("  ", ov_lbl)), hjust = 0, size = 2.65, fontface = "italic", color = "#1E293B") +
   scale_fill_manual(values = c("TRUE" = COL_RISK, "FALSE" = "#6888A8"), guide = "none") +
-  scale_x_continuous(expand = expansion(mult = c(0, 0.48))) +
-  labs(title = "C  FUMA GWAS Catalog enrichment (34-gene adjP; genes9 overlaps labeled)",
+  scale_x_continuous(expand = expansion(mult = c(0, 0.52))) +
+  labs(title = "C  FUMA GWAS Catalog enrichment (34-gene adjP; genes9 overlaps)",
        x = expression(-log[10](italic(P)[adj])), y = NULL) +
   theme_classic(base_size = 9) +
-  theme(plot.title = element_text(face = "bold", size = 9.5), axis.text = element_text(color = "#1E293B"))
+  theme(
+    plot.title = element_text(face = "bold", size = 9.5),
+    plot.title.position = "plot",
+    axis.text = element_text(color = "#1E293B")
+  )
 
-ggsave(file.path(out_dir, "Fig4C_GWAS_Catalog_Enrichment.pdf"), pC, width = 7.4, height = 4.6, device = cairo_pdf)
+ggsave(file.path(out_dir, "Fig4C_GWAS_Catalog_Enrichment.pdf"), pC, width = 8.2, height = 4.6, device = cairo_pdf)
+ggsave(file.path(out_dir, "Fig4C_GWAS_Catalog_Enrichment.png"), pC, width = 8.2, height = 4.6, dpi = 300)
 
 # ==============================================================================
-# Panel D: Two-Step MR Mediation Forest (forestploter native + ggplot2)
+# Panel D: Two-Step MR Mediation Forest (wide forestploter + ggplot2)
 # ==============================================================================
 pretty_med <- function(m) {
   m %>%
@@ -224,20 +249,25 @@ md <- med_g9 %>%
   mutate(row_lbl = factor(row_lbl, levels = rev(row_lbl)))
 
 if (requireNamespace("forestploter", quietly = TRUE)) {
-  message("[Fig4D] Using native forestploter package")
+  message("[Fig4D] Using native forestploter package (wide zero-clip layout)")
   fp4 <- md %>% transmute(
     `Gene -> Mediator` = as.character(row_lbl),
     Tier = as.character(tier),
-    ` ` = paste(rep(" ", 22), collapse = " "),
+    ` ` = paste(rep(" ", 24), collapse = " "),
     `Indirect beta (95% CI)` = ci_txt,
     `P_med` = p_txt
   )
+  tm4 <- forestploter::forest_theme(base_size = 9.5)
   p_fp4 <- forestploter::forest(
     fp4, est = md$beta, lower = md$ci_low, upper = md$ci_high,
     ci_column = 3, ref_line = 0, xlim = c(-0.012, 0.032),
-    ticks_at = c(-0.01, 0, 0.01, 0.02, 0.03)
+    ticks_at = c(-0.01, 0, 0.01, 0.02, 0.03),
+    theme = tm4
   )
-  pdf(file.path(out_dir, "Fig4D_Mediation_forestploter.pdf"), width = 8.6, height = 4.2)
+  cairo_pdf(file.path(out_dir, "Fig4D_Mediation_forestploter.pdf"), width = 11.4, height = 4.4)
+  plot(p_fp4)
+  dev.off()
+  png(file.path(out_dir, "Fig4D_Mediation_forestploter.png"), width = 11.4, height = 4.4, units = "in", res = 300, type = "cairo")
   plot(p_fp4)
   dev.off()
 }
@@ -249,15 +279,16 @@ pD <- ggplot(md, aes(x = beta, y = row_lbl, color = dir, shape = tier_f)) +
   geom_text(aes(x = 0.031, label = paste0(ci_txt, "   P=", p_txt)), hjust = 0, size = 2.6, color = "#1E293B", show.legend = FALSE) +
   scale_color_manual(values = c("Protective (-)" = COL_PROT, "Risk (+)" = COL_RISK)) +
   scale_shape_manual(values = c("Strict" = 16, "Joint" = 21)) +
-  scale_x_continuous(limits = c(-0.012, 0.072), breaks = c(-0.01, 0, 0.01, 0.02, 0.03)) +
+  scale_x_continuous(limits = c(-0.012, 0.075), breaks = c(-0.01, 0, 0.01, 0.02, 0.03)) +
   labs(title = "D  Two-step MR mediation forest plot (locked genes9; 5 Strict + 3 Joint)",
        x = "Indirect mediation effect beta_ind (Delta 95% CI)", y = NULL, color = NULL, shape = NULL) +
   theme_classic(base_size = 9) +
-  theme(plot.title = element_text(face = "bold", size = 9.5), legend.position = "bottom")
+  theme(plot.title = element_text(face = "bold", size = 9.5), plot.title.position = "plot", legend.position = "bottom")
 
-ggsave(file.path(out_dir, "Fig4D_TwoStep_MR_Mediation_Forest.pdf"), pD, width = 8.2, height = 4.4, device = cairo_pdf)
+ggsave(file.path(out_dir, "Fig4D_TwoStep_MR_Mediation_Forest.pdf"), pD, width = 8.6, height = 4.4, device = cairo_pdf)
+ggsave(file.path(out_dir, "Fig4D_TwoStep_MR_Mediation_Forest.png"), pD, width = 8.6, height = 4.4, dpi = 300)
 
-# Combined Row 2 (C + D) vector composite
 p_cd <- (pC | pD) + plot_layout(widths = c(1.0, 1.15))
-ggsave(file.path(out_dir, "Fig4CD_Enrichment_Mediation_Classic.pdf"), p_cd, width = 14.5, height = 5.0, device = cairo_pdf)
-message("[DONE] Figure 4 canonical R panels (ComplexHeatmap + circlize + forestploter) saved to: ", out_dir)
+ggsave(file.path(out_dir, "Fig4CD_Enrichment_Mediation_Classic.pdf"), p_cd, width = 15.2, height = 5.0, device = cairo_pdf)
+ggsave(file.path(out_dir, "Fig4CD_Enrichment_Mediation_Classic.png"), p_cd, width = 15.2, height = 5.0, dpi = 300)
+message("[DONE] Figure 4 polished canonical panels (PDF + PNG) saved to: ", out_dir)

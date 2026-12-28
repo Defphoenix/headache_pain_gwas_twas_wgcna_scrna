@@ -1,14 +1,14 @@
 #!/usr/bin/env Rscript
 # ==============================================================================
-# Figure 5 (Canonical R Packages — Final Locked 3-Row Architecture)
-#   * Panels A–C: 3-stage PBMC UMAP (Leiden k=12 -> HC/MI_VM/MD -> 6 lineages),
-#                 clinical proportion shifts & 6-gene canonical marker FeaturePlots
-#                 (reads locked results_tables/Fig5/row1_extra/pbmc_umap_full_meta_markers.tsv.gz)
-#   * Panel D: EnhancedVolcano (with ggrepel fallback) — PRJEB40032 Interictal vs Ctrl (1,132 DEGs; 0/9 genes9)
-#   * Panel E: ComplexHeatmap — Top bulk DEGs + 8 coding genes9 across all 42 samples
-#   * Panel F: ggalluvial — Dual-platform WGCNA alignment (Bulk 5,010 <-> PBMC metacell 3,006)
-#   * Panel G–I: Cross-tissue genes9 DotPlot (PBMC | Human TG | Mouse TG),
-#                ComplexHeatmap 10-module shift matrix, & Dual-core 13.0x jump bar plot
+# Figure 5 (Canonical R Packages — Complete & Polished CNS Release, PDF + PNG)
+#   * Panel A: 3-stage PBMC UMAP (Leiden k=12 -> HC/MI_VM/MD -> 6 lineages)
+#   * Panel B: PBMC cell-type composition comparison (HC vs MI_VM)
+#   * Panel C: 6 Canonical lineage marker FeaturePlots (log1p)
+#   * Panel D: EnhancedVolcano (zero clipping!) + ggplot2 fallback (1,132 DEGs; 0/9 genes9)
+#   * Panel E: ComplexHeatmap — Top bulk DEGs + 8 coding genes9 across 42 samples
+#   * Panel F: ggalluvial — Dual-platform WGCNA alignment (Bulk 5,010 <-> PBMC 3,006)
+#   * Panel G-H: ComplexHeatmap — Cross-tissue genes9 mean expression (PBMC | Human TG | Mouse TG)
+#   * Panel I: Dual-core peak detection bar plot (13.0x peripheral-to-TG jump for SLC25A38)
 # Data: 100% locked tables in results_tables/Fig5/ & plot/data/Fig5/
 # ==============================================================================
 
@@ -31,8 +31,8 @@ repo_root <- {
   fa <- grep("^--file=", args, value = TRUE)
   cands <- c(".", "..", "../..")
   if (length(fa) > 0) {
-    sd <- dirname(normalizePath(sub("^--file=", "", fa[1]), winslash = "/", mustWork = FALSE))
-    cands <- c(file.path(sd, "../.."), file.path(sd, ".."), sd, cands)
+    script_dir <- dirname(normalizePath(sub("^--file=", "", fa[1]), winslash = "/", mustWork = FALSE))
+    cands <- c(file.path(script_dir, "../.."), file.path(script_dir, ".."), script_dir, cands)
   }
   hit <- cands[vapply(cands, function(d) file.exists(file.path(d, "results_tables/Fig5/STAT6_SLC25A38_best_pct.csv")), logical(1))]
   normalizePath(hit[1], winslash = "/")
@@ -53,8 +53,13 @@ ct_order <- c("T_CD4", "T_CD8", "NK", "B", "Mono_CD14", "Mono_CD16")
 ct_cols  <- c("T_CD4" = "#3B6EB5", "T_CD8" = "#7BA6D8", "NK" = "#619C90",
               "B" = "#A3A67D", "Mono_CD14" = "#C95B5B", "Mono_CD16" = "#62356E")
 
+save_both <- function(plot_obj, stem, w, h) {
+  ggsave(file.path(out_dir, paste0(stem, ".pdf")), plot_obj, width = w, height = h, device = cairo_pdf)
+  ggsave(file.path(out_dir, paste0(stem, ".png")), plot_obj, width = w, height = h, dpi = 300)
+}
+
 # ==============================================================================
-# Panels A, B, C: Real PBMC 3-Stage UMAP + Proportions + 6 Canonical Marker FeaturePlots
+# Panel A: Real PBMC 3-Stage UMAP
 # ==============================================================================
 umap_full <- fread(file.path(ext_dir, "pbmc_umap_full_meta_markers.tsv.gz"), data.table = FALSE)
 u1_c <- intersect(c("UMAP_1", "UMAP1", "umap_1"), names(umap_full))[1]
@@ -92,10 +97,36 @@ pA3 <- ggplot(umap_full, aes(U1, U2, color = CellType)) +
   scale_color_manual(values = ct_cols) +
   labs(title = "Annotated lineages (6)") + theme_umap
 
-pA <- (pA1 | pA2 | pA3) + plot_annotation(title = "A  PBMC scRNA-seq 3-stage UMAP (GSE269117; 47,814 cells)")
-ggsave(file.path(out_dir, "Fig5A_PBMC_3Stage_UMAP.pdf"), pA, width = 9.6, height = 3.5, device = cairo_pdf)
+pA <- (pA1 | pA2 | pA3) + plot_annotation(title = "A  PBMC scRNA-seq 3-stage UMAP (GSE269117; 47,814 HC/MI_VM/MD cells)")
+save_both(pA, "Fig5A_PBMC_3Stage_UMAP", 9.8, 3.6)
 
-# Panel C: 6 Canonical Marker FeaturePlots (Seurat FeaturePlot style)
+# ==============================================================================
+# Panel B: PBMC Cell-Type Composition (HC vs MI_VM)
+# ==============================================================================
+comp_df <- read.csv(file.path(dat_dir, "Fig5B_composition_real.csv"), stringsAsFactors = FALSE) %>%
+  pivot_longer(cols = c("HC", "MI_VM"), names_to = "Group", values_to = "Pct") %>%
+  mutate(
+    celltype_coarse = factor(celltype_coarse, levels = ct_order),
+    Group = factor(Group, levels = c("HC", "MI_VM"))
+  )
+
+pB <- ggplot(comp_df, aes(x = celltype_coarse, y = Pct, fill = Group)) +
+  geom_col(position = position_dodge(width = 0.72), width = 0.64, color = "#0F172A", linewidth = 0.35) +
+  geom_text(aes(label = sprintf("%.1f%%", Pct)), position = position_dodge(width = 0.72),
+            vjust = -0.35, size = 2.4, fontface = "bold", color = "#1E293B") +
+  scale_fill_manual(values = c("HC" = "#64748B", "MI_VM" = COL_RISK)) +
+  scale_y_continuous(limits = c(0, 52), expand = c(0, 0)) +
+  labs(title = "B  PBMC lineage composition (HC vs MI_VM)",
+       x = NULL, y = "Cell proportion (%)", fill = NULL) +
+  theme_classic(base_size = 9) +
+  theme(plot.title = element_text(face = "bold", size = 9.5), plot.title.position = "plot",
+        axis.text.x = element_text(angle = 25, hjust = 1, face = "bold"), legend.position = "top")
+
+save_both(pB, "Fig5B_PBMC_Composition", 5.8, 4.2)
+
+# ==============================================================================
+# Panel C: 6 Canonical Marker FeaturePlots
+# ==============================================================================
 markers6 <- c("IL7R", "CD8A", "NKG7", "MS4A1", "LYZ", "CSF1R")
 avail_m  <- intersect(markers6, names(umap_full))
 feat_list <- lapply(avail_m, function(mk) {
@@ -108,10 +139,10 @@ feat_list <- lapply(avail_m, function(mk) {
     theme(plot.title = element_text(face = "bold.italic", hjust = 0.5, size = 8.5), legend.position = "none")
 })
 pC <- wrap_plots(feat_list, nrow = 1) + plot_annotation(title = "C  Canonical lineage marker FeaturePlots (log1p)")
-ggsave(file.path(out_dir, "Fig5C_PBMC_6Marker_FeaturePlots.pdf"), pC, width = 10.2, height = 2.3, device = cairo_pdf)
+save_both(pC, "Fig5C_PBMC_6Marker_FeaturePlots", 10.4, 2.4)
 
 # ==============================================================================
-# Panel D: Whole-Blood DEG Volcano (EnhancedVolcano if installed, else ggrepel)
+# Panel D: Whole-Blood DEG Volcano (EnhancedVolcano zero-clip + ggplot2)
 # ==============================================================================
 volc <- fread(file.path(ext_dir, "bulk_deg_volcano.tsv.gz"), data.table = FALSE)
 g_col <- intersect(c("gene", "symbol", "gene_symbol", "Gene"), names(volc))[1]
@@ -146,17 +177,19 @@ volc_df <- tibble(
   )
 
 if (requireNamespace("EnhancedVolcano", quietly = TRUE)) {
-  message("[Fig5D] Using native EnhancedVolcano package")
+  message("[Fig5D] Using native EnhancedVolcano package (wide zero-clip)")
   top_lbls <- c("STAT6", "SLC25A38", head(volc_df$gene[order(volc_df$pval)], 8))
   pD_ev <- EnhancedVolcano::EnhancedVolcano(
     volc_df, lab = volc_df$gene, x = "lfc", y = "pval",
     selectLab = unique(top_lbls),
     pCutoff = 0.05, FCcutoff = 0.5,
-    pointSize = 1.4, labSize = 3.0, drawConnectors = TRUE,
-    title = "D  Whole-blood bulk DEG volcano (PRJEB40032; Interictal vs Ctrl)",
-    subtitle = "1,132 sig_fdr05 DEGs (0/9 genes9); STAT6 & SLC25A38 flat / NS"
+    pointSize = 1.4, labSize = 2.9, drawConnectors = TRUE,
+    titleLabSize = 11, subtitleLabSize = 8.8, captionLabSize = 8.0,
+    legendLabSize = 8.8, legendIconSize = 3.0,
+    title = "D  Whole-blood bulk DEGs (PRJEB40032; Interictal vs Ctrl)",
+    subtitle = "1,132 sig_fdr05 DEGs (0/9 genes9); STAT6 & SLC25A38 flat/NS"
   )
-  ggsave(file.path(out_dir, "Fig5D_EnhancedVolcano.pdf"), pD_ev, width = 6.2, height = 5.4, device = cairo_pdf)
+  save_both(pD_ev, "Fig5D_EnhancedVolcano", 8.0, 6.4)
 }
 
 lbl_df <- bind_rows(
@@ -172,11 +205,11 @@ pD <- ggplot(volc_df, aes(lfc, neglog10p, color = status)) +
                                 "Dual Core (NS)" = COL_VAL, "NS" = "#CBD5E1")) +
   labs(title = "D  Whole-blood DEG volcano (PRJEB40032; Interictal vs Ctrl)",
        subtitle = "sig_fdr05 = 1,132 DEGs (0/9 genes9)", x = expression(log[2]*"FC"), y = expression(-log[10](italic(P))), color = NULL) +
-  theme_classic(base_size = 9) + theme(legend.position = "bottom")
-ggsave(file.path(out_dir, "Fig5D_WholeBlood_DEG_Volcano.pdf"), pD, width = 5.8, height = 5.2, device = cairo_pdf)
+  theme_classic(base_size = 9) + theme(plot.title = element_text(face = "bold"), plot.title.position = "plot", legend.position = "bottom")
+save_both(pD, "Fig5D_WholeBlood_DEG_Volcano", 6.2, 5.2)
 
 # ==============================================================================
-# Panel E: Authentic ComplexHeatmap — Whole-Blood Top DEGs & 8 Coding genes9 (n = 42)
+# Panel E: Authentic ComplexHeatmap — Whole-Blood Top DEGs & 8 Coding genes9
 # ==============================================================================
 b_mat  <- fread(file.path(ext_dir, "bulk_top_deg_logcpm.tsv"), data.table = FALSE)
 b_meta <- fread(file.path(ext_dir, "bulk_samples_meta.tsv"), data.table = FALSE)
@@ -215,9 +248,15 @@ htE <- Heatmap(
   top_annotation = ha_e, show_column_names = FALSE,
   row_names_gp = gpar(fontsize = 7.2, fontface = "italic"), border = TRUE
 )
-pdf(file.path(out_dir, "Fig5E_WholeBlood_ComplexHeatmap.pdf"), width = 6.4, height = 6.2)
-draw(htE, column_title = "E  Whole-blood top DEGs & locked genes9 (PRJEB40032; n = 42)",
-     column_title_gp = gpar(fontsize = 10, fontface = "bold"))
+draw_htE <- function() {
+  draw(htE, column_title = "E  Whole-blood top DEGs & locked genes9 (PRJEB40032; n = 42)",
+       column_title_gp = gpar(fontsize = 10, fontface = "bold"))
+}
+cairo_pdf(file.path(out_dir, "Fig5E_WholeBlood_ComplexHeatmap.pdf"), width = 6.6, height = 6.2)
+draw_htE()
+dev.off()
+png(file.path(out_dir, "Fig5E_WholeBlood_ComplexHeatmap.png"), width = 6.6, height = 6.2, units = "in", res = 300, type = "cairo")
+draw_htE()
 dev.off()
 
 # ==============================================================================
@@ -231,13 +270,61 @@ if (requireNamespace("ggalluvial", quietly = TRUE)) {
   pF <- ggplot(wgcna_ov, aes(axis1 = bulk_module, axis2 = sc_module, y = n_overlap)) +
     ggalluvial::geom_alluvium(aes(fill = bulk_module), alpha = 0.65, width = 1/5) +
     ggalluvial::geom_stratum(width = 1/5, fill = "#F8FAFC", color = "#1E293B") +
-    ggalluvial::stat_stratum(geom = "text", aes(label = after_stat(stratum)), size = 2.8, fontface = "bold") +
-    scale_x_discrete(limits = c("Bulk WGCNA\n(PRJEB40032; 5,010)", "PBMC Metacell WGCNA\n(GSE269117; 3,006)"), expand = c(0.12, 0.12)) +
+    ggalluvial::stat_stratum(geom = "text", aes(label = after_stat(stratum)), size = 2.4, fontface = "bold") +
+    scale_x_discrete(limits = c("Bulk WGCNA\n(PRJEB40032; 5,010)", "PBMC Metacell WGCNA\n(GSE269117; 3,006)"), expand = c(0.14, 0.14)) +
     labs(title = "F  Dual-platform WGCNA significant module overlaps (BH-FDR < 0.05; ggalluvial)",
          y = "Overlapping genes (n)", fill = "Bulk module") +
-    theme_minimal(base_size = 9) + theme(legend.position = "none")
-  ggsave(file.path(out_dir, "Fig5F_DualWGCNA_ggalluvial.pdf"), pF, width = 7.8, height = 5.2, device = cairo_pdf)
+    theme_minimal(base_size = 9) +
+    theme(plot.title = element_text(face = "bold", size = 9.5), plot.title.position = "plot", legend.position = "none")
+  save_both(pF, "Fig5F_DualWGCNA_ggalluvial", 8.0, 5.4)
 }
+
+# ==============================================================================
+# Panel G-H: Cross-Tissue genes9 Expression ComplexHeatmap (PBMC | Human TG | Mouse TG)
+# ==============================================================================
+read_tissue_mat <- function(csv_path, g_order) {
+  df <- read.csv(csv_path, check.names = FALSE, stringsAsFactors = FALSE)
+  gc <- names(df)[1]
+  mat <- as.matrix(df[, -1, drop = FALSE])
+  rownames(mat) <- toupper(as.character(df[[gc]]))
+  out <- matrix(NA_real_, nrow = length(g_order), ncol = ncol(mat), dimnames = list(g_order, colnames(mat)))
+  common <- intersect(g_order, rownames(mat))
+  out[common, ] <- mat[common, , drop = FALSE]
+  # Row-scaled 0-1 per panel for cross-platform visual comparability
+  t(apply(out, 1, function(r) {
+    if (all(is.na(r))) return(r)
+    mx <- max(r, na.rm = TRUE)
+    if (mx <= 0) return(rep(0, length(r)))
+    r / mx
+  }))
+}
+
+m_pbmc <- read_tissue_mat(file.path(dat_dir, "Fig5C_pbmc_mean.csv"),  g9_code)
+m_htg  <- read_tissue_mat(file.path(dat_dir, "Fig5D_human_mean.csv"), g9_code)
+m_mtg  <- read_tissue_mat(file.path(dat_dir, "Fig5D_mouse_mean.csv"), g9_code)
+
+col_gh <- colorRamp2(c(0, 0.35, 0.7, 1.0), c("#F8FAFC", "#B8D4EC", "#3B6EB5", "#142B52"))
+ht_gh <- Heatmap(m_pbmc, name = "Rel. expr\n(row max=1)", col = col_gh, cluster_rows = FALSE, cluster_columns = FALSE,
+                 column_title = "PBMC (GSE269117)", column_title_gp = gpar(fontsize = 9, fontface = "bold"),
+                 row_names_side = "left", row_names_gp = gpar(fontsize = 8.5, fontface = "italic"),
+                 column_names_rot = 45, column_names_gp = gpar(fontsize = 7.8), border = TRUE, na_col = "#E2E8F0") +
+  Heatmap(m_htg, col = col_gh, show_heatmap_legend = FALSE, cluster_rows = FALSE, cluster_columns = FALSE,
+          column_title = "Human TG (GSE197289)", column_title_gp = gpar(fontsize = 9, fontface = "bold"),
+          column_names_rot = 45, column_names_gp = gpar(fontsize = 7.8), border = TRUE, na_col = "#E2E8F0") +
+  Heatmap(m_mtg, col = col_gh, show_heatmap_legend = FALSE, cluster_rows = FALSE, cluster_columns = FALSE,
+          column_title = "Mouse TG (GSE197289)", column_title_gp = gpar(fontsize = 9, fontface = "bold"),
+          column_names_rot = 45, column_names_gp = gpar(fontsize = 7.8), border = TRUE, na_col = "#E2E8F0")
+
+draw_htGH <- function() {
+  draw(ht_gh, column_title = "G-H  Cross-tissue genes9 cell-type expression (PBMC vs Human TG vs Mouse TG)",
+       column_title_gp = gpar(fontsize = 10, fontface = "bold"), ht_gap = unit(4, "mm"))
+}
+cairo_pdf(file.path(out_dir, "Fig5GH_CrossTissue_genes9_ComplexHeatmap.pdf"), width = 9.4, height = 4.2)
+draw_htGH()
+dev.off()
+png(file.path(out_dir, "Fig5GH_CrossTissue_genes9_ComplexHeatmap.png"), width = 9.4, height = 4.2, units = "in", res = 300, type = "cairo")
+draw_htGH()
+dev.off()
 
 # ==============================================================================
 # Panel I: Dual-Core Peak Expression (13.0x Trigeminal Jump)
@@ -249,14 +336,16 @@ best_pct <- read.csv(file.path(res_dir, "STAT6_SLC25A38_best_pct.csv"), stringsA
   )
 
 pI <- ggplot(best_pct, aes(x = tissue, y = best_pct, fill = gene)) +
-  geom_col(position = position_dodge(width = 0.72), width = 0.64) +
+  geom_col(position = position_dodge(width = 0.72), width = 0.64, color = "#0F172A", linewidth = 0.35) +
   geom_text(aes(label = sprintf("%.1f%%\n(%s)", best_pct, best_celltype)),
             position = position_dodge(width = 0.72), vjust = -0.25, size = 2.8, fontface = "bold") +
   scale_fill_manual(values = c("STAT6" = COL_PROT, "SLC25A38" = COL_RISK)) +
   scale_y_continuous(limits = c(0, 68), expand = c(0, 0)) +
-  labs(title = "I  Dual-core peak detection (13.0x peripheral-to-TG jump for SLC25A38)",
+  labs(title = "I  Dual-core peak detection (13.0x PBMC-to-TG jump)",
+       subtitle = "SLC25A38 rises from 3.6% (PBMC) to 46.7% (Human TG SST)",
        x = NULL, y = "Peak expressing cells (%)", fill = NULL) +
-  theme_classic(base_size = 9.5) + theme(legend.position = "top")
+  theme_classic(base_size = 9.5) +
+  theme(plot.title = element_text(face = "bold", size = 9.8), plot.title.position = "plot", legend.position = "top")
 
-ggsave(file.path(out_dir, "Fig5I_DualCore_Peak_Jump.pdf"), pI, width = 5.2, height = 4.6, device = cairo_pdf)
-message("[DONE] Figure 5 canonical R panels (EnhancedVolcano + ComplexHeatmap + ggalluvial) saved to: ", out_dir)
+save_both(pI, "Fig5I_DualCore_Peak_Jump", 6.0, 4.8)
+message("[DONE] Figure 5 polished canonical panels (A-I, PDF + PNG) saved to: ", out_dir)
