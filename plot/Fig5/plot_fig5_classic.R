@@ -249,7 +249,9 @@ htE <- Heatmap(
   row_names_gp = gpar(fontsize = 7.2, fontface = "italic"), border = TRUE
 )
 draw_htE <- function() {
-  draw(htE, column_title = "E  Whole-blood top DEGs & locked genes9 (PRJEB40032; n = 42)",
+  draw(htE,
+       merge_legend = TRUE,
+       column_title = "E  Whole-blood top DEGs & locked genes9 (PRJEB40032; n = 42)",
        column_title_gp = gpar(fontsize = 10, fontface = "bold"))
 }
 cairo_pdf(file.path(out_dir, "Fig5E_WholeBlood_ComplexHeatmap.pdf"), width = 6.6, height = 6.2)
@@ -304,7 +306,7 @@ m_htg  <- read_tissue_mat(file.path(dat_dir, "Fig5D_human_mean.csv"), g9_code)
 m_mtg  <- read_tissue_mat(file.path(dat_dir, "Fig5D_mouse_mean.csv"), g9_code)
 
 col_gh <- colorRamp2(c(0, 0.35, 0.7, 1.0), c("#F8FAFC", "#B8D4EC", "#3B6EB5", "#142B52"))
-ht_gh <- Heatmap(m_pbmc, name = "Rel. expr\n(row max=1)", col = col_gh, cluster_rows = FALSE, cluster_columns = FALSE,
+ht_gh <- Heatmap(m_pbmc, name = "Rel. expr\n(0-1)", col = col_gh, cluster_rows = FALSE, cluster_columns = FALSE,
                  column_title = "PBMC (GSE269117)", column_title_gp = gpar(fontsize = 9, fontface = "bold"),
                  row_names_side = "left", row_names_gp = gpar(fontsize = 8.5, fontface = "italic"),
                  column_names_rot = 45, column_names_gp = gpar(fontsize = 7.8), border = TRUE, na_col = "#E2E8F0") +
@@ -316,13 +318,16 @@ ht_gh <- Heatmap(m_pbmc, name = "Rel. expr\n(row max=1)", col = col_gh, cluster_
           column_names_rot = 45, column_names_gp = gpar(fontsize = 7.8), border = TRUE, na_col = "#E2E8F0")
 
 draw_htGH <- function() {
-  draw(ht_gh, column_title = "G-H  Cross-tissue genes9 cell-type expression (PBMC vs Human TG vs Mouse TG)",
-       column_title_gp = gpar(fontsize = 10, fontface = "bold"), ht_gap = unit(4, "mm"))
+  draw(ht_gh,
+       column_title = "G-H  Cross-tissue genes9 cell-type expression (PBMC vs Human TG vs Mouse TG)",
+       column_title_gp = gpar(fontsize = 10, fontface = "bold"),
+       ht_gap = unit(4, "mm"),
+       padding = unit(c(2, 2, 2, 8), "mm"))
 }
-cairo_pdf(file.path(out_dir, "Fig5GH_CrossTissue_genes9_ComplexHeatmap.pdf"), width = 9.4, height = 4.2)
+cairo_pdf(file.path(out_dir, "Fig5GH_CrossTissue_genes9_ComplexHeatmap.pdf"), width = 9.8, height = 4.2)
 draw_htGH()
 dev.off()
-png(file.path(out_dir, "Fig5GH_CrossTissue_genes9_ComplexHeatmap.png"), width = 9.4, height = 4.2, units = "in", res = 300, type = "cairo")
+png(file.path(out_dir, "Fig5GH_CrossTissue_genes9_ComplexHeatmap.png"), width = 9.8, height = 4.2, units = "in", res = 300, type = "cairo")
 draw_htGH()
 dev.off()
 

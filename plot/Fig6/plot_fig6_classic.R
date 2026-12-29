@@ -76,12 +76,12 @@ save_both <- function(plot_obj, stem, w, h) {
 # ==============================================================================
 pt_df <- fread(file.path(dat_dir, "Fig6C1_mouse_NP_pseudotime.csv"), data.table = FALSE) %>%
   filter(is.finite(umap_1), is.finite(umap_2), is.finite(pseudotime)) %>%
-  mutate(model = factor(model, levels = intersect(c("Naive", "Control", "IS", "CSD"), unique(model))))
+  mutate(model = factor(model, levels = intersect(c("Naive", "Control", "PBS", "IS", "CSD"), unique(model))))
 
 p_A1 <- ggplot(pt_df, aes(umap_1, umap_2, color = model)) +
   geom_point(size = 0.35, alpha = 0.65) +
-  scale_color_manual(values = c("Naive" = "#64748B", "Control" = "#94A3B8", "IS" = COL_ST6, "CSD" = COL_SLC)) +
-  labs(title = "Model condition", color = NULL) +
+  scale_color_manual(values = c("Naive" = "#64748B", "Control" = "#94A3B8", "PBS" = "#D6C7B2", "IS" = COL_ST6, "CSD" = COL_SLC)) +
+  labs(title = "Model condition (incl. PBS vehicle, n = 50)", color = NULL) +
   theme_void(base_size = 8.5) +
   theme(plot.title = element_text(face = "bold", hjust = 0.5), legend.position = "bottom")
 
@@ -132,28 +132,37 @@ de_plot <- de_df %>%
   mutate(
     subtype = factor(subtype, levels = rev(sub_order)),
     gene_mouse = factor(gene_mouse, levels = c("Slc25a38", "Stat6")),
-    contrast = factor(contrast, levels = c("IS vs Naive", "CSD vs Naive")),
+    contrast = factor(contrast, levels = c("IS vs Naive", "CSD vs Naive"))
+  ) %>%
+  complete(subtype, gene_mouse, contrast) %>%
+  mutate(
     sig_lbl = case_when(
+      is.na(log2FC) ~ "",
       !is.na(padj) & padj < 0.05 ~ "*",
       !is.na(pval) & pval < 0.05 ~ "+",
       TRUE ~ ""
     ),
-    val_lbl = sprintf("%+.2f%s", log2FC, sig_lbl)
+    val_lbl = ifelse(is.na(log2FC), "N/T", sprintf("%+.2f%s", log2FC, sig_lbl)),
+    txt_col = ifelse(is.na(log2FC), "#64748B", "#0F172A"),
+    txt_face = case_when(
+      is.na(log2FC) ~ "italic",
+      sig_lbl == "*" ~ "bold",
+      TRUE ~ "plain"
+    )
   )
 
 p_D <- ggplot(de_plot, aes(x = interaction(gene_mouse, contrast, sep = "\n"), y = subtype, fill = log2FC)) +
   geom_tile(color = "#FFFFFF", linewidth = 0.8) +
-  geom_text(aes(label = val_lbl,
-                fontface = ifelse(sig_lbl == "*", "bold", "plain")),
-            size = 2.7, color = "#0F172A") +
+  geom_text(aes(label = val_lbl, fontface = txt_face, color = txt_col), size = 2.7, show.legend = FALSE) +
+  scale_color_identity() +
   scale_fill_gradient2(
     low = COL_SLC, mid = "#F8FAFC", high = COL_ST6, midpoint = 0,
-    limits = c(-1.1, 1.1), oob = scales::squish,
+    limits = c(-1.1, 1.1), oob = scales::squish, na.value = "#F1F5F9",
     name = expression(log[2]*"FC")
   ) +
   labs(
     title = "D  Mouse TG perturbation DE (IS & CSD vs Naive)",
-    subtitle = "* FDR < 0.05; + nominal P < 0.05 (8 sensory neuron subtypes)",
+    subtitle = "* FDR < 0.05; + nominal P < 0.05; N/T = not tested (insufficient CSD cells)",
     x = NULL, y = NULL
   ) +
   theme_pub(8.5) +

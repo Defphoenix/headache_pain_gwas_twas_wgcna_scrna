@@ -123,7 +123,9 @@ htA <- Heatmap(
 )
 
 draw_htA <- function() {
-  draw(htA, column_title = "A  Multi-tissue expression across 54 GTEx v8 tissues (locked genes9; ComplexHeatmap)",
+  draw(htA,
+       merge_legend = TRUE,
+       column_title = "A  Multi-tissue expression across 54 GTEx v8 tissues (locked genes9; ComplexHeatmap)",
        column_title_gp = gpar(fontsize = 10.5, fontface = "bold"))
 }
 cairo_pdf(file.path(out_dir, "Fig4A_GTEx54_ComplexHeatmap.pdf"), width = 10.4, height = 4.4)
